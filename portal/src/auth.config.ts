@@ -2,6 +2,15 @@ import type { NextAuthConfig } from "next-auth";
 import { BASE_PATH } from "@/lib/base-path";
 
 /**
+ * The pages a person reaches without being signed in, by email link or from "forgot my password".
+ * Served under /portal, the request path can arrive with that prefix, so both forms count.
+ */
+export function isPublicPasswordPage(path: string) {
+  const local = BASE_PATH && path.startsWith(`${BASE_PATH}/`) ? path.slice(BASE_PATH.length) : path;
+  return local.startsWith("/forgot-password") || local.startsWith("/set-password");
+}
+
+/**
  * Edge-safe half of the auth setup: no database or bcrypt here, because
  * middleware runs on the edge runtime. Providers live in `src/auth.ts`.
  */
@@ -17,7 +26,7 @@ export const authConfig = {
       const onLogin = path.startsWith("/login");
 
       /** Reached from an email or from "forgot my password", by someone who cannot sign in. */
-      if (path.startsWith("/forgot-password") || path.startsWith("/set-password")) return true;
+      if (isPublicPasswordPage(path)) return true;
 
       if (onLogin) {
         if (signedIn) return Response.redirect(new URL(`${BASE_PATH}/`, request.nextUrl));
