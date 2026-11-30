@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,6 +45,65 @@ function escapeHtml(value: string) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+}
+
+/**
+ * Sends the message to the CVSpan team through Resend's web API (https://resend.com), the same service the
+ * portal uses. Three settings, all on the server:
+ *   RESEND_API_KEY    a key limited to "Sending access" for cvspan.com (a secret)
+ *   EMAIL_FROM        who the mail is from, on the verified domain, e.g. CVSpan Website <no-reply@cvspan.com>
+ *   CONTACT_TO_EMAIL  where messages from the form land (one address, or several separated by commas)
+ * The visitor's address goes in Reply-To, so answering the email answers the visitor.
+ */
+async function sendToTeam({ fullName, email, message }: { fullName: string; email: string; message: string }) {
+    const key = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const to = (process.env.CONTACT_TO_EMAIL ?? '')
+        .split(',')
+        .map((address) => address.trim())
+        .filter(Boolean);
+
+    if (!key || !from || to.length === 0) {
+        console.error('Contact form email is not set up: RESEND_API_KEY, EMAIL_FROM and CONTACT_TO_EMAIL are needed.');
+        return false;
+    }
+
+    // A name with a line break must not be able to add headers or split the subject.
+    const subjectName = fullName.replace(/\s+/g, ' ').slice(0, 80);
+
+    try {
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                from,
+                to,
+                reply_to: email,
+                subject: `New contact form submission from ${subjectName}`,
+                text: `Name: ${fullName}\nEmail: ${email}\n\n${message}`,
+                html: `
+                <div>
+                    <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
+                    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                    <p><strong>Message:</strong></p>
+                    <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
+                </div>
+            `,
+            }),
+            signal: AbortSignal.timeout(10_000),
+        });
+
+        if (response.ok) return true;
+
+        // Resend explains a refusal in JSON. Log the reason, never the request (it holds the key).
+        const detail = await response.json().catch(() => null);
+        const reason = typeof detail?.message === 'string' ? detail.message : `status ${response.status}`;
+        console.error(`Resend refused the contact form email (${response.status}): ${reason}`);
+        return false;
+    } catch (error) {
+        console.error('Could not reach Resend for the contact form email', error instanceof Error ? error.message : error);
+        return false;
+    }
 }
 
 export async function POST(req: NextRequest) {
@@ -95,33 +153,9 @@ export async function POST(req: NextRequest) {
         );
     }
 
-    const transporter = nodemailer.createTransport({
-        host: process.env.EMAIL_HOST,
-        port: Number(process.env.EMAIL_PORT) || 465,
-        secure: Number(process.env.EMAIL_PORT || 465) === 465,
-        auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS,
-        },
-    });
+    const sent = await sendToTeam({ fullName, email, message });
 
-    try {
-        await transporter.sendMail({
-            from: `"CVSpan Website" <${process.env.EMAIL_USER}>`,
-            to: process.env.CONTACT_TO_EMAIL,
-            replyTo: email,
-            subject: `New contact form submission from ${fullName}`,
-            html: `
-                <div>
-                    <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
-                    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-                    <p><strong>Message:</strong></p>
-                    <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
-                </div>
-            `,
-        });
-    } catch (error) {
-        console.error('Failed to send contact form email', error);
+    if (!sent) {
         return NextResponse.json(
             { message: 'An error occurred', description: 'Failed to send your message. Please try again later.' },
             { status: 500 },
