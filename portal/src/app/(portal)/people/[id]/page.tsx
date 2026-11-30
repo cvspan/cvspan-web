@@ -39,6 +39,7 @@ import {
 } from "@/lib/format";
 import { accessSummary, atLeast, tierOf } from "@/lib/roles";
 import { SetPasswordButton } from "@/components/forms/password-forms";
+import { EmailInviteButton } from "@/components/forms/password-link-forms";
 import { requireUser } from "@/lib/session";
 import { companyDay } from "@/lib/dates";
 import { CRITERIA, internshipWindow, ratingTone } from "@/lib/grading";
@@ -116,7 +117,15 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
               />
             ) : null}
             {mayResetPassword ? (
-              <SetPasswordButton userId={person.id} name={person.name} hasPassword={Boolean(person.passwordHash)} />
+              <>
+                <EmailInviteButton
+                  userId={person.id}
+                  name={person.name}
+                  email={person.email}
+                  invited={person.status === "invited"}
+                />
+                <SetPasswordButton userId={person.id} name={person.name} hasPassword={Boolean(person.passwordHash)} />
+              </>
             ) : null}
             {atLeast(viewer.role, "hr") ? (
               <EditDetailsButton

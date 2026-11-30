@@ -23,9 +23,16 @@ People sign in with a password that only they know:
 - After 8 wrong passwords for one email in 15 minutes, sign-in pauses for that email. Resetting the password
   clears the pause.
 
+**Email.** The portal sends two emails through Resend: the invitation (a one-time link to choose a password, valid
+for 7 days) and "forgot my password" (valid for 1 hour). Set `RESEND_API_KEY` (a key limited to sending for your
+verified domain) and `EMAIL_FROM` (an address on that domain) on the portal service, then redeploy. A new database
+needs the `password_links` table: `npm run db:push` creates it, and an existing one gets it from
+`npm run db:migrate-password-links`. If the email is not set up, HR can still use **Set password** on a person's
+profile, which needs no email.
+
 Passwords are at least 10 characters, cannot be a common password (the old demo one is blocked), and cannot
-contain the person's email or name. The portal does not send email, so there is no "forgot password" link: a person
-who forgets asks HR or an admin for a new temporary one.
+contain the person's email or name. A person who forgets their password uses "Forgot your password?" on the sign-in
+page, or asks HR or an admin.
 
 Never run `npm run db:seed` on the production database: it wipes tables and gives every account the same known
 demo password. If you copy data from Neon (option B below), every account in it still has that demo password, so

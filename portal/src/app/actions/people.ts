@@ -11,6 +11,7 @@ import { reconcileOrg, refreshOrg } from "./org-sync";
 import type { EmploymentType } from "@/lib/format";
 import { defaultInternshipEnd } from "@/lib/grading";
 import { defaultLevelForRole } from "@/lib/org";
+import { mailInvite } from "@/lib/invite-mail";
 import {
   datesInOrder,
   fail,
@@ -23,17 +24,17 @@ import {
   type ActionResult,
 } from "@/lib/validation";
 
-export async function inviteMember(formData: FormData) {
+export async function inviteMember(formData: FormData): Promise<ActionResult> {
   const user = await requireRole("hr");
 
   const email = String(formData.get("email") ?? "")
     .trim()
     .toLowerCase();
   const name = String(formData.get("name") ?? "").trim();
-  if (!email || !name) return;
+  if (!email || !name) return fail("Enter their full name and work email.");
 
   const [existing] = await db.select().from(users).where(eq(users.email, email)).limit(1);
-  if (existing) return;
+  if (existing) return fail(`${existing.name} already has an account with that email.`);
 
   const departmentName = String(formData.get("department") ?? "");
   const [department] = departmentName
@@ -57,21 +58,24 @@ export async function inviteMember(formData: FormData) {
     String(formData.get("endDate") ?? "") ||
     (employmentType === "internship" && startDate ? defaultInternshipEnd(startDate) : null);
 
-  await db.insert(users).values({
-    email,
-    name,
-    jobTitle: String(formData.get("jobTitle") ?? "").trim() || null,
-    role: access,
-    isHr,
-    isManagement,
-    orgLevel: defaultLevelForRole(inviteTier),
-    employmentType,
-    status: "invited",
-    departmentId: department?.id ?? null,
-    managerId: String(formData.get("managerId") ?? "") || null,
-    startDate,
-    endDate,
-  });
+  const [created] = await db
+    .insert(users)
+    .values({
+      email,
+      name,
+      jobTitle: String(formData.get("jobTitle") ?? "").trim() || null,
+      role: access,
+      isHr,
+      isManagement,
+      orgLevel: defaultLevelForRole(inviteTier),
+      employmentType,
+      status: "invited",
+      departmentId: department?.id ?? null,
+      managerId: String(formData.get("managerId") ?? "") || null,
+      startDate,
+      endDate,
+    })
+    .returning({ id: users.id });
 
   await logActivity(user.id, "invited a new member", name);
   /** A new member with no manager reports to their department head. */
@@ -79,6 +83,18 @@ export async function inviteMember(formData: FormData) {
   refreshOrg();
   revalidatePath("/people");
   revalidatePath("/");
+
+  /**
+   * The invitation email carries a one-time link to choose a password. The member is already added, so if
+   * the email cannot be sent the admin is told, and can send it again from the person's profile.
+   */
+  const mail = await mailInvite({ id: created.id, name, email }, user.name);
+  if (!mail.ok) {
+    return fail(
+      `${name} was added, but the invitation email was not sent. ${mail.error} Close this and use "Email invite" on their profile to try again.`,
+    );
+  }
+  return ok;
 }
 
 const detailsSchema = z.object({

@@ -216,6 +216,32 @@ export const users = pgTable(
   ],
 );
 
+/**
+ * One-time links that let someone choose a password without being told one: the invitation an admin sends,
+ * and "forgot my password". Only a hash of the link's secret is stored, so a copy of the database cannot be
+ * used to take an account. A link works once and expires; a newer link replaces any unused older one.
+ */
+export const passwordLinks = pgTable(
+  "password_links",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** SHA-256 of the secret in the emailed link, as hex. */
+    tokenHash: text("token_hash").notNull(),
+    /** "invite" (a new member) or "reset" (someone who forgot). Decides how long the link lasts. */
+    purpose: text("purpose").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("password_links_hash_idx").on(table.tokenHash),
+    index("password_links_user_idx").on(table.userId),
+  ],
+);
+
 /* ------------------------------------------------------------------- Work */
 
 export const projects = pgTable(

@@ -25,7 +25,7 @@ export function InviteMemberButton({
         </Button>
       }
       title="Invite a member"
-      description="They are added as invited. Set a password for them from their profile, and they become active once they choose their own."
+      description="We email them a link to choose their own password. The link works once and stays open for 7 days."
       submitLabel="Send invite"
       action={inviteMember}
     >

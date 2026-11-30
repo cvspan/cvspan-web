@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 import { signIn } from "@/auth";
@@ -107,7 +108,7 @@ export default async function LoginPage({
               className="bg-error-surface text-error-text border-error-border mt-4 rounded-lg border px-3 py-2 text-caption"
             >
               {error === "locked"
-                ? "Too many wrong passwords. Wait about 15 minutes and try again, or ask HR or an admin for a new password."
+                ? "Too many wrong passwords. Wait about 15 minutes and try again, or use \"Forgot your password?\" below."
                 : "That email and password combination was not recognised."}
             </p>
           ) : null}
@@ -143,7 +144,9 @@ export default async function LoginPage({
         </div>
 
         <p className="text-muted mt-4 text-center text-caption">
-          Forgot your password? Ask HR or an admin for a new temporary one.
+          <Link href="/forgot-password" className="hover:text-primary underline underline-offset-2">
+            Forgot your password?
+          </Link>
         </p>
 
         <nav aria-label="CVSpan website" className="text-muted mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 text-caption">

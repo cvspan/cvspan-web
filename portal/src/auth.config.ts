@@ -13,7 +13,11 @@ export const authConfig = {
   callbacks: {
     authorized({ auth, request }) {
       const signedIn = Boolean(auth?.user);
-      const onLogin = request.nextUrl.pathname.startsWith("/login");
+      const path = request.nextUrl.pathname;
+      const onLogin = path.startsWith("/login");
+
+      /** Reached from an email or from "forgot my password", by someone who cannot sign in. */
+      if (path.startsWith("/forgot-password") || path.startsWith("/set-password")) return true;
 
       if (onLogin) {
         if (signedIn) return Response.redirect(new URL(`${BASE_PATH}/`, request.nextUrl));
