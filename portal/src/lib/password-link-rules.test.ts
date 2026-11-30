@@ -76,9 +76,11 @@ describe("emails", () => {
 
   it("escapes names so a name cannot inject markup", () => {
     const mail = inviteEmail({ name: '<img src=x onerror=alert(1)> Eve', url, invitedBy: '"><script>x</script>' });
-    assert.ok(!mail.html.includes("<img"));
+    // The email has its own logo and social images; only an <img> that came from the name is a problem.
+    assert.ok(!mail.html.includes("<img src=x"));
+    assert.ok(mail.html.includes("&lt;img"));
     assert.ok(!mail.html.includes("<script>"));
-    assert.ok(mail.html.includes("&lt;"));
+    assert.ok(mail.html.includes("&lt;script&gt;"));
   });
 
   it("uses no long dashes in what people read", () => {
