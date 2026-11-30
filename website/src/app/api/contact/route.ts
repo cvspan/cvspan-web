@@ -101,7 +101,10 @@ async function sendToTeam({ fullName, email, message }: { fullName: string; emai
         console.error(`Resend refused the contact form email (${response.status}): ${reason}`);
         return false;
     } catch (error) {
-        console.error('Could not reach Resend for the contact form email', error instanceof Error ? error.message : error);
+        console.error(
+            'Could not reach Resend for the contact form email',
+            error instanceof Error ? error.message : error,
+        );
         return false;
     }
 }
