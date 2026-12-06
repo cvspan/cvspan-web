@@ -36,20 +36,107 @@ function openingsLabel(count: number) {
     return count === 1 ? '1 opening' : `${count} openings`;
 }
 
-/** One label and value in the "Role at a glance" panel. */
-const Fact = ({ label, value, note }: { label: string; value: string; note?: React.ReactNode }) => (
-    <div className="min-w-0">
-        <dt className="mb-1 font-eudoxus text-[12px] font-medium uppercase tracking-[0.08em] text-[#767676]">
-            {label}
-        </dt>
-        <dd className="font-eudoxus text-[16px] font-medium leading-[24px] text-[#1a1a1a]">
-            {value}
-            {note}
-        </dd>
+type IconName = 'briefcase' | 'level' | 'people' | 'pin' | 'clock' | 'language' | 'wallet' | 'calendar';
+
+/** Simple outline icons, drawn inline so the page loads nothing extra. */
+const ICON_PATHS: Record<IconName, React.ReactNode> = {
+    briefcase: (
+        <>
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <path d="M3 13h18" />
+        </>
+    ),
+    level: (
+        <>
+            <path d="M5 20v-5" />
+            <path d="M12 20V9" />
+            <path d="M19 20V4" />
+        </>
+    ),
+    people: (
+        <>
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+            <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+            <path d="M18 14.4c2 .7 3.5 2.5 3.5 5.6" />
+        </>
+    ),
+    pin: (
+        <>
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </>
+    ),
+    clock: (
+        <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+        </>
+    ),
+    language: (
+        <>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18" />
+            <path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" />
+        </>
+    ),
+    wallet: (
+        <>
+            <path d="M4 7a2 2 0 0 1 2-2h12v3" />
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M16 13.5h2" />
+        </>
+    ),
+    calendar: (
+        <>
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18" />
+            <path d="M8 3v4" />
+            <path d="M16 3v4" />
+        </>
+    ),
+};
+
+const Icon = ({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={className}
+    >
+        {ICON_PATHS[name]}
+    </svg>
+);
+
+/** The rounded blue square that holds an icon. */
+const IconTile = ({ name, large = false }: { name: IconName; large?: boolean }) => (
+    <span
+        className={`flex shrink-0 items-center justify-center rounded-[12px] bg-[#1a1aff]/[0.08] text-[#1a1aff] ${
+            large ? 'h-12 w-12' : 'h-10 w-10'
+        }`}
+    >
+        <Icon name={name} />
+    </span>
+);
+
+/** One icon, label and value in the "Role at a glance" panel. */
+const Fact = ({ icon, label, value, note }: { icon: IconName; label: string; value: string; note?: string | null }) => (
+    <div className="flex min-w-0 items-start gap-3">
+        <IconTile name={icon} />
+        <div className="min-w-0">
+            <dt className="mb-[2px] font-eudoxus text-[13px] leading-[18px] text-[#767676]">{label}</dt>
+            <dd className="font-eudoxus text-[16px] font-medium leading-[22px] text-[#1a1a1a]">{value}</dd>
+            {note && <dd className="mt-[2px] font-eudoxus text-[14px] leading-[20px] text-[#767676]">{note}</dd>}
+        </div>
     </div>
 );
 
-/** "12 days left", or a calm "Closing today". Nothing once the date has gone. */
+/** "12 days left", or "Closes today". Nothing once the date has gone. */
 const DaysLeft = ({ closingDate }: { closingDate: string }) => {
     const days = daysUntil(closingDate);
     if (days < 0) return null;
@@ -57,7 +144,7 @@ const DaysLeft = ({ closingDate }: { closingDate: string }) => {
     return (
         <span
             suppressHydrationWarning
-            className={`ml-2 inline-block rounded-[20px] px-2 py-[2px] align-middle font-eudoxus text-[12px] font-medium ${
+            className={`inline-block rounded-[20px] px-3 py-1 font-eudoxus text-[13px] font-medium ${
                 urgent ? 'bg-[#FEF0C7] text-[#93370D]' : 'bg-[#1a1aff]/10 text-[#1a1aff]'
             }`}
         >
@@ -75,38 +162,43 @@ const RoleAtAGlance = ({ job }: { job: PortalJobDetail }) => {
     return (
         <section
             aria-label="Role at a glance"
-            className="mb-10 rounded-[16px] border-[1px] border-[#E6E6E6] bg-[#FAFAFA] p-5 lg:p-6"
+            className="mb-10 overflow-hidden rounded-[20px] border-[1px] border-[#E6E6E6] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
         >
             {job.salary && (
-                <div className="mb-5 rounded-[12px] bg-[#1a1aff]/[0.06] px-4 py-3">
-                    <p className="mb-1 font-eudoxus text-[12px] font-medium uppercase tracking-[0.08em] text-[#1a1aff]">
-                        Pay
-                    </p>
-                    <p className="font-eudoxus text-[20px] font-semibold leading-[28px] text-[#1a1aff] lg:text-[24px] lg:leading-[32px]">
-                        {job.salary.display}
-                    </p>
+                <div className="flex items-center gap-4 border-b-[1px] border-[#E6E6E6] bg-[#1a1aff]/[0.04] p-5 lg:px-8 lg:py-6">
+                    <IconTile name="wallet" large />
+                    <div className="min-w-0">
+                        <p className="mb-[2px] font-eudoxus text-[13px] leading-[18px] text-[#767676]">Pay</p>
+                        <p className="font-eudoxus text-[20px] font-semibold leading-[28px] text-[#1a1aff] lg:text-[26px] lg:leading-[34px]">
+                            {job.salary.display}
+                        </p>
+                    </div>
                 </div>
             )}
 
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-3">
-                <Fact label="Employment" value={job.employmentLabel} />
-                <Fact label="Level" value={job.seniorityLabel} />
-                <Fact label="Openings" value={openingsLabel(job.openings)} />
-                <Fact
-                    label="Where"
-                    value={where}
-                    note={mode ? <span className="block text-[14px] font-normal text-[#767676]">{mode}</span> : null}
-                />
-                {job.experience && <Fact label="Experience" value={job.experience} />}
-                {job.language && <Fact label="Language" value={job.language} />}
-                {job.closingDate && (
-                    <Fact
-                        label="Applications close"
-                        value={closed ? `${formatDate(job.closingDate)} (closed)` : formatDate(job.closingDate)}
-                        note={closed ? null : <DaysLeft closingDate={job.closingDate} />}
-                    />
-                )}
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-6 p-5 sm:grid-cols-2 lg:grid-cols-3 lg:p-8">
+                <Fact icon="briefcase" label="Employment" value={job.employmentLabel} />
+                <Fact icon="level" label="Level" value={job.seniorityLabel} />
+                <Fact icon="people" label="Openings" value={openingsLabel(job.openings)} />
+                <Fact icon="pin" label="Where" value={where} note={mode} />
+                {job.experience && <Fact icon="clock" label="Experience" value={job.experience} />}
+                {job.language && <Fact icon="language" label="Language" value={job.language} />}
             </dl>
+
+            {job.closingDate && (
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-[1px] border-[#E6E6E6] bg-[#FAFAFA] px-5 py-4 lg:px-8">
+                    <div className="flex items-center gap-3 font-eudoxus text-[15px] text-[#484848]">
+                        <span className="text-[#1a1aff]">
+                            <Icon name="calendar" />
+                        </span>
+                        <span>
+                            Applications {closed ? 'closed' : 'close'} on{' '}
+                            <span className="font-medium text-[#1a1a1a]">{formatDate(job.closingDate)}</span>
+                        </span>
+                    </div>
+                    {!closed && <DaysLeft closingDate={job.closingDate} />}
+                </div>
+            )}
         </section>
     );
 };
