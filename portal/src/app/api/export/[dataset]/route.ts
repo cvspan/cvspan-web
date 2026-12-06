@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { getAllSubscribers } from "@/db/queries-newsletter";
 import { getAllTasks, getEnrolmentProgress, getKpiHistory, getPeople } from "@/db/queries";
 import { directoryGroup, directoryStatusLabels } from "@/lib/directory";
 import { employmentLabels, taskStatusLabels } from "@/lib/format";
@@ -21,6 +22,31 @@ export async function GET(
   if (!me) return new Response("Unauthorised", { status: 401 });
 
   const { dataset } = await params;
+
+  if (dataset === "newsletter") {
+    if (!atLeast(me.role, "admin")) return new Response("Forbidden", { status: 403 });
+
+    const subscribers = await getAllSubscribers();
+    const day = (value: Date | null) => (value ? value.toISOString().slice(0, 10) : "");
+    const csv = toCsv([
+      ["Email", "Status", "Signed up from", "Joined", "Confirmed", "Unsubscribed"],
+      ...subscribers.map((row) => [
+        row.email,
+        row.status,
+        row.source ?? "",
+        day(row.createdAt),
+        day(row.confirmedAt),
+        day(row.unsubscribedAt),
+      ]),
+    ]);
+
+    return new Response(csv, {
+      headers: {
+        "content-type": "text/csv; charset=utf-8",
+        "content-disposition": `attachment; filename="cvspan-newsletter-${new Date().toISOString().slice(0, 10)}.csv"`,
+      },
+    });
+  }
 
   if (dataset === "people") {
     if (!atLeast(me.role, "hr")) return new Response("Forbidden", { status: 403 });

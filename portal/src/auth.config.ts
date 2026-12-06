@@ -1,13 +1,24 @@
 import type { NextAuthConfig } from "next-auth";
 import { BASE_PATH } from "@/lib/base-path";
 
+/** The path without the portal's prefix, since the request path can arrive with it. */
+function localPath(path: string) {
+  return BASE_PATH && path.startsWith(`${BASE_PATH}/`) ? path.slice(BASE_PATH.length) : path;
+}
+
 /**
  * The pages a person reaches without being signed in, by email link or from "forgot my password".
  * Served under /portal, the request path can arrive with that prefix, so both forms count.
  */
 export function isPublicPasswordPage(path: string) {
-  const local = BASE_PATH && path.startsWith(`${BASE_PATH}/`) ? path.slice(BASE_PATH.length) : path;
+  const local = localPath(path);
   return local.startsWith("/forgot-password") || local.startsWith("/set-password");
+}
+
+/** The pages the newsletter's emailed links open: confirm an address, or unsubscribe. */
+export function isPublicNewsletterPage(path: string) {
+  const local = localPath(path);
+  return local.startsWith("/newsletter/confirm") || local.startsWith("/newsletter/unsubscribe");
 }
 
 /**
@@ -26,7 +37,7 @@ export const authConfig = {
       const onLogin = path.startsWith("/login");
 
       /** Reached from an email or from "forgot my password", by someone who cannot sign in. */
-      if (isPublicPasswordPage(path)) return true;
+      if (isPublicPasswordPage(path) || isPublicNewsletterPage(path)) return true;
 
       if (onLogin) {
         if (signedIn) return Response.redirect(new URL(`${BASE_PATH}/`, request.nextUrl));

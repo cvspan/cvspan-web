@@ -203,10 +203,12 @@ export function RichTextEditor({
   name,
   defaultValue = "",
   onStats,
+  placeholder = "Write the post…",
 }: {
   name: string;
   defaultValue?: string;
   onStats?: (stats: { words: number; minutes: number }) => void;
+  placeholder?: string;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -228,7 +230,7 @@ export function RichTextEditor({
       }),
       Image,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
-      Placeholder.configure({ placeholder: "Write the post…" }),
+      Placeholder.configure({ placeholder }),
     ],
     content: htmlForEditor(defaultValue),
     editorProps: {

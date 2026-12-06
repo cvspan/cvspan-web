@@ -242,6 +242,55 @@ export const passwordLinks = pgTable(
   ],
 );
 
+/**
+ * People who asked, on the website, to get the newsletter. An address starts as "pending" and only
+ * becomes "subscribed" once its owner clicks the link in the confirmation email. Nothing is sent to a
+ * pending or unsubscribed address. Rows are kept after someone unsubscribes, so they are not added
+ * back by mistake and the choice is remembered.
+ */
+export const newsletterSubscribers = pgTable(
+  "newsletter_subscribers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** Always stored in lower case. */
+    email: text("email").notNull(),
+    /** "pending", "subscribed" or "unsubscribed". */
+    status: text("status").notNull().default("pending"),
+    /** Where they signed up, e.g. "blog", or "added by the team". */
+    source: text("source"),
+    confirmationSentAt: timestamp("confirmation_sent_at", { withTimezone: true }),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("newsletter_subscribers_email_idx").on(table.email),
+    index("newsletter_subscribers_status_idx").on(table.status),
+  ],
+);
+
+/** One edition of the newsletter, written in the portal. A draft can be edited; a sent issue is a record. */
+export const newsletterIssues = pgTable(
+  "newsletter_issues",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    subject: text("subject").notNull(),
+    /** The grey line some inboxes show beside the subject. */
+    preview: text("preview"),
+    /** Rich text from the editor. */
+    body: text("body").notNull().default(""),
+    /** "draft", "sending" or "sent". */
+    status: text("status").notNull().default("draft"),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    recipientCount: integer("recipient_count").notNull().default(0),
+    failedCount: integer("failed_count").notNull().default(0),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("newsletter_issues_status_idx").on(table.status)],
+);
+
 /* ------------------------------------------------------------------- Work */
 
 export const projects = pgTable(

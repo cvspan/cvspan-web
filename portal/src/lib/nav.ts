@@ -10,6 +10,7 @@ import {
   RiGroupLine,
   RiMedalLine,
   RiLineChartLine,
+  RiMailSendLine,
   RiNodeTree,
   RiStarSmileLine,
   RiOrganizationChart,
@@ -70,6 +71,7 @@ const sections: NavSection[] = [
     links: [
       { href: "/blog", label: "Blog", icon: RiFileTextLine, minRole: "member" },
       { href: "/careers", label: "Careers", icon: RiBriefcaseLine, minRole: "hr" },
+      { href: "/newsletter", label: "Newsletter", icon: RiMailSendLine, minRole: "admin" },
       { href: "/website-team", label: "Team page", icon: RiTeamLine, minRole: "admin" },
       { href: "/site-settings", label: "Site settings", icon: RiSearchEyeLine, minRole: "admin" },
     ],
