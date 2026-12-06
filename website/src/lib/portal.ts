@@ -167,6 +167,34 @@ export async function submitApplication(slug: string, form: FormData): Promise<s
     }
 }
 
+/**
+ * Asks the portal to sign an email address up for the newsletter. The portal sends a link to confirm the
+ * address; they join only once they click it. Resolves with a message to show, and whether it worked.
+ */
+export async function subscribeToNewsletter(
+    email: string,
+    source: string,
+    trap = '',
+): Promise<{ ok: boolean; message: string }> {
+    try {
+        const response = await fetch(`${PORTAL_API_URL}/newsletter`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, source, website: trap }),
+        });
+        const body = (await response.json().catch(() => null)) as { message?: string; error?: string } | null;
+        if (response.ok) {
+            return {
+                ok: true,
+                message: body?.message ?? 'Check your inbox and click the link to confirm.',
+            };
+        }
+        return { ok: false, message: body?.error ?? 'Something went wrong. Please try again.' };
+    } catch {
+        return { ok: false, message: 'We could not reach the server. Check your connection and try again.' };
+    }
+}
+
 export const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
