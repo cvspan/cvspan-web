@@ -6,6 +6,7 @@ import { RiAddLine, RiDeleteBin6Line } from "@remixicon/react";
 import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { createTask, deleteTask, setTaskDone } from "@/app/actions/tasks";
+import { Select } from "@/components/ui/select";
 
 export type Assignable = { id: string; name: string };
 
@@ -38,25 +39,25 @@ export function NewTaskButton({
       </Field>
 
       <Field label="Assignee">
-        <select name="assigneeId" defaultValue={defaultAssigneeId} className={fieldClass}>
+        <Select name="assigneeId" defaultValue={defaultAssigneeId} className={fieldClass}>
           {people.map((person) => (
             <option key={person.id} value={person.id}>
               {person.name}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Project" hint={projects.length === 0 ? "You're not on any projects yet." : undefined}>
-          <select name="projectId" defaultValue="" className={fieldClass}>
+          <Select name="projectId" defaultValue="" className={fieldClass}>
             <option value="">No project</option>
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
                 {project.name} ({project.code})
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Due date">
           <input name="dueAt" type="date" className={fieldClass} />
@@ -64,11 +65,11 @@ export function NewTaskButton({
       </div>
 
       <Field label="Priority">
-        <select name="priority" defaultValue="normal" className={fieldClass}>
+        <Select name="priority" defaultValue="normal" className={fieldClass}>
           <option value="low">Low</option>
           <option value="normal">Normal</option>
           <option value="high">High</option>
-        </select>
+        </Select>
       </Field>
     </Dialog>
   );

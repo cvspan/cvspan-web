@@ -52,6 +52,7 @@ import {
 import { taskStatusLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { TaskDialog, bottomOf, type BoardPerson, type BoardProject } from "./task-dialog";
+import { Select } from "@/components/ui/select";
 
 const columnDot: Record<BoardStatus, string> = {
   todo: "bg-muted",
@@ -364,7 +365,7 @@ function Toolbar({
 }) {
   const set = (patch: Partial<BoardFilters>) => onChange({ ...filters, ...patch });
   const select =
-    "border-line bg-card text-secondary hover:bg-raised h-9 cursor-pointer rounded-lg border px-2.5 text-body outline-none";
+    "border-line bg-card text-secondary hover:bg-raised h-9 rounded-md border px-2.5 text-body outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -381,7 +382,7 @@ function Toolbar({
       </label>
 
       {people.length > 1 ? (
-        <select aria-label="Filter by assignee" value={filters.assigneeId} onChange={(e) => set({ assigneeId: e.target.value })} className={select}>
+        <Select aria-label="Filter by assignee" value={filters.assigneeId} onChange={(e) => set({ assigneeId: e.target.value })} className={select}>
           <option value="">Everyone</option>
           <option value="none">Unassigned</option>
           {people.map((person) => (
@@ -389,11 +390,11 @@ function Toolbar({
               {person.name}
             </option>
           ))}
-        </select>
+        </Select>
       ) : null}
 
       {projects.length > 0 ? (
-        <select aria-label="Filter by project" value={filters.projectId} onChange={(e) => set({ projectId: e.target.value })} className={select}>
+        <Select aria-label="Filter by project" value={filters.projectId} onChange={(e) => set({ projectId: e.target.value })} className={select}>
           <option value="">All projects</option>
           <option value="none">No project</option>
           {projects.map((project) => (
@@ -401,15 +402,15 @@ function Toolbar({
               {project.name}
             </option>
           ))}
-        </select>
+        </Select>
       ) : null}
 
-      <select aria-label="Filter by priority" value={filters.priority} onChange={(e) => set({ priority: e.target.value })} className={select}>
+      <Select aria-label="Filter by priority" value={filters.priority} onChange={(e) => set({ priority: e.target.value })} className={select}>
         <option value="">Any priority</option>
         <option value="high">High</option>
         <option value="normal">Normal</option>
         <option value="low">Low</option>
-      </select>
+      </Select>
 
       <button
         type="button"

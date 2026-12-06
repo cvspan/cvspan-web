@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { requestLeave } from "@/app/actions/attendance";
 import { UNPAID_LEAVE, workingDays } from "@/lib/leave";
+import { Select } from "@/components/ui/select";
 
 /** The dates, with the number of working days they come to and what that leaves of the allowance. */
 function LeaveDates({ allowance, remaining }: { allowance: number | null; remaining: number | null }) {
@@ -21,13 +22,13 @@ function LeaveDates({ allowance, remaining }: { allowance: number | null; remain
   return (
     <>
       <Field label="Type">
-        <select name="type" value={type} onChange={(event) => setType(event.target.value)} className={fieldClass}>
+        <Select name="type" value={type} onChange={(event) => setType(event.target.value)} className={fieldClass}>
           <option>Annual leave</option>
           <option>Sick leave</option>
           <option>Study leave</option>
           <option>Unpaid leave</option>
           <option>Compassionate leave</option>
-        </select>
+        </Select>
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">

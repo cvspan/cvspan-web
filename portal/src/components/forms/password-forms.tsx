@@ -9,7 +9,7 @@ import { changePassword, setTemporaryPassword } from "@/app/actions/passwords";
 import { MIN_PASSWORD_LENGTH } from "@/lib/passwords";
 
 const input =
-  "border-line-input text-primary w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
+  "border-line-input text-primary w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20 sm:text-body";
 
 /**
  * Three boxes: the password they have now, the new one twice. Used on the Settings page and on the page

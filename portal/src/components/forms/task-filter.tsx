@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { RiFilter3Line } from "@remixicon/react";
+import { Select } from "@/components/ui/select";
 
 const options = [
   { value: "all", label: "All tasks" },
@@ -18,8 +19,8 @@ export function TaskFilter({ value }: { value: string }) {
   return (
     <label className="border-line text-secondary hover:bg-raised bg-card flex h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-body transition-colors">
       <RiFilter3Line size={18} className="text-muted" aria-hidden />
-      <span className="sr-only">Filter tasks by status</span>
-      <select
+      <Select
+        aria-label="Filter tasks by status"
         value={value}
         onChange={(event) => {
           const next = event.target.value;
@@ -32,7 +33,7 @@ export function TaskFilter({ value }: { value: string }) {
             {option.label}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   );
 }

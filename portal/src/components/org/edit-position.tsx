@@ -13,6 +13,7 @@ import {
   type OrgPerson,
   type PositionLevel,
 } from "@/lib/org";
+import { Select } from "@/components/ui/select";
 
 /** What the form needs to show and narrow its choices. The server checks every rule again. */
 export type EditContext = {
@@ -89,7 +90,7 @@ export function EditPositionButton({ person, compact = false }: { person: OrgPer
       <input type="hidden" name="userId" value={person.id} />
 
       <Field label="Level">
-        <select
+        <Select
           name="level"
           value={level}
           onChange={(event) => setLevel(event.target.value as PositionLevel)}
@@ -101,7 +102,7 @@ export function EditPositionButton({ person, compact = false }: { person: OrgPer
               {value === "head" && !person.departmentId ? " (needs a department)" : ""}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
 
       {level === "head" ? (
@@ -134,7 +135,7 @@ export function EditPositionButton({ person, compact = false }: { person: OrgPer
                 : "Defaults to their project manager, else their department head, when left empty."
           }
         >
-          <select
+          <Select
             name="managerId"
             defaultValue={options.some((option) => option.id === person.managerId) ? (person.managerId ?? "") : ""}
             key={level}
@@ -147,7 +148,7 @@ export function EditPositionButton({ person, compact = false }: { person: OrgPer
                 {option.title ? ` · ${option.title}` : ""}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       )}
 

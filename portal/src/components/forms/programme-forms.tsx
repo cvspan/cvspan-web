@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { createProgramme } from "@/app/actions/programmes";
 import { programmeStages } from "@/lib/programmes";
+import { Select } from "@/components/ui/select";
 
 export function NewCohortButton() {
   return (
@@ -24,11 +25,11 @@ export function NewCohortButton() {
         <input name="name" required maxLength={100} placeholder="e.g. Data Students — Spring" className={fieldClass} />
       </Field>
       <Field label="Stage">
-        <select name="stage" defaultValue="Planned" className={fieldClass}>
+        <Select name="stage" defaultValue="Planned" className={fieldClass}>
           {programmeStages.map((stage) => (
             <option key={stage}>{stage}</option>
           ))}
-        </select>
+        </Select>
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Start date">

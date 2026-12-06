@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { updateAccess, updateMemberDetails } from "@/app/actions/people";
 import { ACCESS_LEVELS, accessLabels, atLeast, type AccessLevel, type Role } from "@/lib/roles";
+import { Select } from "@/components/ui/select";
 
 const statusLabels = {
   active: "Active: can sign in",
@@ -38,7 +39,7 @@ function AccessFields({
         label="Access"
         hint={canChangeAccess ? "Employees work in the portal; Admins also run the system and the website." : "Only a super admin can change access."}
       >
-        <select
+        <Select
           name="access"
           value={access}
           onChange={(event) => setAccess(event.target.value as AccessLevel)}
@@ -50,7 +51,7 @@ function AccessFields({
               {accessLabels[value]}
             </option>
           ))}
-        </select>
+        </Select>
         {/* A disabled select isn't submitted, so send the unchanged access along. */}
         {!canChangeAccess ? <input type="hidden" name="access" value={initialAccess} /> : null}
       </Field>
@@ -95,13 +96,13 @@ function AccessFields({
       )}
 
       <Field label="Status">
-        <select name="status" defaultValue={status === "invited" ? "active" : status} className={fieldClass}>
+        <Select name="status" defaultValue={status === "invited" ? "active" : status} className={fieldClass}>
           {(Object.keys(statusLabels) as (keyof typeof statusLabels)[]).map((value) => (
             <option key={value} value={value}>
               {statusLabels[value]}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
     </>
   );

@@ -8,7 +8,7 @@ import { completePasswordSetup, requestPasswordReset, sendInvite } from "@/app/a
 import { MIN_PASSWORD_LENGTH } from "@/lib/passwords";
 
 const input =
-  "border-line-input text-primary w-full h-10 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
+  "border-line-input text-primary w-full h-10 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20 sm:text-body";
 
 const errorBox = "bg-error-surface text-error-text border-error-border rounded-lg border px-3 py-2 text-caption";
 

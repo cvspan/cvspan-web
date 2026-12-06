@@ -6,6 +6,7 @@ import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { inviteMember } from "@/app/actions/people";
 import { ENGAGEMENTS, atLeast, type Role } from "@/lib/roles";
 import { employmentLabels } from "@/lib/format";
+import { Select } from "@/components/ui/select";
 
 export function InviteMemberButton({
   departments,
@@ -49,29 +50,29 @@ export function InviteMemberButton({
           <input name="jobTitle" placeholder="Product Designer" className={fieldClass} />
         </Field>
         <Field label="Department">
-          <select name="department" className={fieldClass}>
+          <Select name="department" className={fieldClass}>
             {departments.map((department) => (
               <option key={department}>{department}</option>
             ))}
-          </select>
+          </Select>
         </Field>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Engagement" hint="Sets their leave allowance and, for interns, the six-month period.">
-          <select name="employmentType" defaultValue="full_time" className={fieldClass}>
+          <Select name="employmentType" defaultValue="full_time" className={fieldClass}>
             {ENGAGEMENTS.map((type) => (
               <option key={type} value={type}>
                 {employmentLabels[type]}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Access" hint={viewerRole === "super_admin" ? undefined : "Only a super admin can add an Admin."}>
-          <select name="access" defaultValue="employee" disabled={viewerRole !== "super_admin"} className={fieldClass}>
+          <Select name="access" defaultValue="employee" disabled={viewerRole !== "super_admin"} className={fieldClass}>
             <option value="employee">Employee</option>
             {viewerRole === "super_admin" ? <option value="admin">Admin</option> : null}
-          </select>
+          </Select>
           {viewerRole !== "super_admin" ? <input type="hidden" name="access" value="employee" /> : null}
         </Field>
       </div>
@@ -93,14 +94,14 @@ export function InviteMemberButton({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Manager">
-          <select name="managerId" defaultValue="" className={fieldClass}>
+          <Select name="managerId" defaultValue="" className={fieldClass}>
             <option value="">No manager</option>
             {managers.map((manager) => (
               <option key={manager.id} value={manager.id}>
                 {manager.name}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Start date">
           <input name="startDate" type="date" className={fieldClass} />

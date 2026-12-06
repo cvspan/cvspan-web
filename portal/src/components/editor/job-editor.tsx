@@ -25,6 +25,7 @@ import {
   type EmploymentType,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Select } from "@/components/ui/select";
 
 export type JobDraft = {
   id?: string;
@@ -53,7 +54,7 @@ export type JobDraft = {
 };
 
 const inputClass =
-  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
+  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20 sm:text-body";
 
 /** A skeleton that nudges people to write the four sections candidates look for. */
 const STARTER = `<h2>About the role</h2><p></p><h2>What you'll do</h2><ul><li></li></ul><h2>What we're looking for</h2><ul><li></li></ul><h2>What we offer</h2><ul><li></li></ul>`;
@@ -181,7 +182,7 @@ export function JobEditor({
                 </Field>
               ) : (
                 <Field label="Department">
-                  <select
+                  <Select
                     name="departmentId"
                     defaultValue={job.departmentId ?? ""}
                     className={cn(inputClass, "cursor-pointer")}
@@ -192,7 +193,7 @@ export function JobEditor({
                         {department.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   <button
                     type="button"
                     onClick={() => setNewDepartment(true)}
@@ -206,7 +207,7 @@ export function JobEditor({
 
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Employment type">
-                  <select
+                  <Select
                     name="employmentType"
                     defaultValue={job.employmentType}
                     className={cn(inputClass, "cursor-pointer")}
@@ -216,10 +217,10 @@ export function JobEditor({
                         {employmentLabels[type]}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </Field>
                 <Field label="Level">
-                  <select
+                  <Select
                     name="seniority"
                     defaultValue={job.seniority}
                     className={cn(inputClass, "cursor-pointer")}
@@ -231,7 +232,7 @@ export function JobEditor({
                         </option>
                       ),
                     )}
-                  </select>
+                  </Select>
                 </Field>
               </div>
 
@@ -287,7 +288,7 @@ export function JobEditor({
               </div>
 
               <Field label="Work mode">
-                <select
+                <Select
                   name="workMode"
                   defaultValue={job.workMode}
                   className={cn(inputClass, "cursor-pointer")}
@@ -297,7 +298,7 @@ export function JobEditor({
                       {workModeLabels[mode]}
                     </option>
                   ))}
-                </select>
+                </Select>
               </Field>
             </div>
           </Panel>
@@ -327,7 +328,7 @@ export function JobEditor({
 
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Currency">
-                  <select
+                  <Select
                     name="salaryCurrency"
                     defaultValue={job.salaryCurrency}
                     className={cn(inputClass, "cursor-pointer")}
@@ -335,10 +336,10 @@ export function JobEditor({
                     <option value="NGN">NGN ₦</option>
                     <option value="USD">USD $</option>
                     <option value="GBP">GBP £</option>
-                  </select>
+                  </Select>
                 </Field>
                 <Field label="Period">
-                  <select
+                  <Select
                     name="salaryPeriod"
                     defaultValue={job.salaryPeriod}
                     className={cn(inputClass, "cursor-pointer")}
@@ -350,7 +351,7 @@ export function JobEditor({
                         </option>
                       ),
                     )}
-                  </select>
+                  </Select>
                 </Field>
               </div>
 
@@ -377,7 +378,7 @@ export function JobEditor({
           <Panel title="Hiring" icon={RiUserStarLine}>
             <div className="flex flex-col gap-3">
               <Field label="Hiring manager">
-                <select
+                <Select
                   name="hiringManagerId"
                   defaultValue={job.hiringManagerId ?? ""}
                   className={cn(inputClass, "cursor-pointer")}
@@ -388,11 +389,11 @@ export function JobEditor({
                       {manager.name}
                     </option>
                   ))}
-                </select>
+                </Select>
               </Field>
 
               <Field label="How to apply">
-                <select
+                <Select
                   name="applyMethod"
                   value={applyMethod}
                   onChange={(event) =>
@@ -407,7 +408,7 @@ export function JobEditor({
                       </option>
                     ),
                   )}
-                </select>
+                </Select>
               </Field>
 
               {applyMethod !== "portal" ? (

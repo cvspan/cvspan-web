@@ -21,6 +21,7 @@ import {
   setCertificateRevoked,
   submitCertificate,
 } from "@/app/actions/certificates";
+import { Select } from "@/components/ui/select";
 
 export function SubmitCertificateButton({
   people,
@@ -49,7 +50,7 @@ export function SubmitCertificateButton({
       action={submitCertificate}
     >
       <Field label="Person" hint={people.length === 0 ? "No one reports to you yet." : undefined}>
-        <select name="userId" required defaultValue="" disabled={people.length === 0} className={fieldClass}>
+        <Select name="userId" required defaultValue="" disabled={people.length === 0} className={fieldClass}>
           <option value="" disabled>
             Choose a person
           </option>
@@ -58,17 +59,17 @@ export function SubmitCertificateButton({
               {person.name} · {person.hint}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
       <Field label="Certificate for">
-        <select name="kind" required defaultValue={INTERNSHIP_KIND} className={fieldClass}>
+        <Select name="kind" required defaultValue={INTERNSHIP_KIND} className={fieldClass}>
           <option value={INTERNSHIP_KIND}>Internship completion</option>
           {programmes.map((programme) => (
             <option key={programme.id} value={programme.id}>
               {programme.name}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
       <Field
         label={isAdmin ? "Note (optional)" : "Why their work deserves it"}

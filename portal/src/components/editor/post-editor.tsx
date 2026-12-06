@@ -9,6 +9,7 @@ import { CoverField } from "./cover-field";
 import { TagField } from "./tag-field";
 import { savePost } from "@/app/actions/website";
 import { cn } from "@/lib/utils";
+import { Select } from "@/components/ui/select";
 
 export type PostDraft = {
   id?: string;
@@ -25,7 +26,7 @@ export type PostDraft = {
 };
 
 const inputClass =
-  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
+  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20 sm:text-body";
 
 export function PostEditor({
   post,
@@ -128,7 +129,7 @@ export function PostEditor({
               </div>
             ) : (
               <div className="flex flex-col gap-2">
-                <select
+                <Select
                   name="categoryId"
                   defaultValue={post.categoryId ?? ""}
                   aria-label="Category"
@@ -140,7 +141,7 @@ export function PostEditor({
                       {category.name}
                     </option>
                   ))}
-                </select>
+                </Select>
                 <button
                   type="button"
                   onClick={() => setNewCategory(true)}

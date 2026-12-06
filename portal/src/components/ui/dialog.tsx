@@ -136,4 +136,4 @@ export function Field({
 }
 
 export const fieldClass =
-  "border-line-input text-primary placeholder:text-muted bg-card h-9 rounded-md border px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
+  "border-line-input text-primary placeholder:text-muted bg-card h-9 rounded-md border px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none aria-expanded:border-brand aria-expanded:ring-3 aria-expanded:ring-brand/20 sm:text-body";

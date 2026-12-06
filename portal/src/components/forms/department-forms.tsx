@@ -13,6 +13,7 @@ import {
   removeFromDepartment,
   updateDepartment,
 } from "@/app/actions/departments";
+import { Select } from "@/components/ui/select";
 
 export function NewDepartmentButton() {
   return (
@@ -81,7 +82,7 @@ export function EditDepartmentButton({
         label="Department head"
         hint={members.length === 0 ? "Add people to the department first." : "Chosen from its members."}
       >
-        <select
+        <Select
           name="headId"
           defaultValue={department.headId ?? ""}
           disabled={members.length === 0}
@@ -93,7 +94,7 @@ export function EditDepartmentButton({
               {member.name}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
     </Dialog>
   );

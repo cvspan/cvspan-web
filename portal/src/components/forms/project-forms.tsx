@@ -40,6 +40,7 @@ import {
   type ProjectRole,
   type ProjectStatus,
 } from "@/lib/project";
+import { Select } from "@/components/ui/select";
 
 const iconButton =
   "text-muted hover:bg-raised hover:text-primary flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:opacity-50";
@@ -184,23 +185,23 @@ function ProjectFields({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Department">
-          <select name="departmentId" defaultValue={project?.departmentId ?? ""} className={fieldClass}>
+          <Select name="departmentId" defaultValue={project?.departmentId ?? ""} className={fieldClass}>
             <option value="">No department</option>
             {departments.map((department) => (
               <option key={department.id} value={department.id}>
                 {department.name}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Status">
-          <select name="status" defaultValue={project?.status ?? "not_started"} className={fieldClass}>
+          <Select name="status" defaultValue={project?.status ?? "not_started"} className={fieldClass}>
             {projectStatuses.map((status) => (
               <option key={status} value={status}>
                 {projectStatusLabels[status]}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       </div>
 
@@ -220,7 +221,7 @@ function ProjectFields({
           label="Project manager"
           hint="They manage the people and every part of the project. A member chosen here becomes a Manager."
         >
-          <select name="leadId" defaultValue="" className={fieldClass}>
+          <Select name="leadId" defaultValue="" className={fieldClass}>
             <option value="">Assign later</option>
             {leads.map((person) => (
               <option key={person.id} value={person.id}>
@@ -228,7 +229,7 @@ function ProjectFields({
                 {person.isMember ? " (will become a Manager)" : ""}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       ) : null}
     </>
@@ -338,7 +339,7 @@ export function ProjectStatusSelect({
   const [pending, startTransition] = useTransition();
 
   return (
-    <select
+    <Select
       aria-label="Project status"
       value={status}
       disabled={pending}
@@ -349,14 +350,14 @@ export function ProjectStatusSelect({
           router.refresh();
         })
       }
-      className={`${fieldClass} h-9 cursor-pointer py-0 pr-8 disabled:opacity-60`}
+      className={`${fieldClass} h-9 py-0`}
     >
       {projectStatuses.map((value) => (
         <option key={value} value={value}>
           {projectStatusLabels[value]}
         </option>
       ))}
-    </select>
+    </Select>
   );
 }
 
@@ -386,13 +387,13 @@ export function AddMembersButton({
     >
       <input type="hidden" name="projectId" value={projectId} />
       <Field label="Role">
-        <select name="role" defaultValue="contributor" className={fieldClass}>
+        <Select name="role" defaultValue="contributor" className={fieldClass}>
           {projectRoles.map((role) => (
             <option key={role} value={role}>
               {projectRoleLabels[role]}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
       <PeoplePicker people={people} emptyLabel="Everyone is already on this project." />
     </Dialog>
@@ -417,7 +418,7 @@ export function MemberRoleSelect({
   const [pending, startTransition] = useTransition();
 
   return (
-    <select
+    <Select
       aria-label={`Project role for ${name}`}
       value={role}
       disabled={pending}
@@ -428,7 +429,7 @@ export function MemberRoleSelect({
           router.refresh();
         })
       }
-      className="border-line-input text-primary h-8 w-36 cursor-pointer rounded-md border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
+      className="border-line-strong text-primary bg-card h-8 w-36 rounded-md border px-2 text-body outline-none"
     >
       {projectRoles.map((value) => (
         <option key={value} value={value} disabled={value === "lead" && !canBeManager && role !== "lead"}>
@@ -436,7 +437,7 @@ export function MemberRoleSelect({
           {value === "lead" && !canBeManager ? " (admins can promote)" : ""}
         </option>
       ))}
-    </select>
+    </Select>
   );
 }
 
@@ -532,13 +533,13 @@ export function MilestoneButton({
         </Field>
       </div>
       <Field label="Status">
-        <select name="status" defaultValue={milestone?.status ?? "not_started"} className={fieldClass}>
+        <Select name="status" defaultValue={milestone?.status ?? "not_started"} className={fieldClass}>
           {milestoneStatuses.map((status) => (
             <option key={status} value={status}>
               {milestoneStatusLabels[status]}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
       <Field label="Notes">
         <textarea
@@ -641,23 +642,23 @@ export function NewProjectTaskButton({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Assignee">
-          <select name="assigneeId" defaultValue={defaultAssigneeId ?? members[0]?.id} className={fieldClass}>
+          <Select name="assigneeId" defaultValue={defaultAssigneeId ?? members[0]?.id} className={fieldClass}>
             {members.map((member) => (
               <option key={member.id} value={member.id}>
                 {member.name}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
         <Field label="Milestone">
-          <select name="milestoneId" defaultValue="" className={fieldClass}>
+          <Select name="milestoneId" defaultValue="" className={fieldClass}>
             <option value="">None</option>
             {milestones.map((milestone) => (
               <option key={milestone.id} value={milestone.id}>
                 {milestone.title}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       </div>
 
@@ -666,11 +667,11 @@ export function NewProjectTaskButton({
           <input name="dueAt" type="date" className={fieldClass} />
         </Field>
         <Field label="Priority">
-          <select name="priority" defaultValue="normal" className={fieldClass}>
+          <Select name="priority" defaultValue="normal" className={fieldClass}>
             <option value="low">Low</option>
             <option value="normal">Normal</option>
             <option value="high">High</option>
-          </select>
+          </Select>
         </Field>
       </div>
     </Dialog>
@@ -716,18 +717,18 @@ export function PostUpdateForm({ projectId }: { projectId: string }) {
         />
       </label>
       <div className="flex flex-wrap items-center gap-3">
-        <select
+        <Select
           name="health"
           defaultValue="on_track"
           aria-label="How is the project going?"
-          className={`${fieldClass} h-9 w-auto cursor-pointer py-0 pr-8`}
+          className={`${fieldClass} h-9 w-auto py-0`}
         >
           {(Object.keys(reportedHealthLabels) as (keyof typeof reportedHealthLabels)[]).map((key) => (
             <option key={key} value={key}>
               {reportedHealthLabels[key]}
             </option>
           ))}
-        </select>
+        </Select>
         <Button type="submit" disabled={pending}>
           {pending ? "Posting…" : "Post update"}
         </Button>

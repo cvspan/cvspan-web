@@ -9,6 +9,7 @@ import { Field, fieldClass } from "@/components/ui/dialog";
 import { deleteTask, updateTask } from "@/app/actions/tasks";
 import { BOARD_STATUSES, positionBetween, type BoardStatus, type BoardTask } from "@/lib/board";
 import { taskStatusLabels } from "@/lib/format";
+import { Select } from "@/components/ui/select";
 
 export type BoardPerson = { id: string; name: string };
 export type BoardProject = { id: string; name: string; code: string };
@@ -123,15 +124,15 @@ export function TaskDialog({
           <div className="flex flex-col gap-4 overflow-y-auto p-4">
             <Field label="Status">
               {canEdit ? (
-                <select name="status" defaultValue={task.status} className={fieldClass}>
+                <Select name="status" defaultValue={task.status} className={fieldClass}>
                   {BOARD_STATUSES.map((status) => (
                     <option key={status} value={status}>
                       {taskStatusLabels[status]}
                     </option>
                   ))}
-                </select>
+                </Select>
               ) : (
-                <select
+                <Select
                   value={task.status}
                   disabled={!canMove || pending}
                   onChange={(event) =>
@@ -148,7 +149,7 @@ export function TaskDialog({
                       {taskStatusLabels[status]}
                     </option>
                   ))}
-                </select>
+                </Select>
               )}
             </Field>
 
@@ -167,36 +168,36 @@ export function TaskDialog({
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Assignee">
-                    <select name="assigneeId" defaultValue={task.assigneeId ?? ""} className={fieldClass}>
+                    <Select name="assigneeId" defaultValue={task.assigneeId ?? ""} className={fieldClass}>
                       <option value="">Unassigned</option>
                       {people.map((person) => (
                         <option key={person.id} value={person.id}>
                           {person.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </Field>
                   <Field label="Project">
-                    <select name="projectId" defaultValue={task.projectId ?? ""} className={fieldClass}>
+                    <Select name="projectId" defaultValue={task.projectId ?? ""} className={fieldClass}>
                       <option value="">No project</option>
                       {projects.map((project) => (
                         <option key={project.id} value={project.id}>
                           {project.name} ({project.code})
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </Field>
                   <Field label="Due date">
                     <input name="dueAt" type="date" defaultValue={dateValue(task.dueAt)} className={fieldClass} />
                   </Field>
                   <Field label="Priority">
-                    <select name="priority" defaultValue={task.priority} className={fieldClass}>
+                    <Select name="priority" defaultValue={task.priority} className={fieldClass}>
                       {(["low", "normal", "high"] as const).map((priority) => (
                         <option key={priority} value={priority}>
                           {priorityLabels[priority]}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </Field>
                 </div>
               </>

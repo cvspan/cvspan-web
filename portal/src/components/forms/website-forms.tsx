@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { RiArrowDownSLine, RiCheckLine, RiCloseLine, RiDeleteBin6Line } from "@remixicon/react";
+import { RiCheckLine, RiCloseLine, RiDeleteBin6Line } from "@remixicon/react";
 import { useRouter } from "next/navigation";
 import { toneClasses } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { jobStageLabels } from "@/lib/format";
 import { statusTone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
 import { declinePost, deleteJob, publishPost, setJobStage, submitPostForReview } from "@/app/actions/website";
+import { Select } from "@/components/ui/select";
 
 /** What can be done to a post from the list: send a draft for review, or (admins) decide on one. */
 export function PostActions({
@@ -113,8 +114,7 @@ export function JobStageSelect({ jobId, stage, title }: { jobId: string; stage: 
   const router = useRouter();
 
   return (
-    <span className="relative inline-flex">
-      <select
+    <Select
         aria-label={`Status of ${title}`}
         value={stage}
         disabled={pending}
@@ -125,7 +125,7 @@ export function JobStageSelect({ jobId, stage, title }: { jobId: string; stage: 
           })
         }
         className={cn(
-          "inline-flex h-7 cursor-pointer appearance-none items-center rounded-full border py-0 pr-7 pl-3 text-body font-semibold outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-wait disabled:opacity-60",
+          "h-7 rounded-full border py-0 pr-2 pl-3 text-body font-medium outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-wait",
           toneClasses[statusTone(stage)],
         )}
       >
@@ -134,9 +134,7 @@ export function JobStageSelect({ jobId, stage, title }: { jobId: string; stage: 
             {jobStageLabels[value]}
           </option>
         ))}
-      </select>
-      <RiArrowDownSLine size={16} aria-hidden className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2" />
-    </span>
+      </Select>
   );
 }
 

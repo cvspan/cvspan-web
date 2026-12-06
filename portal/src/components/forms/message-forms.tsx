@@ -4,6 +4,7 @@ import { RiAddLine } from "@remixicon/react";
 import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { messagePerson } from "@/app/actions/messages";
+import { Select } from "@/components/ui/select";
 
 export function NewMessageButton({ people }: { people: { id: string; name: string }[] }) {
   return (
@@ -22,13 +23,13 @@ export function NewMessageButton({ people }: { people: { id: string; name: strin
       }}
     >
       <Field label="Who">
-        <select name="personId" className={fieldClass}>
+        <Select name="personId" className={fieldClass}>
           {people.map((person) => (
             <option key={person.id} value={person.id}>
               {person.name}
             </option>
           ))}
-        </select>
+        </Select>
       </Field>
     </Dialog>
   );

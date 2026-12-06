@@ -4,6 +4,7 @@ import { RiAddLine, RiUserUnfollowLine } from "@remixicon/react";
 import { addAdmin, removeAdmin } from "@/app/actions/people";
 import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
+import { Select } from "@/components/ui/select";
 
 /** Super admins only: pick someone from the people who can sign in and make them an Admin. */
 export function AddAdminButton({ candidates }: { candidates: { id: string; name: string; hint: string }[] }) {
@@ -25,7 +26,7 @@ export function AddAdminButton({ candidates }: { candidates: { id: string; name:
         <p className="text-muted text-body">Everyone who can sign in is already an Admin or a Super admin. Invite someone from People first.</p>
       ) : (
         <Field label="Who">
-          <select name="userId" required defaultValue="" className={fieldClass}>
+          <Select name="userId" required defaultValue="" className={fieldClass}>
             <option value="" disabled>
               Choose a person
             </option>
@@ -34,7 +35,7 @@ export function AddAdminButton({ candidates }: { candidates: { id: string; name:
                 {person.name} · {person.hint}
               </option>
             ))}
-          </select>
+          </Select>
         </Field>
       )}
     </Dialog>
