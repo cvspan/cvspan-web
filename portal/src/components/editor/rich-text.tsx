@@ -210,6 +210,12 @@ export function RichTextEditor({
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [imageError, setImageError] = useState<string | null>(null);
+  /**
+   * What the hidden input posts. Kept in state, updated by the editor's own change event: reading
+   * editor.getHTML() while rendering only works if something else happens to redraw this component
+   * (the blog editor's word counter did, the job editor has none), so edits were silently lost.
+   */
+  const [html, setHtml] = useState(defaultValue);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -232,6 +238,7 @@ export function RichTextEditor({
       },
     },
     onUpdate: ({ editor }) => {
+      setHtml(editor.getHTML());
       const words = editor.getText().split(/\s+/).filter(Boolean).length;
       onStats?.({ words, minutes: Math.max(1, Math.round(words / 200)) });
     },
@@ -277,7 +284,7 @@ export function RichTextEditor({
       >
         <EditorContent editor={editor} className="flex-1" />
       </div>
-      <input type="hidden" name={name} value={htmlForStorage(editor?.getHTML() ?? defaultValue)} readOnly />
+      <input type="hidden" name={name} value={htmlForStorage(html)} readOnly />
     </div>
   );
 }
