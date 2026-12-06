@@ -3,6 +3,7 @@ import { drizzle as drizzleNeon, type NeonHttpDatabase } from "drizzle-orm/neon-
 import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { createResilientFetch } from "@/lib/resilient-fetch";
+import { driverFor } from "./driver";
 import * as schema from "./schema";
 
 /*
@@ -22,17 +23,7 @@ if (!url) {
   throw new Error("DATABASE_URL is not set. Copy .env.example to .env.local and add your Postgres connection string.");
 }
 
-export type Driver = "neon" | "postgres";
-
-export function driverFor(connectionString: string, forced = process.env.DATABASE_DRIVER): Driver {
-  if (forced === "neon" || forced === "postgres") return forced;
-  try {
-    return new URL(connectionString).hostname.endsWith(".neon.tech") ? "neon" : "postgres";
-  } catch {
-    return "postgres";
-  }
-}
-
+export { driverFor, type Driver } from "./driver";
 export const driver = driverFor(url);
 
 type Db = NeonHttpDatabase<typeof schema>;
