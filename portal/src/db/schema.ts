@@ -820,6 +820,8 @@ export const jobListings = pgTable("job_listings", {
   stage: jobStageEnum("stage").default("draft").notNull(),
   postedAt: timestamp("posted_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  /** Times the role's page on the website was opened, counted once per visitor session. */
+  views: integer("views").default(0).notNull(),
 });
 
 export const applications = pgTable("applications", {
@@ -832,6 +834,9 @@ export const applications = pgTable("applications", {
   stage: applicationStageEnum("stage").default("applied").notNull(),
   notes: text("notes"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  /** When someone in the team first opened the application, and who. Empty means unread. */
+  openedAt: timestamp("opened_at", { withTimezone: true }),
+  openedBy: uuid("opened_by").references(() => users.id, { onDelete: "set null" }),
 },
   (table) => [
     index("applications_job_idx").on(table.jobId),

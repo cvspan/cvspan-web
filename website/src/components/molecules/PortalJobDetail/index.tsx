@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import Button from '@/components/molecules/Button';
 import PortalHtml from '@/components/molecules/PortalContent/PortalHtml';
 import { ANIMATE_PROPS } from '@/helpers/motion';
-import type { PortalJobDetail } from '@/lib/portal';
+import { recordJobView, type PortalJobDetail } from '@/lib/portal';
 import ApplyForm from './ApplyForm';
 
 /** Where the "Apply here" button goes: the form below, an email, or an external page. */
@@ -218,6 +218,9 @@ const ApplyButton = ({ job }: { job: PortalJobDetail }) => (
 
 /** A role published from the CVSpan Portal. Mirrors the layout of the original hand-written role pages. */
 const PortalJobDetailView = ({ job }: { job: PortalJobDetail }) => {
+    // One view per visit, shown to the team beside the number of applications.
+    React.useEffect(() => recordJobView(job.slug), [job.slug]);
+
     return (
         <section className="py-[80px] lg:py-[120px]">
             <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-[32px] px-[16px] lg:flex-row">

@@ -33,7 +33,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const [row] = await db.select().from(applicationResumes).where(eq(applicationResumes.applicationId, id)).limit(1);
   if (!row) return new Response("Not found", { status: 404 });
 
-  const wantsView = new URL(request.url).searchParams.get("view") === "1";
+  const query = new URL(request.url).searchParams;
+  const wantsView = query.get("view") === "1";
+  const embed = query.get("embed") === "1";
   const kind = resumeKind(row.contentType);
 
   if (wantsView && kind === "pdf") {
@@ -57,6 +59,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         page = viewerPage({
           filename: row.filename,
           downloadHref,
+          embed,
           bodyHtml: bodyHtml.trim() ? bodyHtml : undefined,
           notice: "There is no text in this file to show. Download it to open it.",
         });
@@ -64,6 +67,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         page = viewerPage({
           filename: row.filename,
           downloadHref,
+          embed,
           notice: "This file could not be read here. Download it to open it.",
         });
       }
@@ -71,6 +75,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       page = viewerPage({
         filename: row.filename,
         downloadHref,
+        embed,
         notice: "This is an older Word file (.doc), which cannot be shown in the browser. Download it to open it.",
       });
     }

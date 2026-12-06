@@ -20,6 +20,7 @@
     "db:migrate-password-links": "tsx --env-file=.env.local src/db/migrate-password-links.ts",
     "db:migrate-application-unique": "tsx --env-file=.env.local src/db/migrate-application-unique.ts",
     "db:migrate-newsletter": "tsx --env-file=.env.local src/db/migrate-newsletter.ts",
+    "db:migrate-applicant-review": "tsx --env-file=.env.local src/db/migrate-applicant-review.ts",
     "db:create-admin": "tsx src/db/create-admin.ts",
     "db:migrate-access": "tsx --env-file=.env.local src/db/migrate-access.ts",
     "db:migrate-presence": "tsx --env-file=.env.local src/db/migrate-presence.ts",

@@ -532,7 +532,10 @@ export async function getJobListings() {
       updatedAt: jobListings.updatedAt,
       department: departments.name,
       hiringManager: users.name,
+      views: jobListings.views,
       applicants: count(applications.id),
+      /** Applications nobody in the team has opened yet. */
+      unread: sql<number>`count(${applications.id}) filter (where ${applications.openedAt} is null)`,
     })
     .from(jobListings)
     .leftJoin(departments, eq(jobListings.departmentId, departments.id))
@@ -541,7 +544,7 @@ export async function getJobListings() {
     .groupBy(jobListings.id, departments.name, users.name)
     .orderBy(desc(jobListings.updatedAt));
 
-  return rows.map((row) => ({ ...row, applicants: Number(row.applicants) }));
+  return rows.map((row) => ({ ...row, applicants: Number(row.applicants), unread: Number(row.unread) }));
 }
 
 export async function getJobById(id: string) {
@@ -569,7 +572,9 @@ export async function getApplicationsFor(jobId: string) {
       stage: applications.stage,
       notes: applications.notes,
       createdAt: applications.createdAt,
+      openedAt: applications.openedAt,
       resumeName: applicationResumes.filename,
+      resumeType: applicationResumes.contentType,
     })
     .from(applications)
     .leftJoin(applicationResumes, eq(applicationResumes.applicationId, applications.id))
@@ -588,11 +593,15 @@ export async function getApplicationDetail(jobId: string, applicationId: string)
       stage: applications.stage,
       notes: applications.notes,
       createdAt: applications.createdAt,
+      openedAt: applications.openedAt,
+      openedBy: users.name,
       resumeName: applicationResumes.filename,
       resumeSize: applicationResumes.size,
+      resumeType: applicationResumes.contentType,
     })
     .from(applications)
     .leftJoin(applicationResumes, eq(applicationResumes.applicationId, applications.id))
+    .leftJoin(users, eq(users.id, applications.openedBy))
     .where(and(eq(applications.id, applicationId), eq(applications.jobId, jobId)))
     .limit(1);
   return row ?? null;

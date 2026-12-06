@@ -41,6 +41,7 @@ export default async function CareersPage() {
     },
     { label: "Drafts", value: jobs.filter((job) => job.stage === "draft").length },
     { label: "Applicants", value: jobs.reduce((sum, job) => sum + job.applicants, 0) },
+    { label: "Unread", value: jobs.reduce((sum, job) => sum + job.unread, 0) },
   ];
 
   return (
@@ -73,7 +74,7 @@ export default async function CareersPage() {
         pipeline creates their portal account with the right department and employment type.
       </p>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-3 xl:grid-cols-5">
         {counts.map((item) => (
           <Card key={item.label} className="p-4">
             <p className="text-muted text-caption font-medium">
@@ -140,7 +141,7 @@ export default async function CareersPage() {
         ) : (
           <Table>
             <Thead
-              columns={["Role", "Type and pay", "Applicants", "Closes", "Status", ""]}
+              columns={["Role", "Type and pay", "Applicants and views", "Closes", "Status", ""]}
             />
             <tbody>
               {jobs.map((job) => {
@@ -191,17 +192,25 @@ export default async function CareersPage() {
 
                     <Td className="whitespace-nowrap">
                       <Link
-                        href={`/careers/${job.id}/applicants`}
+                        href={`/careers/${job.id}/applicants${job.unread > 0 ? "?show=unread" : ""}`}
                         className={
                           job.applicants > 0
-                            ? "bg-accent-soft text-accent inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-caption font-semibold hover:underline"
-                            : "text-muted border-line hover:text-primary inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-caption font-semibold"
+                            ? "bg-accent-soft text-accent inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-caption font-medium hover:underline"
+                            : "text-muted border-line hover:text-primary inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-caption font-medium"
                         }
-                        aria-label={`${job.applicants} applicants for ${job.title}`}
+                        aria-label={`${job.applicants} applicants for ${job.title}${job.unread > 0 ? `, ${job.unread} unread` : ""}`}
                       >
                         <RiGroupLine size={14} aria-hidden />
                         {job.applicants} {job.applicants === 1 ? "applicant" : "applicants"}
+                        {job.unread > 0 ? (
+                          <span className="bg-brand text-on-accent -mr-1.5 rounded-full px-1.5 text-tiny leading-4 font-semibold">
+                            {job.unread} new
+                          </span>
+                        ) : null}
                       </Link>
+                      <span className="text-muted tabular mt-1 block text-caption">
+                        {job.views.toLocaleString("en-GB")} {job.views === 1 ? "view" : "views"}
+                      </span>
                     </Td>
 
                     <Td className="whitespace-nowrap">

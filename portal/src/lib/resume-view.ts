@@ -61,8 +61,11 @@ export function viewerPage({
   bodyHtml,
   notice,
   downloadHref,
+  embed = false,
 }: {
   filename: string;
+  /** Shown inside the portal's applicant panel, which has its own title and Download button. */
+  embed?: boolean;
   /** Already cleaned HTML. */
   bodyHtml?: string;
   /** Shown instead of the document when it cannot be previewed. */
@@ -93,10 +96,13 @@ export function viewerPage({
   main td, main th { border: 1px solid #e4e4e7; padding: 6px 10px; text-align: left; vertical-align: top; }
   main a { color: #2437f2; }
   .notice { color: #52525b; }
+  body.embed { background: #fff; }
+  body.embed header { display: none; }
+  body.embed main { margin: 0; max-width: none; border: 0; border-radius: 0; padding: 32px 36px; }
   @media (max-width: 700px) { main { margin: 0; border-radius: 0; border-width: 1px 0; padding: 28px 20px; } header { padding: 12px 16px; } }
 </style>
 </head>
-<body>
+<body${embed ? ' class="embed"' : ""}>
 <header>
   <span>${name}<small>Preview of the text. Pictures and exact layout are left out; download the file for the original.</small></span>
   <a class="button" href="${escapeHtml(downloadHref)}">Download</a>

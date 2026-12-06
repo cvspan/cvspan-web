@@ -168,6 +168,23 @@ export async function submitApplication(slug: string, form: FormData): Promise<s
 }
 
 /**
+ * Tells the portal someone opened a role's page, so the team sees views beside applications. Counted
+ * once per browser session per role (a refresh is not a new view), and it never blocks or breaks the page.
+ */
+export function recordJobView(slug: string) {
+    try {
+        const key = `cvspan-job-viewed:${slug}`;
+        if (window.sessionStorage.getItem(key)) return;
+        window.sessionStorage.setItem(key, '1');
+    } catch {
+        // Storage can be switched off; count the view anyway.
+    }
+    fetch(`${PORTAL_API_URL}/careers/${encodeURIComponent(slug)}/view`, { method: 'POST', keepalive: true }).catch(
+        () => undefined,
+    );
+}
+
+/**
  * Asks the portal to sign an email address up for the newsletter. The portal sends a link to confirm the
  * address; they join only once they click it. Resolves with a message to show, and whether it worked.
  */
