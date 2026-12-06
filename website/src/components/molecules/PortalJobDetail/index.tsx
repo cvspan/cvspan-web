@@ -16,6 +16,101 @@ function applyHref(job: PortalJobDetail) {
     return '#apply';
 }
 
+/** "21 October 2026". Fixed to UTC so the server and the browser always print the same day. */
+function formatDate(isoDate: string) {
+    return new Date(isoDate).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    });
+}
+
+/** Whole days until the closing date, counting the closing day itself. Negative once it has passed. */
+function daysUntil(isoDate: string) {
+    const lastMoment = new Date(`${isoDate.slice(0, 10)}T23:59:59Z`).getTime();
+    return Math.ceil((lastMoment - Date.now()) / 86_400_000);
+}
+
+function openingsLabel(count: number) {
+    return count === 1 ? '1 opening' : `${count} openings`;
+}
+
+/** One label and value in the "Role at a glance" panel. */
+const Fact = ({ label, value, note }: { label: string; value: string; note?: React.ReactNode }) => (
+    <div className="min-w-0">
+        <dt className="mb-1 font-eudoxus text-[12px] font-medium uppercase tracking-[0.08em] text-[#767676]">
+            {label}
+        </dt>
+        <dd className="font-eudoxus text-[16px] font-medium leading-[24px] text-[#1a1a1a]">
+            {value}
+            {note}
+        </dd>
+    </div>
+);
+
+/** "12 days left", or a calm "Closing today". Nothing once the date has gone. */
+const DaysLeft = ({ closingDate }: { closingDate: string }) => {
+    const days = daysUntil(closingDate);
+    if (days < 0) return null;
+    const urgent = days <= 7;
+    return (
+        <span
+            suppressHydrationWarning
+            className={`ml-2 inline-block rounded-[20px] px-2 py-[2px] align-middle font-eudoxus text-[12px] font-medium ${
+                urgent ? 'bg-[#FEF0C7] text-[#93370D]' : 'bg-[#1a1aff]/10 text-[#1a1aff]'
+            }`}
+        >
+            {days === 0 ? 'Closes today' : days === 1 ? '1 day left' : `${days} days left`}
+        </span>
+    );
+};
+
+/** Everything a person weighs before applying, in one place instead of a row of small pills. */
+const RoleAtAGlance = ({ job }: { job: PortalJobDetail }) => {
+    const closed = job.closingDate ? daysUntil(job.closingDate) < 0 : false;
+    const where = job.location ?? job.workModeLabel;
+    const mode = job.location && job.workModeLabel ? job.workModeLabel : null;
+
+    return (
+        <section
+            aria-label="Role at a glance"
+            className="mb-10 rounded-[16px] border-[1px] border-[#E6E6E6] bg-[#FAFAFA] p-5 lg:p-6"
+        >
+            {job.salary && (
+                <div className="mb-5 rounded-[12px] bg-[#1a1aff]/[0.06] px-4 py-3">
+                    <p className="mb-1 font-eudoxus text-[12px] font-medium uppercase tracking-[0.08em] text-[#1a1aff]">
+                        Pay
+                    </p>
+                    <p className="font-eudoxus text-[20px] font-semibold leading-[28px] text-[#1a1aff] lg:text-[24px] lg:leading-[32px]">
+                        {job.salary.display}
+                    </p>
+                </div>
+            )}
+
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-3">
+                <Fact label="Employment" value={job.employmentLabel} />
+                <Fact label="Level" value={job.seniorityLabel} />
+                <Fact label="Openings" value={openingsLabel(job.openings)} />
+                <Fact
+                    label="Where"
+                    value={where}
+                    note={mode ? <span className="block text-[14px] font-normal text-[#767676]">{mode}</span> : null}
+                />
+                {job.experience && <Fact label="Experience" value={job.experience} />}
+                {job.language && <Fact label="Language" value={job.language} />}
+                {job.closingDate && (
+                    <Fact
+                        label="Applications close"
+                        value={closed ? `${formatDate(job.closingDate)} (closed)` : formatDate(job.closingDate)}
+                        note={closed ? null : <DaysLeft closingDate={job.closingDate} />}
+                    />
+                )}
+            </dl>
+        </section>
+    );
+};
+
 const ApplyButton = ({ job }: { job: PortalJobDetail }) => (
     <Link href={applyHref(job)}>
         <Button
@@ -31,16 +126,6 @@ const ApplyButton = ({ job }: { job: PortalJobDetail }) => (
 
 /** A role published from the CVSpan Portal. Mirrors the layout of the original hand-written role pages. */
 const PortalJobDetailView = ({ job }: { job: PortalJobDetail }) => {
-    const facts = [
-        job.employmentLabel,
-        job.seniorityLabel,
-        job.experience,
-        job.location ?? job.workModeLabel,
-        job.language,
-    ]
-        .filter(Boolean)
-        .filter((fact, index, all) => all.indexOf(fact) === index) as string[];
-
     return (
         <section className="py-[80px] lg:py-[120px]">
             <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-[32px] px-[16px] lg:flex-row">
@@ -49,6 +134,15 @@ const PortalJobDetailView = ({ job }: { job: PortalJobDetail }) => {
                     className="hidden h-auto w-full max-w-full flex-col lg:sticky lg:top-[100px] lg:flex lg:h-[264px] lg:max-w-[200px]"
                 >
                     <ApplyButton job={job} />
+                    <p className="mt-3 text-center font-eudoxus text-[13px] leading-[20px] text-[#767676]">
+                        {openingsLabel(job.openings)}
+                        {job.closingDate && daysUntil(job.closingDate) >= 0 && (
+                            <>
+                                <br />
+                                Closes {formatDate(job.closingDate)}
+                            </>
+                        )}
+                    </p>
                 </motion.div>
 
                 <div className="ml-auto w-full pt-[60px] lg:max-w-[800px] lg:pt-0">
@@ -61,26 +155,13 @@ const PortalJobDetailView = ({ job }: { job: PortalJobDetail }) => {
                                 {job.department.name}
                             </span>
                         )}
-                        <ul className="mt-6 flex flex-wrap gap-[8px]">
-                            {facts.map((fact) => (
-                                <li
-                                    key={fact}
-                                    className="rounded-[20px] bg-[#F4F4F4] px-3 py-2 font-eudoxus text-[14px] font-medium text-[#1A1A1A]"
-                                >
-                                    {fact}
-                                </li>
-                            ))}
-                            {job.salary && (
-                                <li className="rounded-[20px] bg-[#F4F4F4] px-3 py-2 font-eudoxus text-[14px] font-medium text-[#1A1A1A]">
-                                    {job.salary.display}
-                                </li>
-                            )}
-                        </ul>
                     </div>
 
                     {job.summary && (
                         <p className="mb-8 font-eudoxus text-[18px] leading-[28px] text-[#1a1a1a]">{job.summary}</p>
                     )}
+
+                    <RoleAtAGlance job={job} />
 
                     <PortalHtml html={job.descriptionHtml} />
 
@@ -100,18 +181,6 @@ const PortalJobDetailView = ({ job }: { job: PortalJobDetail }) => {
                                 ))}
                             </ul>
                         </div>
-                    )}
-
-                    {job.closingDate && (
-                        <p className="mt-10 font-eudoxus text-[14px] text-[#484848]">
-                            Applications close on{' '}
-                            {new Date(job.closingDate).toLocaleDateString('en-GB', {
-                                day: 'numeric',
-                                month: 'long',
-                                year: 'numeric',
-                            })}
-                            .
-                        </p>
                     )}
 
                     {job.apply.method === 'portal' && (
