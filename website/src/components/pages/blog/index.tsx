@@ -34,7 +34,13 @@ const BlogList = ({ query, initial }: { query: string; initial: BlogData | null 
             <Bloglanding query={query} onSearch={search} searching={pending} />
             {/* Keyed by the search so a new search starts from its own server-rendered results. */}
             <div className={pending ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
-                <BlogCards key={query} query={query} initial={initial} onClearSearch={() => search('')} />
+                <BlogCards
+                    key={query}
+                    query={query}
+                    initial={initial}
+                    onClearSearch={() => search('')}
+                    containerClassname="min-h-screen"
+                />
             </div>
         </>
     );
