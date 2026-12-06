@@ -11,6 +11,7 @@ const fieldClass =
 /** Application form for roles that take applications through the portal. */
 const ApplyForm = ({ slug, title }: { slug: string; title: string }) => {
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+    const [sentTo, setSentTo] = useState('');
     const [error, setError] = useState<string | null>(null);
 
     async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -34,6 +35,7 @@ const ApplyForm = ({ slug, title }: { slug: string; title: string }) => {
         } else {
             // A finished application is the site's main conversion.
             trackEvent('generate_lead', { lead_type: 'job_application', job: slug });
+            setSentTo(String(form.get('email') ?? '').trim());
             setStatus('sent');
         }
     }
@@ -45,7 +47,8 @@ const ApplyForm = ({ slug, title }: { slug: string; title: string }) => {
                     Application received
                 </p>
                 <p className="font-eudoxus text-[16px] text-[#484848]">
-                    Thank you for applying for {title}. The team will be in touch by email.
+                    Thank you for applying for {title}. {sentTo ? `We have sent a confirmation to ${sentTo}. ` : ''}The
+                    team will be in touch by email.
                 </p>
             </div>
         );

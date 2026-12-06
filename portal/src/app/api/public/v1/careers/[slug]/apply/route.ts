@@ -3,10 +3,13 @@ import { z } from "zod";
 import { batch, db } from "@/db";
 import { applicationResumes, applications, jobListings, users } from "@/db/schema";
 import { notify } from "@/app/actions/guards";
-import { allowedOrigins, corsHeaders, preflight } from "@/lib/public-api";
+import { sendEmail } from "@/lib/email";
+import { applicationReceivedEmail } from "@/lib/email-templates";
+import { allowedOrigins, corsHeaders, portalPublicUrl, preflight } from "@/lib/public-api";
 import { normalizeUrl } from "@/lib/project-links";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { checkResume, safeFilename } from "@/lib/resume";
+import { websiteJobUrl } from "@/lib/website";
 
 /** A few attempts an hour per address: enough for a real applicant, awkward for a script. */
 const limiter = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });
@@ -94,6 +97,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
   const [job] = await db
     .select({
       id: jobListings.id,
+      slug: jobListings.slug,
       title: jobListings.title,
       applyMethod: jobListings.applyMethod,
       hiringManagerId: jobListings.hiringManagerId,
@@ -113,29 +117,40 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     return reply(request, 409, { error: "This role takes applications another way. Use the link on the listing." });
   }
 
-  /** Applying twice with the same email isn't an error for the candidate, and isn't stored twice. */
+  /**
+   * One application per person per role. The same email, in any capitals, cannot apply again: the answer
+   * says so plainly, and nothing new is stored or emailed. (The database enforces this too, for two
+   * submissions that arrive at the same moment.)
+   */
+  const alreadyApplied = "You have already applied for this role with this email. We have your application and will be in touch.";
   const [existing] = await db
     .select({ id: applications.id })
     .from(applications)
-    .where(and(eq(applications.jobId, job.id), eq(applications.candidateEmail, email)))
+    .where(and(eq(applications.jobId, job.id), sql`lower(${applications.candidateEmail}) = ${email}`))
     .limit(1);
-  if (existing) return reply(request, 201, { ok: true });
+  if (existing) return reply(request, 409, { error: alreadyApplied });
 
   const notes = [message, portfolio ? `Portfolio: ${portfolio}` : null].filter(Boolean).join("\n\n") || null;
   /** One batch, so an application never exists without the CV it came with. */
   const applicationId = crypto.randomUUID();
-  await batch((db) => [
-    db
-      .insert(applications)
-      .values({ id: applicationId, jobId: job.id, candidateName: name, candidateEmail: email, notes }),
-    db.insert(applicationResumes).values({
-      applicationId,
-      filename: safeFilename(file.name, resume.extension),
-      contentType: resume.contentType,
-      size: bytes.byteLength,
-      data: Buffer.from(bytes),
-    }),
-  ]);
+  try {
+    await batch((db) => [
+      db
+        .insert(applications)
+        .values({ id: applicationId, jobId: job.id, candidateName: name, candidateEmail: email, notes }),
+      db.insert(applicationResumes).values({
+        applicationId,
+        filename: safeFilename(file.name, resume.extension),
+        contentType: resume.contentType,
+        size: bytes.byteLength,
+        data: Buffer.from(bytes),
+      }),
+    ]);
+  } catch (error) {
+    /** Two submissions for the same person and role at the same moment: the second one loses. */
+    if (isDuplicateApplication(error)) return reply(request, 409, { error: alreadyApplied });
+    throw error;
+  }
 
   /** Tell whoever is hiring: the hiring manager, else the admins. */
   const recipients = job.hiringManagerId
@@ -151,7 +166,27 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     recipients.map((id) => notify(id, `${name} applied for ${job.title}`, `/careers/${job.id}/applicants`, "careers")),
   );
 
+  /**
+   * Tell the candidate it arrived. A mail problem must never undo or hide an application that was saved,
+   * so a failure is only logged.
+   */
+  const confirmation = applicationReceivedEmail({
+    name,
+    jobTitle: job.title,
+    jobUrl: websiteJobUrl(job.slug),
+    portalUrl: portalPublicUrl(request),
+  });
+  const sent = await sendEmail({ to: email, ...confirmation });
+  if (!sent.ok) console.error(`Could not send an application confirmation: ${sent.error}`);
+
   return reply(request, 201, { ok: true });
+}
+
+/** The database's "this row already exists" answer, however the driver wraps it. */
+function isDuplicateApplication(error: unknown) {
+  const text = (value: unknown): string => (value instanceof Error ? `${value.message} ${text(value.cause)}` : "");
+  const code = (error as { code?: string; cause?: { code?: string } } | null);
+  return code?.code === "23505" || code?.cause?.code === "23505" || text(error).includes("applications_job_email_idx");
 }
 
 export const OPTIONS = (request: Request) => preflight(request, { write: true });

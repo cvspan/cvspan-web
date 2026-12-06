@@ -133,3 +133,33 @@ describe("newsletter emails", async () => {
     assert.equal(htmlToText("<p>One &amp; two</p><p>Three</p>"), "One & two\n\nThree");
   });
 });
+
+describe("application received email", async () => {
+  const { applicationReceivedEmail } = await import("./email-templates");
+
+  it("names the role, links to it and has no password wording", () => {
+    const mail = applicationReceivedEmail({
+      name: "Ada Obi",
+      jobTitle: "Community Volunteer",
+      jobUrl: "https://www.cvspan.com/careers/community-volunteer",
+      portalUrl: "https://engine.cvspan.com/portal",
+    });
+    assert.equal(mail.subject, "We got your application for Community Volunteer");
+    assert.match(mail.html, /Hello Ada/);
+    assert.ok(mail.html.includes('href="https://www.cvspan.com/careers/community-volunteer"'));
+    assert.ok(mail.html.includes("https://engine.cvspan.com/portal/brand/email/logo-white.png"));
+    assert.ok(!/password/i.test(mail.html));
+    assert.ok(mail.text.includes("https://www.cvspan.com/careers/community-volunteer"));
+  });
+
+  it("escapes a role title written with markup", () => {
+    const mail = applicationReceivedEmail({
+      name: "Ada",
+      jobTitle: "<img src=x onerror=alert(1)>",
+      jobUrl: "https://www.cvspan.com/careers/x",
+      portalUrl: "https://engine.cvspan.com/portal",
+    });
+    assert.ok(!mail.html.includes("<img src=x"));
+    assert.ok(mail.html.includes("&lt;img"));
+  });
+});

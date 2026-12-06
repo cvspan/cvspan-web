@@ -145,28 +145,46 @@ ${content}
 </body></html>`;
 }
 
-function layout({ preheader, heading, intro, note, button, ignore, reason }: Layout) {
-  // Images are served by the portal itself, from the same address the button points to.
-  const assets = `${new URL(button.url).origin}${BASE_PATH}/brand/email`;
+/** The rows inside the white card for an email with one message and, usually, one button. */
+function messageRows({
+  heading,
+  intro,
+  note,
+  button,
+  ignore,
+  copyLink = true,
+}: Pick<Layout, "heading" | "intro" | "note" | "ignore"> & { button: Layout["button"] | null; copyLink?: boolean }) {
+  const buttonRow = button
+    ? `
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn" style="margin:28px 0 8px"><tr><td class="btn-cell" bgcolor="${BRAND}" style="background:${BRAND};border-radius:10px"><a href="${escape(button.url)}" target="_blank" style="display:inline-block;padding:15px 30px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px">${escape(button.label)}</a></td></tr></table>`
+    : "";
+  const copyRow =
+    button && copyLink
+      ? `
+    <p class="muted" style="margin:0 0 6px;font-family:${FONT};font-size:13px;line-height:20px;color:#6a7083">If the button does not work, copy this address into your browser:</p>
+    <p style="margin:0 0 24px;font-family:${FONT};font-size:13px;line-height:20px;word-break:break-all"><a href="${escape(button.url)}" target="_blank" class="link" style="color:${BRAND};text-decoration:underline">${escape(button.url)}</a></p>`
+      : "";
 
-  const content = `  <tr><td class="pad" style="padding:36px 36px 8px">
+  return `  <tr><td class="pad" style="padding:36px 36px 8px">
     <h1 class="heading" style="margin:0 0 14px;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.4px;color:#101322">${escape(heading)}</h1>
     <p class="text" style="margin:0 0 20px;font-family:${FONT};font-size:16px;line-height:26px;color:#2b2f3e">${escape(intro)}</p>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="note" style="background:#f0f0ff;border:1px solid #dcdcff;border-radius:10px;padding:12px 16px;font-family:${FONT};font-size:14px;line-height:22px;color:#2b2f3e">${escape(note)}</td></tr></table>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn" style="margin:28px 0 8px"><tr><td class="btn-cell" bgcolor="${BRAND}" style="background:${BRAND};border-radius:10px"><a href="${escape(button.url)}" target="_blank" style="display:inline-block;padding:15px 30px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:10px">${escape(button.label)}</a></td></tr></table>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="note" style="background:#f0f0ff;border:1px solid #dcdcff;border-radius:10px;padding:12px 16px;font-family:${FONT};font-size:14px;line-height:22px;color:#2b2f3e">${escape(note)}</td></tr></table>${buttonRow}
   </td></tr>
-  <tr><td class="pad" style="padding:20px 36px 32px">
-    <p class="muted" style="margin:0 0 6px;font-family:${FONT};font-size:13px;line-height:20px;color:#6a7083">If the button does not work, copy this address into your browser:</p>
-    <p style="margin:0 0 24px;font-family:${FONT};font-size:13px;line-height:20px;word-break:break-all"><a href="${escape(button.url)}" target="_blank" class="link" style="color:${BRAND};text-decoration:underline">${escape(button.url)}</a></p>
+  <tr><td class="pad" style="padding:20px 36px 32px">${copyRow}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="rule" style="border-top:1px solid #e8eaf0;font-size:0;line-height:0;height:1px">&nbsp;</td></tr></table>
     <p class="muted" style="margin:18px 0 0;font-family:${FONT};font-size:13px;line-height:20px;color:#6a7083">${escape(ignore)}</p>
   </td></tr>`;
+}
+
+function layout({ preheader, heading, intro, note, button, ignore, reason }: Layout) {
+  // Images are served by the portal itself, from the same address the button points to.
+  const assets = `${new URL(button.url).origin}${BASE_PATH}/brand/email`;
 
   return shell({
     preheader,
     title: heading,
     assets,
-    content,
+    content: messageRows({ heading, intro, note, button, ignore }),
     footnote: `${escape(reason)}<br><br>${escape(DISCLAIMER)}`,
   });
 }
@@ -236,6 +254,49 @@ export function confirmSubscriptionEmail({ url }: { url: string }): Omit<Email, 
     reason: "You got this email because this address was entered on the CVSpan website to get the newsletter.",
   };
   return { subject: "Confirm your CVSpan newsletter subscription", text: plain(parts), html: layout(parts) };
+}
+
+/** Sent to a candidate the moment their application is saved, so they know it arrived and what happens next. */
+export function applicationReceivedEmail({
+  name,
+  jobTitle,
+  jobUrl,
+  portalUrl,
+}: {
+  name: string;
+  jobTitle: string;
+  jobUrl: string;
+  portalUrl: string;
+}): Omit<Email, "to"> {
+  const first = name.split(" ")[0] || "there";
+  const heading = "We got your application";
+  const intro = `Hello ${first}, thank you for applying for ${jobTitle} at CVSpan. This is to confirm that your application and resume reached us.`;
+  const note = "What happens next: our team reads every application and replies by email. You only need to apply once for this role.";
+  const ignore = "If you did not apply, you can ignore this email. Nothing else will be sent.";
+  const reason = `You got this email because this address was used to apply for ${jobTitle} on the CVSpan website.`;
+  const button = { label: "View the role", url: jobUrl };
+
+  const html = shell({
+    preheader: `Your application for ${jobTitle} has been received.`,
+    title: heading,
+    assets: assetsBase(portalUrl),
+    content: messageRows({ heading, intro, note, button, ignore, copyLink: false }),
+    footnote: escape(reason),
+  });
+
+  const text = [
+    heading,
+    intro,
+    note,
+    `${button.label}: ${button.url}`,
+    ignore,
+    "---",
+    reason,
+    legalLinks().map((l) => `${l.label}: ${l.href}`).join("\n"),
+    `(c) ${new Date().getFullYear()} CVSpan. All rights reserved.`,
+  ].join("\n\n");
+
+  return { subject: `We got your application for ${jobTitle}`, text, html };
 }
 
 /**

@@ -835,6 +835,8 @@ export const applications = pgTable("applications", {
 },
   (table) => [
     index("applications_job_idx").on(table.jobId),
+    /** One application per person per role: the same email, in any capitals, cannot apply twice. */
+    uniqueIndex("applications_job_email_idx").on(table.jobId, sql`lower(${table.candidateEmail})`),
   ],
 );
 
