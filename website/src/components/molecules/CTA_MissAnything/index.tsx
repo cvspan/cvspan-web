@@ -84,7 +84,7 @@ const CTA_MissAnything = ({ source = 'website' }: { source?: string }) => {
                                     placeholder="Subscribe to newsletter"
                                     aria-invalid={Boolean(error)}
                                     aria-describedby={error ? messageId : undefined}
-                                    className="min-w-0 flex-1 bg-transparent text-[21px] leading-[42px] text-white outline-none placeholder:text-white/70 focus:placeholder:text-white/40 sm:text-[24px] lg:text-[34px]"
+                                    className="min-w-0 flex-1 bg-transparent text-[21px] leading-[42px] text-white outline-none placeholder:text-white/70 focus:placeholder:text-white/40 sm:text-[24px] lg:text-[34px] [&:-webkit-autofill]:caret-white [&:-webkit-autofill]:[-webkit-text-fill-color:#ffffff] [&:-webkit-autofill]:[transition:background-color_99999s_ease-in-out_0s]"
                                 />
 
                                 {/* Honeypot: people never see this, so anything typed in it is a bot. */}
@@ -101,7 +101,7 @@ const CTA_MissAnything = ({ source = 'website' }: { source?: string }) => {
                                     type="submit"
                                     disabled={status === 'sending'}
                                     aria-label={status === 'sending' ? 'Subscribing' : 'Subscribe to newsletter'}
-                                    className="relative flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full text-white outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-wait"
+                                    className="relative flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden text-white outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-wait"
                                 >
                                     {status === 'sending' ? (
                                         <span
@@ -114,7 +114,7 @@ const CTA_MissAnything = ({ source = 'website' }: { source?: string }) => {
                                                 initial={{ x: '-30px', y: 30, opacity: 0 }}
                                                 variants={{ on_hover: { x: 0, y: 0, opacity: 1 } }}
                                                 src="/assets/icons/arrow-up-big-white.svg"
-                                                className="absolute h-[40px] w-[40px]"
+                                                className="absolute inset-0 m-auto h-[40px] w-[40px]"
                                                 alt=""
                                                 decoding="async"
                                             />
@@ -122,7 +122,7 @@ const CTA_MissAnything = ({ source = 'website' }: { source?: string }) => {
                                                 initial={{ x: 0, y: 0, opacity: 1 }}
                                                 variants={{ on_hover: { x: 30, y: -30, opacity: 0 } }}
                                                 src="/assets/icons/arrow-up-big-white.svg"
-                                                className="absolute h-[24px] w-[24px] lg:h-[40px] lg:w-[40px]"
+                                                className="absolute inset-0 m-auto h-[24px] w-[24px] lg:h-[40px] lg:w-[40px]"
                                                 alt=""
                                                 decoding="async"
                                             />
