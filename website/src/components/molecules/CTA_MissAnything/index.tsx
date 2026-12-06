@@ -37,7 +37,7 @@ const CTA_MissAnything = ({ source = 'website' }: { source?: string }) => {
     }
 
     return (
-        <div className="bg-cta-bg m-auto h-auto min-h-[300px] w-full bg-cover bg-center bg-no-repeat bg-origin-border py-[60px] pb-12 pl-6 pr-6 pt-12 text-white lg:h-[630px] lg:py-[120px]">
+        <div className="bg-cta-bg m-auto h-auto min-h-[300px] w-full overflow-x-clip bg-cover bg-center bg-no-repeat bg-origin-border py-[60px] pb-12 pl-6 pr-6 pt-12 text-white lg:h-[630px] lg:py-[120px]">
             <div className="m-auto flex h-full w-full max-w-[1200px] flex-col justify-between gap-[40px] md:flex-row">
                 <motion.div {...ANIMATE_PROPS({ from: 'left' })}>
                     <h2

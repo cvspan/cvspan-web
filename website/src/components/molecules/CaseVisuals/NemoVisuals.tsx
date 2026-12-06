@@ -39,14 +39,14 @@ function NemoVisual() {
                     </div>
 
                     <div className="flex flex-row flex-wrap gap-4">
-                        <div className="flex w-full flex-1 items-center justify-center rounded-xl bg-[#30BDFF] px-[86px] py-[17px] lg:w-fit">
-                            <div className="flex h-[260px] w-[260px] items-center justify-center rounded-full bg-white md:h-[418px] md:w-[418px]">
+                        <div className="flex w-full flex-1 items-center justify-center rounded-xl bg-[#30BDFF] px-6 py-[17px] md:px-[86px] lg:w-fit">
+                            <div className="flex aspect-square w-full max-w-[260px] items-center justify-center rounded-full bg-white md:h-[418px] md:w-[418px] md:max-w-none">
                                 <p>#30BDFF</p>
                             </div>
                         </div>
                         <div className="flex w-full flex-1 flex-col flex-wrap gap-4 md:w-fit">
                             {/* jknvsjhkdfvkfv */}
-                            <div className="flex w-full flex-row gap-4">
+                            <div className="flex w-full flex-row flex-wrap gap-4">
                                 <div className="flex flex-1 items-center justify-center rounded-xl bg-[#FF672A] px-10 py-[16px] md:h-fit md:w-fit md:px-[49px]">
                                     <div className="flex aspect-square w-[140px] items-center justify-center rounded-full bg-white md:h-[186px] md:w-[191px]">
                                         <p>#FF672A</p>
@@ -59,7 +59,7 @@ function NemoVisual() {
                                 </div>
                             </div>
 
-                            <div className="flex w-full flex-row gap-4">
+                            <div className="flex w-full flex-row flex-wrap gap-4">
                                 <div className="flex flex-1 items-center justify-center rounded-xl bg-[#F1C932] px-10 py-[16px] md:h-fit md:w-fit md:px-[49px]">
                                     <div className="flex aspect-square w-[140px] items-center justify-center rounded-full bg-white md:h-[186px] md:w-[191px]">
                                         <p>#F1C932</p>
