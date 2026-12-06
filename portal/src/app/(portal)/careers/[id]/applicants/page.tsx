@@ -16,7 +16,7 @@ import { requireUser } from "@/lib/session";
 import { withBasePath } from "@/lib/base-path";
 import { websiteJobUrl } from "@/lib/website";
 
-export const metadata = { title: "Applicants · CVSpan Portal" };
+export const metadata = { title: "Applicants" };
 
 export default async function ApplicantsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -80,12 +80,17 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
           </p>
         ) : (
           <Table>
-            <Thead columns={["Candidate", "Applied", "Resume", "Message", "Stage"]} />
+            <Thead columns={["Candidate", "Applied", "Resume", "Message", "Stage", ""]} />
             <tbody>
               {people.map((person) => (
                 <Tr key={person.id}>
                   <Td className="whitespace-nowrap">
-                    <span className="text-primary block font-semibold">{person.candidateName}</span>
+                    <Link
+                      href={`/careers/${id}/applicants/${person.id}`}
+                      className="text-primary hover:text-accent block font-semibold"
+                    >
+                      {person.candidateName}
+                    </Link>
                     <a
                       href={`mailto:${person.candidateEmail}`}
                       className="text-accent flex items-center gap-1 text-tiny"
@@ -121,6 +126,13 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
                       stage={person.stage}
                       name={person.candidateName}
                     />
+                  </Td>
+                  <Td className="text-right whitespace-nowrap">
+                    <Link href={`/careers/${id}/applicants/${person.id}`}>
+                      <Button type="button" size="sm" variant="secondary">
+                        View application
+                      </Button>
+                    </Link>
                   </Td>
                 </Tr>
               ))}

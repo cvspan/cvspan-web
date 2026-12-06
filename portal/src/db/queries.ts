@@ -577,6 +577,37 @@ export async function getApplicationsFor(jobId: string) {
     .orderBy(desc(applications.createdAt));
 }
 
+/** One application with its résumé details, only if it belongs to this role. */
+export async function getApplicationDetail(jobId: string, applicationId: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(applicationId)) return null;
+  const [row] = await db
+    .select({
+      id: applications.id,
+      candidateName: applications.candidateName,
+      candidateEmail: applications.candidateEmail,
+      stage: applications.stage,
+      notes: applications.notes,
+      createdAt: applications.createdAt,
+      resumeName: applicationResumes.filename,
+      resumeSize: applicationResumes.size,
+    })
+    .from(applications)
+    .leftJoin(applicationResumes, eq(applicationResumes.applicationId, applications.id))
+    .where(and(eq(applications.id, applicationId), eq(applications.jobId, jobId)))
+    .limit(1);
+  return row ?? null;
+}
+
+/** Other roles the same person (by email) applied for, newest first. */
+export async function getOtherApplicationsByEmail(email: string, exceptId: string) {
+  return db
+    .select({ id: applications.id, jobId: applications.jobId, title: jobListings.title, stage: applications.stage, createdAt: applications.createdAt })
+    .from(applications)
+    .innerJoin(jobListings, eq(jobListings.id, applications.jobId))
+    .where(and(sql`lower(${applications.candidateEmail}) = ${email.toLowerCase()}`, ne(applications.id, exceptId)))
+    .orderBy(desc(applications.createdAt));
+}
+
 export async function getHiringPipeline() {
   const rows = await db
     .select({ stage: applications.stage, total: count() })

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RiAddLine, RiExternalLinkLine, RiMapPinLine } from "@remixicon/react";
+import { RiAddLine, RiEditLine, RiExternalLinkLine, RiGroupLine, RiMapPinLine } from "@remixicon/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -152,7 +152,8 @@ export default async function CareersPage() {
                   <Tr key={job.id}>
                     <Td className="max-w-52">
                       <Link
-                        href={`/careers/${job.id}`}
+                        href={`/careers/${job.id}/applicants`}
+                        title="Open this listing to see its applicants"
                         className="text-primary hover:text-accent block truncate font-semibold"
                       >
                         {job.title}
@@ -188,13 +189,18 @@ export default async function CareersPage() {
                       </span>
                     </Td>
 
-                    <Td>
+                    <Td className="whitespace-nowrap">
                       <Link
                         href={`/careers/${job.id}/applicants`}
-                        className="text-primary hover:text-accent font-semibold"
+                        className={
+                          job.applicants > 0
+                            ? "bg-accent-soft text-accent inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-caption font-semibold hover:underline"
+                            : "text-muted border-line hover:text-primary inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-caption font-semibold"
+                        }
                         aria-label={`${job.applicants} applicants for ${job.title}`}
                       >
-                        {job.applicants}
+                        <RiGroupLine size={14} aria-hidden />
+                        {job.applicants} {job.applicants === 1 ? "applicant" : "applicants"}
                       </Link>
                     </Td>
 
@@ -233,6 +239,16 @@ export default async function CareersPage() {
                           >
                             <RiExternalLinkLine size={18} aria-hidden />
                           </a>
+                        ) : null}
+                        {canManage ? (
+                          <Link
+                            href={`/careers/${job.id}`}
+                            aria-label={`Edit ${job.title}`}
+                            title="Edit the listing"
+                            className="text-muted hover:bg-raised hover:text-primary mr-1 flex size-8 items-center justify-center rounded-lg transition-colors"
+                          >
+                            <RiEditLine size={18} aria-hidden />
+                          </Link>
                         ) : null}
                         {canManage ? <JobDeleteButton jobId={job.id} stage={job.stage} /> : null}
                       </span>
