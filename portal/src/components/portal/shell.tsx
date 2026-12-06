@@ -20,7 +20,10 @@ export function Shell({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenNav={() => setNavOpen(true)} notifications={notifications} />
-        <main className="flex flex-col gap-4 p-4 lg:p-6">{children}</main>
+        {/* Capped width, like Vercel and GitHub: lines and tables stay readable on very wide screens. */}
+        <main className="mx-auto flex w-full max-w-360 flex-col gap-5 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
+          {children}
+        </main>
       </div>
     </div>
   );

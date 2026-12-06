@@ -14,8 +14,8 @@ export function RoleSwitcher() {
   if (!canSwitch) return null;
 
   return (
-    <label className="border-line text-secondary hover:bg-raised hidden h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-caption transition-colors sm:flex">
-      <RiEyeLine size={16} className="text-muted" aria-hidden />
+    <label className="border-line-strong text-secondary hover:bg-raised mr-1 hidden h-8 cursor-pointer items-center gap-1.5 rounded-md border pl-2.5 pr-1.5 text-body font-medium transition-colors sm:flex">
+      <RiEyeLine size={15} className="text-muted" aria-hidden />
       <span className="sr-only">View portal as role</span>
       <select
         value={role}

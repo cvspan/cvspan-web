@@ -95,7 +95,7 @@ export default async function PeoplePage({
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {headcount.filter((row) => (ENGAGEMENTS as readonly string[]).includes(row.type)).map((row) => (
           <Card key={row.type} className="p-4">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+            <p className="text-muted text-caption font-medium">
               {employmentLabels[row.type]}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{row.count}</p>
@@ -108,7 +108,7 @@ export default async function PeoplePage({
           title="Org chart"
           action={<Badge>{departments.length} departments</Badge>}
         />
-        <div className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4">
           <p className="text-secondary max-w-150 text-body">
             Set the hierarchy from the CEO through heads of department and managers, and
             see who reports to whom. Everyone can see their own reporting line and team.
@@ -194,7 +194,7 @@ export default async function PeoplePage({
           </tbody>
         </Table>
         {matches.length === 0 ? (
-          <p className="text-muted px-5 py-8 text-center text-body">
+          <p className="text-muted px-4 py-8 text-center text-body">
             {q ? `No one matches “${q}”.` : "No one in this group yet."}
           </p>
         ) : null}

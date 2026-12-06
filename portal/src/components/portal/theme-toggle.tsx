@@ -28,9 +28,9 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
-      className="text-secondary hover:bg-raised hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-lg transition-colors"
+      className="text-secondary hover:bg-raised hover:text-primary flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
     >
-      <RiContrast2Line size={20} aria-hidden />
+      <RiContrast2Line size={18} aria-hidden />
     </button>
   );
 }

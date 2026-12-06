@@ -79,7 +79,7 @@ export function ChatPanel({
 
   return (
     <>
-      <div ref={scroller} className="flex-1 overflow-y-auto px-5 py-4" role="log" aria-label="Conversation">
+      <div ref={scroller} className="flex-1 overflow-y-auto px-4 py-4" role="log" aria-label="Conversation">
         {items.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
             <span className="bg-accent-soft text-accent flex size-12 items-center justify-center rounded-full text-body font-semibold">
@@ -94,7 +94,7 @@ export function ChatPanel({
               item.kind === "day" ? (
                 <li key={item.key} className="my-4 flex items-center gap-3 first:mt-0" aria-label={item.label}>
                   <span className="bg-line h-px flex-1" aria-hidden />
-                  <span className="text-muted text-tiny font-semibold tracking-wide uppercase">{item.label}</span>
+                  <span className="text-muted text-caption font-medium">{item.label}</span>
                   <span className="bg-line h-px flex-1" aria-hidden />
                 </li>
               ) : (
@@ -144,13 +144,13 @@ export function ChatPanel({
           autoComplete="off"
           placeholder={`Message ${isGroup ? "the group" : otherName.split(" ")[0]}…`}
           aria-label="Write a message"
-          className="text-primary placeholder:text-muted border-line focus:border-accent h-10 min-w-0 flex-1 rounded-lg border bg-transparent px-3 text-body outline-none"
+          className="text-primary placeholder:text-muted border-line focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none h-9 min-w-0 flex-1 rounded-md border bg-card px-3 text-body outline-none"
         />
         <button
           type="submit"
           disabled={!draft.trim() || sending}
           aria-label="Send message"
-          className="bg-brand text-on-accent hover:bg-brand-hover flex h-10 cursor-pointer items-center gap-2 rounded-lg px-4 text-body font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-brand text-on-accent hover:bg-brand-hover flex h-9 cursor-pointer items-center gap-2 rounded-md px-3.5 text-body font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RiSendPlaneFill size={16} aria-hidden />
           <span className="hidden sm:inline">Send</span>

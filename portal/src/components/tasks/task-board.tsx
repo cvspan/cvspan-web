@@ -368,7 +368,7 @@ function Toolbar({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <label className="border-line bg-card focus-within:border-line-strong flex h-9 min-w-48 flex-1 items-center gap-2 rounded-lg border px-2.5 sm:max-w-72">
+      <label className="border-line bg-card focus-within:border-line-strong flex h-9 min-w-48 flex-1 items-center gap-2 rounded-md border px-2.5 sm:max-w-72">
         <RiSearchLine size={16} className="text-muted" aria-hidden />
         <span className="sr-only">Search tasks</span>
         <input

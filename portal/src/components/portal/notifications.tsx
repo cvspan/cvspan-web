@@ -29,16 +29,16 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}
-        className="text-secondary hover:bg-raised hover:text-primary relative flex size-9 cursor-pointer items-center justify-center rounded-lg transition-colors"
+        className="text-secondary hover:bg-raised hover:text-primary relative flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
       >
-        <RiNotification3Line size={20} aria-hidden />
+        <RiNotification3Line size={18} aria-hidden />
         {unread > 0 ? (
-          <span className="bg-brand absolute top-1.5 right-1.5 size-2 rounded-full" />
+          <span className="bg-brand ring-card absolute top-1 right-1 size-2 rounded-full ring-2" />
         ) : null}
       </button>
 
       {open ? (
-        <div className="border-line bg-card absolute right-0 z-20 mt-2 w-80 overflow-hidden rounded-lg border shadow-lg">
+        <div className="border-line bg-card shadow-pop absolute right-0 z-20 mt-2 w-80 overflow-hidden rounded-lg border">
           <p className="border-line text-primary border-b px-4 py-2.5 text-body font-semibold">
             Notifications
           </p>
@@ -51,7 +51,7 @@ export function NotificationBell({ items }: { items: NotificationItem[] }) {
                   <Link
                     href={item.href ?? "#"}
                     onClick={() => setOpen(false)}
-                    className="border-line hover:bg-raised block border-b px-4 py-3 last:border-b-0"
+                    className="border-line hover:bg-raised block border-b px-4 py-2.5 last:border-b-0"
                   >
                     <span
                       className={

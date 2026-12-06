@@ -30,10 +30,10 @@ export async function MyLatestReview({ userId }: { userId: string }) {
   const [latest] = await getReviewsForUser(userId, 1);
 
   return (
-    <Card className="p-5">
+    <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <p className="text-muted text-caption font-medium">
             Latest weekly grade
           </p>
           {latest ? (
@@ -88,8 +88,8 @@ export async function ReviewsDue({ user }: { user: { id: string; role: Role } })
   const owed = await getOutstandingReviewCount(subjects, companyDay());
 
   return (
-    <Card className="p-5">
-      <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Weekly reviews</p>
+    <Card className="p-4">
+      <p className="text-muted text-caption font-medium">Weekly reviews</p>
       <p className="text-primary mt-1 text-h5 font-semibold">
         {owed === 0 ? "All caught up" : `${pluralise(owed, "grade")} to give`}
       </p>

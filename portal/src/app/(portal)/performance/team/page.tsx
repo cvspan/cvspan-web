@@ -68,11 +68,11 @@ export default async function TeamObjectivesPage({ searchParams }: { searchParam
       <Card>
         <CardHeader title="Waiting for your review" action={<Badge tone={waiting.length ? "warning" : "success"}>{waiting.length}</Badge>} />
         {waiting.length === 0 ? (
-          <p className="text-muted px-5 py-8 text-center text-body">Nothing to review.</p>
+          <p className="text-muted px-4 py-8 text-center text-body">Nothing to review.</p>
         ) : (
           <ul>
             {waiting.map((person) => (
-              <li key={person.id} className="border-line border-b px-5 py-4 last:border-b-0">
+              <li key={person.id} className="border-line border-b px-4 py-4 last:border-b-0">
                 <div className="flex flex-wrap items-center gap-3">
                   <Avatar name={person.name} src={person.avatarUrl} size="lg" />
                   <span className="min-w-52 flex-1">
@@ -110,7 +110,7 @@ export default async function TeamObjectivesPage({ searchParams }: { searchParam
       <Card>
         <CardHeader title={isAdmin ? "Everyone else" : "Your team"} action={<Badge>{rest.length}</Badge>} />
         {rest.length === 0 ? (
-          <p className="text-muted px-5 py-8 text-center text-body">No one else yet.</p>
+          <p className="text-muted px-4 py-8 text-center text-body">No one else yet.</p>
         ) : (
           <ul>
             {rest.map((person) => {
@@ -118,7 +118,7 @@ export default async function TeamObjectivesPage({ searchParams }: { searchParam
               const approved = person.objectives.filter((objective) => objective.status === "approved");
               const percent = overallProgress(approved);
               return (
-                <li key={person.id} className="border-line flex flex-wrap items-center gap-3 border-b px-5 py-3 last:border-b-0">
+                <li key={person.id} className="border-line flex flex-wrap items-center gap-3 border-b px-4 py-3 last:border-b-0">
                   <Avatar name={person.name} src={person.avatarUrl} />
                   <span className="min-w-52 flex-1">
                     <span className="text-primary block text-body font-semibold">{person.name}</span>

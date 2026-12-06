@@ -22,18 +22,18 @@ export function SparkStat({
 }) {
   return (
     <Card>
-      <div className="flex items-start justify-between gap-2 p-5 pb-3">
-        <p className="text-muted text-tiny font-semibold tracking-wide uppercase">{label}</p>
+      <div className="flex items-start justify-between gap-2 p-4 pb-2">
+        <p className="text-muted text-caption font-medium">{label}</p>
         <span className="text-muted text-tiny whitespace-nowrap">{period}</span>
       </div>
-      <p className="flex items-center gap-2 px-5 pb-3">
+      <p className="tabular flex items-center gap-2 px-4 pb-3">
         <span className="text-primary text-h5 font-semibold">{value}</span>
         <Delta value={delta} tone={tone} />
       </p>
       {kind === "line" ? (
         <Sparkline points={spark} label={`${label} trend`} />
       ) : (
-        <div className="px-5 pb-5">
+        <div className="px-4 pb-4">
           <BarSpark points={spark} label={`${label} trend`} />
         </div>
       )}

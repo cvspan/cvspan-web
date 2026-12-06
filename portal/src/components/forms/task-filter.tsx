@@ -16,7 +16,7 @@ export function TaskFilter({ value }: { value: string }) {
   const router = useRouter();
 
   return (
-    <label className="border-line text-secondary hover:bg-raised bg-card flex h-10 cursor-pointer items-center gap-2 rounded-lg border px-3 text-body transition-colors">
+    <label className="border-line text-secondary hover:bg-raised bg-card flex h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-body transition-colors">
       <RiFilter3Line size={18} className="text-muted" aria-hidden />
       <span className="sr-only">Filter tasks by status</span>
       <select

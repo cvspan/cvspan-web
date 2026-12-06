@@ -6,7 +6,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { addSubscriber, deleteIssue, removeSubscriber } from "@/app/actions/newsletter";
 
 const input =
-  "border-line-input text-primary h-11 w-full rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary w-full h-10 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
 
 /** Add someone by email. They are sent a confirmation link and join only once they click it. */
 export function AddSubscriberButton() {

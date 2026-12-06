@@ -4,8 +4,8 @@ type Variant = "primary" | "secondary" | "ghost" | "destructive";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-accent hover:bg-brand-hover border-transparent",
-  secondary: "bg-card text-primary border-line hover:bg-raised",
+  primary: "bg-brand text-on-accent hover:bg-brand-hover border-transparent shadow-card",
+  secondary: "bg-card text-primary border-line-strong hover:bg-raised shadow-card",
   ghost: "bg-transparent text-secondary border-transparent hover:bg-raised hover:text-primary",
   /** Matches the Destructive variant in the CVSpan design system. */
   destructive:
@@ -13,8 +13,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 gap-1.5 text-caption",
-  md: "h-10 px-4 gap-2 text-body",
+  sm: "h-8 px-2.5 gap-1.5 text-body",
+  md: "h-9 px-3.5 gap-2 text-body",
 };
 
 export function Button({
@@ -30,7 +30,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center rounded-lg border font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0",
         variants[variant],
         sizes[size],
         className,

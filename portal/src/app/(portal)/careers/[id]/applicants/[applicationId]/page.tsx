@@ -66,7 +66,7 @@ export default async function ApplicationPage({
         <div className="flex flex-col gap-4 xl:col-span-2">
           <Card>
             <CardHeader title="Their message" />
-            <div className="px-5 py-4">
+            <div className="px-4 py-4">
               {message ? (
                 <p className="text-secondary max-w-170 text-para whitespace-pre-line">{message}</p>
               ) : (
@@ -77,7 +77,7 @@ export default async function ApplicationPage({
 
           <Card>
             <CardHeader title="Resume" />
-            <div className="flex flex-wrap items-center gap-4 px-5 py-4">
+            <div className="flex flex-wrap items-center gap-4 px-4 py-4">
               {application.resumeName ? (
                 <>
                   <span className="bg-accent-soft text-accent flex size-11 items-center justify-center rounded-lg">
@@ -125,12 +125,12 @@ export default async function ApplicationPage({
                 ["Stage", applicationStageLabels[application.stage]],
                 ["Applied", `${formatDay(application.createdAt)} (${relativeDays(application.createdAt)})`],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between gap-4 px-5 py-3 text-body">
+                <div key={label} className="flex items-center justify-between gap-4 px-4 py-3 text-body">
                   <dt className="text-muted">{label}</dt>
                   <dd className="text-primary text-right font-medium">{value}</dd>
                 </div>
               ))}
-              <div className="flex items-center justify-between gap-4 px-5 py-3 text-body">
+              <div className="flex items-center justify-between gap-4 px-4 py-3 text-body">
                 <dt className="text-muted">Email</dt>
                 <dd className="min-w-0 text-right">
                   <a href={`mailto:${application.candidateEmail}`} className="text-accent break-all font-medium">
@@ -138,7 +138,7 @@ export default async function ApplicationPage({
                   </a>
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 px-5 py-3 text-body">
+              <div className="flex items-center justify-between gap-4 px-4 py-3 text-body">
                 <dt className="text-muted">Portfolio</dt>
                 <dd className="min-w-0 text-right">
                   {portfolio ? (
@@ -167,7 +167,7 @@ export default async function ApplicationPage({
                   <li key={other.id}>
                     <Link
                       href={`/careers/${other.jobId}/applicants/${other.id}`}
-                      className="hover:bg-raised flex items-center justify-between gap-3 px-5 py-3 text-body"
+                      className="hover:bg-raised flex items-center justify-between gap-3 px-4 py-3 text-body"
                     >
                       <span className="text-primary min-w-0 truncate font-medium">{other.title}</span>
                       <Badge tone={statusTone(other.stage)}>{applicationStageLabels[other.stage]}</Badge>

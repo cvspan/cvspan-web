@@ -55,11 +55,11 @@ export default async function WebsiteTeamPage() {
         />
 
         {members.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No one yet. Add the first team member and they appear on the website.
           </p>
         ) : (
-          <ul className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <ul className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {members.map((member, index) => {
               const photo = teamPhotoSrc(member.photoUrl);
               return (

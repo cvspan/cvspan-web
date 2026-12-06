@@ -42,7 +42,7 @@ function KeyResultRows({ initial }: { initial: KeyResultInput[] }) {
             aria-label={`Remove key result ${index + 1}`}
             disabled={rows.length === 1}
             onClick={() => setRows((current) => current.filter((_, i) => i !== index))}
-            className="text-muted hover:bg-raised hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-lg disabled:cursor-not-allowed disabled:opacity-40"
+            className="text-muted hover:bg-raised hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-40"
           >
             <RiDeleteBin6Line size={16} aria-hidden />
           </button>
@@ -173,7 +173,7 @@ export function ProgressInput({ keyResultId, current, label }: { keyResultId: st
         if (value !== "" && next !== current) run(() => updateKeyResultProgress(keyResultId, next));
         else if (value === "") setValue(String(current));
       }}
-      className="border-line-input text-primary h-8 w-20 rounded-lg border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
+      className="border-line-input text-primary h-8 w-20 rounded-md border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
     />
   );
 }

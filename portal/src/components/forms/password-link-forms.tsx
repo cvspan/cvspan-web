@@ -8,7 +8,7 @@ import { completePasswordSetup, requestPasswordReset, sendInvite } from "@/app/a
 import { MIN_PASSWORD_LENGTH } from "@/lib/passwords";
 
 const input =
-  "border-line-input text-primary h-11 w-full rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary w-full h-10 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
 
 const errorBox = "bg-error-surface text-error-text border-error-border rounded-lg border px-3 py-2 text-caption";
 
@@ -51,7 +51,7 @@ export function ForgotPasswordForm() {
           {error}
         </p>
       ) : null}
-      <Button type="submit" disabled={pending} className="h-11 w-full">
+      <Button type="submit" disabled={pending} className="h-10 w-full">
         {pending ? "Sending…" : "Email me a link"}
       </Button>
     </form>
@@ -95,7 +95,7 @@ export function SetPasswordForm({ token }: { token: string }) {
           {error}
         </p>
       ) : null}
-      <Button type="submit" disabled={pending} className="h-11 w-full">
+      <Button type="submit" disabled={pending} className="h-10 w-full">
         {pending ? "Saving…" : "Save password"}
       </Button>
     </form>

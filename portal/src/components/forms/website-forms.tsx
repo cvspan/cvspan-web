@@ -173,7 +173,7 @@ export function JobDeleteButton({
             type="button"
             aria-label={`Delete ${title}`}
             title="Delete the listing"
-            className="text-muted hover:bg-error-surface hover:text-error-text flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors"
+            className="text-muted hover:bg-error-surface hover:text-error-text flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
           >
             <RiDeleteBin6Line size={18} aria-hidden />
           </button>

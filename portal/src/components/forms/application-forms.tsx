@@ -23,7 +23,7 @@ export function ApplicationStageSelect({ applicationId, stage, name }: { applica
           router.refresh();
         })
       }
-      className="border-line-input text-primary h-9 cursor-pointer rounded-lg border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
+      className="border-line-input text-primary h-9 cursor-pointer rounded-md border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
     >
       {applicationStages.map((value) => (
         <option key={value} value={value}>

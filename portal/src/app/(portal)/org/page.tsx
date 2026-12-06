@@ -144,7 +144,7 @@ function CompanyView({
       <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {counts.map((item) => (
           <Card key={item.level} className="p-4">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+            <p className="text-muted text-caption font-medium">
               {levelPlurals[item.level]}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{item.count}</p>
@@ -155,7 +155,7 @@ function CompanyView({
       {issues.length > 0 ? (
         <Card className="border-[var(--status-warning-border)]">
           <CardHeader title="Needs attention" action={<Badge tone="warning">{pluralise(issues.length, "issue")}</Badge>} />
-          <ul className="flex flex-col gap-1.5 p-5 text-body">
+          <ul className="flex flex-col gap-1.5 p-4 text-body">
             {issues.map((issue) => (
               <li key={`${issue.kind}-${issue.personIds.join(",")}`} className="text-secondary">
                 {issue.message}
@@ -167,7 +167,7 @@ function CompanyView({
 
       <Card>
         <CardHeader title="Organisation" action={<Badge>{pluralise(people.length, "person", "people")}</Badge>} />
-        <div className="p-5">
+        <div className="p-4">
           {roots.length === 0 ? (
             <p className="text-muted text-body">
               No one is at the top yet. Edit someone and set their level to CEO or Executive.
@@ -181,10 +181,10 @@ function CompanyView({
       {unplaced.length > 0 ? (
         <Card>
           <CardHeader title="Not placed yet" action={<Badge tone="warning">{unplaced.length}</Badge>} />
-          <p className="text-secondary px-5 pt-4 text-body">
+          <p className="text-secondary px-4 pt-4 text-body">
             These people have no reporting line. Choose Edit and set who they report to.
           </p>
-          <div className="p-5">
+          <div className="p-4">
             <OrgChart nodes={unplacedChart} youId={youId} canEdit linkProfiles={linkProfiles} />
           </div>
         </Card>
@@ -211,7 +211,7 @@ function MyPlace({
   if (!me) {
     return (
       <Card>
-        <p className="text-muted px-5 py-10 text-center text-body">
+        <p className="text-muted px-4 py-10 text-center text-body">
           You aren&apos;t in the org chart yet. HR or an admin can place you.
         </p>
       </Card>
@@ -244,7 +244,7 @@ function MyPlace({
       <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-label="Where you sit">
         {facts.map((fact) => (
           <Card key={fact.label} className="p-4">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">{fact.label}</p>
+            <p className="text-muted text-caption font-medium">{fact.label}</p>
             <p className="text-primary mt-1 truncate text-title font-semibold">{fact.value}</p>
             {fact.note ? <p className="text-muted truncate text-caption">{fact.note}</p> : null}
           </Card>
@@ -253,7 +253,7 @@ function MyPlace({
 
       <Card>
         <CardHeader title="Where you fit" action={<Badge>{me.departmentName ?? "No department"}</Badge>} />
-        <div className="p-5">
+        <div className="p-4">
           <p className="text-muted mb-4 text-body">
             The CEO and every department head, your manager, everyone in your department and anyone who reports to
             you.

@@ -21,8 +21,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        /* 14px is what badges have always rendered at; text-tiny (10px) is too small to read comfortably. */
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-body font-semibold whitespace-nowrap",
+        /* 12px medium in a 22px pill: compact like GitHub labels, still comfortably readable. */
+        "inline-flex h-5.5 items-center gap-1 rounded-full border px-2 text-caption font-medium whitespace-nowrap",
         toneClasses[tone],
         className,
       )}

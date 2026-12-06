@@ -349,7 +349,7 @@ export function ProjectStatusSelect({
           router.refresh();
         })
       }
-      className={`${fieldClass} h-10 cursor-pointer py-0 pr-8 disabled:opacity-60`}
+      className={`${fieldClass} h-9 cursor-pointer py-0 pr-8 disabled:opacity-60`}
     >
       {projectStatuses.map((value) => (
         <option key={value} value={value}>
@@ -428,7 +428,7 @@ export function MemberRoleSelect({
           router.refresh();
         })
       }
-      className="border-line-input text-primary h-8 w-36 cursor-pointer rounded-lg border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
+      className="border-line-input text-primary h-8 w-36 cursor-pointer rounded-md border bg-transparent px-2 text-caption outline-none disabled:opacity-60"
     >
       {projectRoles.map((value) => (
         <option key={value} value={value} disabled={value === "lead" && !canBeManager && role !== "lead"}>
@@ -701,7 +701,7 @@ export function PostUpdateForm({ projectId }: { projectId: string }) {
           router.refresh();
         });
       }}
-      className="border-line flex flex-col gap-3 border-b p-5"
+      className="border-line flex flex-col gap-3 border-b p-4"
     >
       <input type="hidden" name="projectId" value={projectId} />
       <label className="flex flex-col gap-1.5">
@@ -720,7 +720,7 @@ export function PostUpdateForm({ projectId }: { projectId: string }) {
           name="health"
           defaultValue="on_track"
           aria-label="How is the project going?"
-          className={`${fieldClass} h-10 w-auto cursor-pointer py-0 pr-8`}
+          className={`${fieldClass} h-9 w-auto cursor-pointer py-0 pr-8`}
         >
           {(Object.keys(reportedHealthLabels) as (keyof typeof reportedHealthLabels)[]).map((key) => (
             <option key={key} value={key}>

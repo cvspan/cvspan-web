@@ -15,7 +15,7 @@ export type IssueDraft = {
 };
 
 const inputClass =
-  "border-line-input text-primary placeholder:text-muted h-11 w-full rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
 
 /** The full-screen editor for one newsletter issue: write, send yourself a test, then send to everyone. */
 export function IssueEditor({
@@ -46,7 +46,7 @@ export function IssueEditor({
         <Link
           href="/newsletter"
           aria-label="Close editor"
-          className="text-muted hover:bg-raised hover:text-primary flex size-9 items-center justify-center rounded-lg transition-colors"
+          className="text-muted hover:bg-raised hover:text-primary flex size-9 items-center justify-center rounded-md transition-colors"
         >
           <RiCloseLine size={20} aria-hidden />
         </Link>

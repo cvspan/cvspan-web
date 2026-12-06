@@ -20,10 +20,10 @@ export function InternshipCountdown({ window, name }: { window: InternshipWindow
   }
 
   return (
-    <Card className="p-5">
+    <Card className="p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <p className="text-muted text-caption font-medium">
             {name ? `${name}'s internship` : "My internship"}
           </p>
           <p className="text-primary mt-1 text-h5 font-semibold">

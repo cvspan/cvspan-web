@@ -32,7 +32,7 @@ export function ApprovalButtons({
           disabled={pending}
           onClick={() => decide(true)}
           aria-label={`Approve ${label}`}
-          className="text-success-text hover:bg-success-surface flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:opacity-50"
+          className="text-success-text hover:bg-success-surface flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors disabled:opacity-50"
         >
           <RiCheckLine size={18} aria-hidden />
         </button>
@@ -41,7 +41,7 @@ export function ApprovalButtons({
           disabled={pending}
           onClick={() => decide(false)}
           aria-label={`Decline ${label}`}
-          className="text-error-text hover:bg-error-surface flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:opacity-50"
+          className="text-error-text hover:bg-error-surface flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors disabled:opacity-50"
         >
           <RiCloseLine size={18} aria-hidden />
         </button>

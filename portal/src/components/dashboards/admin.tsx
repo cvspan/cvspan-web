@@ -75,8 +75,8 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
             caption: "across all managers",
           },
         ].map((tile) => (
-          <Card key={tile.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={tile.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {tile.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{tile.value}</p>
@@ -88,7 +88,7 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
       <section className="grid gap-4 xl:grid-cols-3">
         <Card>
           <CardHeader title="Headcount by type" action={<Badge>{totalHeadcount} people</Badge>} />
-          <ul className="p-5 pt-4">
+          <ul className="p-4 pt-4">
             {headcount.map((row) => (
               <li key={row.type} className="py-2">
                 <p className="mb-1.5 flex items-center justify-between gap-3">
@@ -140,7 +140,7 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
       <section className="grid gap-4 xl:grid-cols-3">
         <Card>
           <CardHeader title="Hiring pipeline" />
-          <ul className="p-5 pt-4">
+          <ul className="p-4 pt-4">
             {pipeline.map((stage) => (
               <li key={stage.stage} className="flex items-center gap-3 py-1.5">
                 <span className="text-secondary w-22 shrink-0 text-body capitalize">
@@ -164,7 +164,7 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
           <CardHeader title="Programmes running" />
           <ul>
             {programmes.map((programme) => (
-              <li key={programme.id} className="border-line border-b px-5 py-3 last:border-b-0">
+              <li key={programme.id} className="border-line border-b px-4 py-3 last:border-b-0">
                 <p className="text-primary truncate text-body font-semibold">{programme.name}</p>
                 <p className="text-muted mt-0.5 mb-2 text-tiny">
                   {programme.members} member{programme.members === 1 ? "" : "s"} ·{" "}
@@ -187,7 +187,7 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
             {posts.slice(0, 4).map((post) => (
               <li
                 key={post.id}
-                className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
               >
                 <span className="min-w-0 flex-1">
                   <span className="text-primary block truncate text-body font-semibold">
@@ -208,7 +208,7 @@ export async function AdminDashboard({ viewerRole }: { viewerRole: Role }) {
         <CardHeader title="Organisation activity" />
         <ul className="py-2">
           {activity.map((item) => (
-            <li key={item.id} className="flex items-start gap-3 px-5 py-2.5">
+            <li key={item.id} className="flex items-start gap-3 px-4 py-2.5">
               <span className="bg-accent-soft text-accent flex size-8 shrink-0 items-center justify-center rounded-full text-tiny font-semibold">
                 {initials(item.actor ?? "CV")}
               </span>

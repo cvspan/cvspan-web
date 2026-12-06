@@ -28,7 +28,7 @@ export function TagField({
   return (
     <div>
       <input type="hidden" name={name} value={tags.join(",")} />
-      <div className="border-line-input flex min-h-11 flex-wrap items-center gap-1.5 rounded-lg border px-2 py-1.5">
+      <div className="border-line-input flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-card px-2 py-1 focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/20">
         {tags.map((tag) => (
           <span
             key={tag}

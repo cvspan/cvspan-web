@@ -154,8 +154,8 @@ export default async function TasksPage({
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.map((item) => (
-          <Card key={item.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {item.label}
             </p>
             <p className="mt-2 flex items-center gap-2">
@@ -167,7 +167,7 @@ export default async function TasksPage({
       </section>
 
       <Card>
-        <header className="border-line flex items-center justify-between gap-4 border-b px-5 py-4">
+        <header className="border-line flex items-center justify-between gap-4 border-b px-4 py-4">
           <h2 className="text-primary text-para font-semibold">All tasks</h2>
           <Badge>{scope}</Badge>
         </header>

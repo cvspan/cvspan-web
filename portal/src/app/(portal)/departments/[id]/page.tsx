@@ -97,8 +97,8 @@ export default async function DepartmentPage({ params }: { params: Promise<{ id:
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
-          <Card key={item.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {item.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{item.value}</p>
@@ -110,7 +110,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ id:
         <Card className="xl:col-span-2">
           <CardHeader title="People" action={<Badge>{members.length} total</Badge>} />
           {members.length === 0 ? (
-            <p className="text-muted px-5 py-10 text-center text-body">
+            <p className="text-muted px-4 py-10 text-center text-body">
               No one is in this department yet. Choose “Add people” to place them.
             </p>
           ) : (
@@ -165,15 +165,15 @@ export default async function DepartmentPage({ params }: { params: Promise<{ id:
         <div className="flex flex-col gap-4">
           <Card>
             <CardHeader title="About" />
-            <dl className="flex flex-col gap-4 p-5 text-body">
+            <dl className="flex flex-col gap-4 p-4 text-body">
               <div>
-                <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Head</dt>
+                <dt className="text-muted text-caption font-medium">Head</dt>
                 <dd className="text-primary mt-0.5">
                   {department.headName ?? <span className="text-muted">Not set</span>}
                 </dd>
               </div>
               <div>
-                <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">
+                <dt className="text-muted text-caption font-medium">
                   Description
                 </dt>
                 <dd className="text-secondary mt-0.5">
@@ -186,13 +186,13 @@ export default async function DepartmentPage({ params }: { params: Promise<{ id:
           <Card>
             <CardHeader title="Projects" action={<Badge>{projects.length}</Badge>} />
             {projects.length === 0 ? (
-              <p className="text-muted px-5 py-6 text-body">No projects in this department.</p>
+              <p className="text-muted px-4 py-6 text-body">No projects in this department.</p>
             ) : (
               <ul>
                 {projects.map((project) => {
                   const described = describeProject(project, today);
                   return (
-                    <li key={project.id} className="border-line border-b px-5 py-3 last:border-b-0">
+                    <li key={project.id} className="border-line border-b px-4 py-3 last:border-b-0">
                       <span className="flex items-center justify-between gap-3">
                         <Link
                           href={`/projects/${project.id}`}

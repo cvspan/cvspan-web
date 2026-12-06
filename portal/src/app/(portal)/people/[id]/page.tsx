@@ -155,7 +155,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
 
       <section className="grid gap-4 xl:grid-cols-4">
         <Card className="xl:col-span-2">
-          <div className="flex items-center gap-4 p-5">
+          <div className="flex items-center gap-4 p-4">
             <Avatar name={person.name} src={person.avatarUrl} className="size-16 text-title" />
             <div className="min-w-0">
               <p className="text-primary text-title font-semibold">{person.name}</p>
@@ -170,9 +170,9 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
               </p>
             </div>
           </div>
-          <dl className="border-line grid grid-cols-3 gap-4 border-t px-5 py-4 text-body">
+          <dl className="border-line grid grid-cols-3 gap-4 border-t px-4 py-4 text-body">
             <div>
-              <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">
+              <dt className="text-muted text-caption font-medium">
                 Department
               </dt>
               <dd className="text-primary">
@@ -190,21 +190,21 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
               </dd>
             </div>
             <div>
-              <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">
+              <dt className="text-muted text-caption font-medium">
                 Started
               </dt>
               <dd className="text-primary">{person.startDate ?? "—"}</dd>
             </div>
             <div>
-              <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Ends</dt>
+              <dt className="text-muted text-caption font-medium">Ends</dt>
               <dd className="text-primary">{person.endDate ?? "—"}</dd>
             </div>
           </dl>
         </Card>
 
         <Card>
-          <div className="flex h-full flex-col items-center justify-center gap-2 p-5">
-            <p className="text-muted self-start text-tiny font-semibold tracking-wide uppercase">
+          <div className="flex h-full flex-col items-center justify-center gap-2 p-4">
+            <p className="text-muted self-start text-caption font-medium">
               KPI score
             </p>
             {latest ? (
@@ -216,8 +216,8 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
         </Card>
 
         <Card>
-          <div className="flex h-full flex-col gap-3 p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <div className="flex h-full flex-col gap-3 p-4">
+            <p className="text-muted text-caption font-medium">
               Attendance
             </p>
             <p className="text-primary text-h4 font-semibold">{rate}%</p>
@@ -233,7 +233,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
         <Card className="xl:col-span-2">
           <CardHeader title="Tasks" action={<Badge>{open.length} open</Badge>} />
           {tasks.length === 0 ? (
-            <p className="text-muted px-5 py-6 text-body">No tasks assigned.</p>
+            <p className="text-muted px-4 py-6 text-body">No tasks assigned.</p>
           ) : (
             <Table>
               <Thead columns={["Task", "Project", "Due", "Status"]} />
@@ -291,11 +291,11 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
       <Card>
         <CardHeader title="Self-assessment" action={<Badge>{selfAssessments.length} on record</Badge>} />
         {selfAssessments.length === 0 ? (
-          <p className="text-muted px-5 py-6 text-body">They haven&apos;t submitted a self-assessment yet.</p>
+          <p className="text-muted px-4 py-6 text-body">They haven&apos;t submitted a self-assessment yet.</p>
         ) : (
           <ul>
             {selfAssessments.map((entry) => (
-              <li key={entry.id} className="border-line border-b px-5 py-3 last:border-b-0">
+              <li key={entry.id} className="border-line border-b px-4 py-3 last:border-b-0">
                 <p className="text-primary text-body font-semibold">
                   {formatMonth(entry.periodStart)} {new Date(entry.periodStart).getFullYear()} · {entry.score}%
                 </p>
@@ -309,7 +309,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
       <Card>
         <CardHeader title="Weekly reviews" action={<Badge>{reviews.length === 1 ? "1 week" : `${reviews.length} weeks`} graded</Badge>} />
         {reviews.length === 0 ? (
-          <p className="text-muted px-5 py-6 text-body">No weekly reviews yet.</p>
+          <p className="text-muted px-4 py-6 text-body">No weekly reviews yet.</p>
         ) : (
           <Table>
             <Thead columns={["Week of", "Overall", ...CRITERIA.map((criterion) => criterion.name), "Reviewer"]} />
@@ -337,7 +337,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
       <Card>
         <CardHeader title="Projects" action={<Badge>{projects.length}</Badge>} />
         {projects.length === 0 ? (
-          <p className="text-muted px-5 py-6 text-body">Not on any projects.</p>
+          <p className="text-muted px-4 py-6 text-body">Not on any projects.</p>
         ) : (
           <Table>
             <Thead columns={["Project", "Role", "Target", "Status"]} />
@@ -376,20 +376,20 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
               }))}
             />
           ) : (
-            <p className="text-muted px-5 py-8 text-body">No scores recorded yet.</p>
+            <p className="text-muted px-4 py-8 text-body">No scores recorded yet.</p>
           )}
         </Card>
 
         <Card>
           <CardHeader title="Grading history" />
           {history.length === 0 ? (
-            <p className="text-muted px-5 py-6 text-body">Nothing recorded.</p>
+            <p className="text-muted px-4 py-6 text-body">Nothing recorded.</p>
           ) : (
             <ul>
               {history.map((row) => (
                 <li
                   key={row.id}
-                  className="border-line flex items-start gap-3 border-b px-5 py-3 last:border-b-0"
+                  className="border-line flex items-start gap-3 border-b px-4 py-3 last:border-b-0"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="text-primary block text-body font-semibold">

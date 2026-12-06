@@ -97,7 +97,7 @@ export async function MemberDashboard({
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+                <p className="text-muted text-caption font-medium">
                   Tasks completed
                 </p>
                 <p className="mt-1 mb-2 flex items-center gap-2">
@@ -112,7 +112,7 @@ export async function MemberDashboard({
                 />
               </div>
               <div>
-                <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+                <p className="text-muted text-caption font-medium">
                   Programme progress
                 </p>
                 <p className="mt-1 mb-2 flex items-center gap-2">
@@ -127,8 +127,8 @@ export async function MemberDashboard({
         </Card>
 
         <Card>
-          <div className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <div className="p-4">
+            <p className="text-muted text-caption font-medium">
               Attendance this period
             </p>
             <p className="mt-2 flex items-center gap-2">
@@ -146,8 +146,8 @@ export async function MemberDashboard({
         </Card>
 
         <Card>
-          <div className="flex h-full flex-col items-center justify-center gap-2 p-5">
-            <p className="text-muted self-start text-tiny font-semibold tracking-wide uppercase">
+          <div className="flex h-full flex-col items-center justify-center gap-2 p-4">
+            <p className="text-muted self-start text-caption font-medium">
               KPI score
             </p>
             <Gauge value={latestScore} caption={formatMonth(trend.at(-1)?.periodStart ?? null)} />
@@ -176,8 +176,8 @@ export async function MemberDashboard({
             caption: "in the last few days",
           },
         ].map((tile) => (
-          <Card key={tile.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={tile.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {tile.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{tile.value}</p>
@@ -203,7 +203,7 @@ export async function MemberDashboard({
             {tasks.slice(0, 6).map((task) => (
               <li
                 key={task.id}
-                className="border-line hover:bg-raised flex items-center gap-3 border-b px-5 py-3 transition-colors last:border-b-0"
+                className="border-line hover:bg-raised flex items-center gap-3 border-b px-4 py-3 transition-colors last:border-b-0"
               >
                 <TaskCheckbox
                   taskId={task.id}
@@ -236,12 +236,12 @@ export async function MemberDashboard({
           <CardHeader title="Upcoming deadlines" />
           <ul>
             {deadlines.length === 0 ? (
-              <li className="text-muted px-5 py-4 text-body">Nothing due. Enjoy it.</li>
+              <li className="text-muted px-4 py-4 text-body">Nothing due. Enjoy it.</li>
             ) : (
               deadlines.map((deadline) => (
                 <li
                   key={deadline.title}
-                  className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                  className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="text-primary block truncate text-body font-semibold">
@@ -271,7 +271,7 @@ export async function MemberDashboard({
           <CardHeader title="Recent updates" />
           <ul className="py-2">
             {notifications.map((item) => (
-              <li key={item.id} className="flex items-start gap-3 px-5 py-2.5">
+              <li key={item.id} className="flex items-start gap-3 px-4 py-2.5">
                 <span className="bg-accent-soft text-accent flex size-8 shrink-0 items-center justify-center rounded-full text-tiny font-semibold">
                   {initials(user.name)}
                 </span>

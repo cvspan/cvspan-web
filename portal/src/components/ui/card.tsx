@@ -10,7 +10,7 @@ export function Card({
   return (
     <section
       className={cn(
-        "border-line bg-card overflow-hidden rounded-lg border",
+        "border-line bg-card shadow-card overflow-hidden rounded-lg border",
         className,
       )}
     >
@@ -27,8 +27,8 @@ export function CardHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="border-line flex items-center justify-between gap-4 border-b px-5 py-4">
-      <h2 className="text-primary text-para font-semibold">{title}</h2>
+    <header className="border-line flex min-h-12 items-center justify-between gap-4 border-b px-4 py-2.5">
+      <h2 className="text-primary text-body font-semibold">{title}</h2>
       {action}
     </header>
   );

@@ -8,7 +8,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { useRole } from "./role-context";
 
 const item =
-  "text-secondary hover:bg-raised hover:text-primary flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-body transition-colors focus-visible:outline-2";
+  "text-secondary hover:bg-raised hover:text-primary flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-body transition-colors";
 
 /** The avatar in the top bar: opens a small menu with Profile, Settings and Log out. */
 export function UserMenu() {
@@ -48,9 +48,9 @@ export function UserMenu() {
       {open ? (
         <div
           role="menu"
-          className="border-line bg-card absolute right-0 z-30 mt-2 w-60 rounded-lg border p-1.5 shadow-lg"
+          className="border-line bg-card shadow-pop absolute right-0 z-30 mt-2 w-60 rounded-lg border p-1"
         >
-          <div className="border-line mb-1.5 flex items-center gap-3 border-b px-3 pt-2 pb-3">
+          <div className="border-line mb-1 flex items-center gap-3 border-b px-2.5 pt-2 pb-2.5">
             <Avatar name={user.name} src={user.avatarUrl} size="lg" />
             <div className="min-w-0">
               <p className="text-primary truncate text-body font-semibold">{user.name}</p>
@@ -59,16 +59,16 @@ export function UserMenu() {
           </div>
 
           <Link href={`/people/${user.id}`} role="menuitem" className={item} onClick={() => setOpen(false)}>
-            <RiUserLine size={18} aria-hidden />
+            <RiUserLine size={16} aria-hidden />
             Profile
           </Link>
           <Link href="/settings" role="menuitem" className={item} onClick={() => setOpen(false)}>
-            <RiSettings3Line size={18} aria-hidden />
+            <RiSettings3Line size={16} aria-hidden />
             Settings
           </Link>
-          <form action={signOutAction} className="border-line mt-1.5 border-t pt-1.5">
+          <form action={signOutAction} className="border-line mt-1 border-t pt-1">
             <button type="submit" role="menuitem" className={item}>
-              <RiLogoutBoxRLine size={18} aria-hidden />
+              <RiLogoutBoxRLine size={16} aria-hidden />
               Log out
             </button>
           </form>

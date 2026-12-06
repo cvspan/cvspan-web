@@ -49,7 +49,7 @@ export function Dialog({
 
       <dialog
         ref={ref}
-        className={`bg-card text-primary border-line m-auto max-h-[calc(100dvh-2rem)] rounded-lg border p-0 backdrop:bg-black/50 ${
+        className={`bg-card text-primary border-line m-auto max-h-[calc(100dvh-2rem)] rounded-xl border p-0 shadow-pop backdrop:bg-black/50 ${
           wide ? "w-[min(40rem,calc(100vw-2rem))]" : "w-[min(32rem,calc(100vw-2rem))]"
         }`}
       >
@@ -74,9 +74,9 @@ export function Dialog({
           }}
           className="flex max-h-[inherit] flex-col"
         >
-          <header className="border-line flex items-start gap-4 border-b px-5 py-4">
+          <header className="border-line flex items-start gap-4 border-b px-5 py-3.5">
             <span className="min-w-0 flex-1">
-              <h2 className="text-primary text-para font-semibold">{title}</h2>
+              <h2 className="text-primary text-para font-semibold tracking-tight">{title}</h2>
               {description ? (
                 <p className="text-muted mt-0.5 text-caption">{description}</p>
               ) : null}
@@ -85,7 +85,7 @@ export function Dialog({
               type="button"
               onClick={() => ref.current?.close()}
               aria-label="Close"
-              className="text-muted hover:bg-raised hover:text-primary flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors"
+              className="text-muted hover:bg-raised hover:text-primary -mr-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors"
             >
               <RiCloseLine size={18} aria-hidden />
             </button>
@@ -103,7 +103,7 @@ export function Dialog({
             ) : null}
           </div>
 
-          <footer className="border-line flex justify-end gap-2 border-t px-5 py-4">
+          <footer className="border-line bg-app flex justify-end gap-2 border-t px-5 py-3">
             <Button type="button" variant="secondary" onClick={() => ref.current?.close()}>
               Cancel
             </Button>
@@ -128,12 +128,12 @@ export function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-primary text-body font-semibold">{label}</span>
+      <span className="text-primary text-body font-medium">{label}</span>
       {children}
-      {hint ? <span className="text-muted text-tiny">{hint}</span> : null}
+      {hint ? <span className="text-muted text-caption">{hint}</span> : null}
     </label>
   );
 }
 
 export const fieldClass =
-  "border-line-input text-primary placeholder:text-muted h-11 rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary placeholder:text-muted bg-card h-9 rounded-md border px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";

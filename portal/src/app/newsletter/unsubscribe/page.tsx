@@ -45,7 +45,7 @@ export default async function UnsubscribePage({
       <p className="text-muted mt-1 mb-5 text-body">You will stop getting emails from the CVSpan newsletter.</p>
       <form action={unsubscribeFromEmail}>
         <input type="hidden" name="token" value={token} />
-        <Button type="submit" className="h-11 w-full">
+        <Button type="submit" className="h-10 w-full">
           Yes, unsubscribe me
         </Button>
       </form>

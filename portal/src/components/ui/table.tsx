@@ -11,13 +11,13 @@ export function Table({ children }: { children: React.ReactNode }) {
 export function Thead({ columns }: { columns: string[] }) {
   return (
     <thead>
-      <tr className="border-line bg-raised border-b">
+      <tr className="border-line bg-app border-b">
         {columns.map((column, index) => (
           <th
             // Action columns have empty labels, so position is the only unique key.
             key={`${index}-${column}`}
             scope="col"
-            className="text-muted px-4 py-2.5 text-left text-tiny font-semibold tracking-wide whitespace-nowrap uppercase"
+            className="text-muted h-9 px-4 text-left text-caption font-medium whitespace-nowrap"
           >
             {column === "" ? <span className="sr-only">Actions</span> : column}
           </th>
@@ -37,7 +37,7 @@ export function Tr({
   return (
     <tr
       className={cn(
-        "border-line hover:bg-raised border-b transition-colors last:border-b-0",
+        "border-line hover:bg-app border-b transition-colors last:border-b-0",
         className,
       )}
     >
@@ -53,5 +53,5 @@ export function Td({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <td className={cn("text-secondary px-4 py-3 align-middle", className)}>{children}</td>;
+  return <td className={cn("text-secondary px-4 py-2.5 align-middle", className)}>{children}</td>;
 }

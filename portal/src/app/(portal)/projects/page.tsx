@@ -103,8 +103,8 @@ export default async function ProjectsPage({
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {counts.map((item) => (
-          <Card key={item.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {item.label}
             </p>
             <p className="mt-2 flex items-center gap-2">
@@ -142,7 +142,7 @@ export default async function ProjectsPage({
         />
 
         {visible.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             {rows.length === 0
               ? canAdmin
                 ? "No projects yet. Create the first one."

@@ -75,8 +75,8 @@ export default async function CareersPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {counts.map((item) => (
-          <Card key={item.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {item.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{item.value}</p>
@@ -87,7 +87,7 @@ export default async function CareersPage() {
       <section className="grid gap-4 xl:grid-cols-3">
         <Card>
           <CardHeader title="Pipeline" />
-          <ul className="p-5 pt-4">
+          <ul className="p-4 pt-4">
             {pipeline.map((stage) => (
               <li key={stage.stage} className="flex items-center gap-3 py-1.5">
                 <span className="text-secondary w-22 shrink-0 text-body">
@@ -134,7 +134,7 @@ export default async function CareersPage() {
         <CardHeader title="Job listings" action={<Badge>{jobs.length} listings</Badge>} />
 
         {jobs.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No listings yet. Open the first role.
           </p>
         ) : (
@@ -235,7 +235,7 @@ export default async function CareersPage() {
                             rel="noopener noreferrer"
                             aria-label={`View ${job.title} on the website`}
                             title="View on the website"
-                            className="text-muted hover:bg-raised hover:text-primary mr-1 flex size-8 items-center justify-center rounded-lg transition-colors"
+                            className="text-muted hover:bg-raised hover:text-primary mr-1 flex size-8 items-center justify-center rounded-md transition-colors"
                           >
                             <RiExternalLinkLine size={18} aria-hidden />
                           </a>
@@ -245,7 +245,7 @@ export default async function CareersPage() {
                             href={`/careers/${job.id}`}
                             aria-label={`Edit ${job.title}`}
                             title="Edit the listing"
-                            className="text-muted hover:bg-raised hover:text-primary mr-1 flex size-8 items-center justify-center rounded-lg transition-colors"
+                            className="text-muted hover:bg-raised hover:text-primary mr-1 flex size-8 items-center justify-center rounded-md transition-colors"
                           >
                             <RiEditLine size={18} aria-hidden />
                           </Link>

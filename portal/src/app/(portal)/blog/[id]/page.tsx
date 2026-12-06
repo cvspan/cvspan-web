@@ -36,14 +36,14 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
           Blog
         </Link>
         <PageHeader pretitle="Blog" title={post.title} actions={<Badge tone={statusTone(post.status)}>{postStateLabels[state]}</Badge>} />
-        <Card className="p-5">
+        <Card className="p-4">
           <p className="text-secondary text-body">
             {post.status === "in_review"
               ? "This post is with an admin for review. You can't change it while they read it; you will be told if it is published or sent back."
               : "This post has been approved, so it can no longer be edited here."}
           </p>
         </Card>
-        <Card className="p-5 sm:p-6">
+        <Card className="p-4 sm:p-6">
           <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.body ?? "") }} />
         </Card>
       </>

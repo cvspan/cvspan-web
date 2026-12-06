@@ -7,7 +7,7 @@ import { mediaSrc } from "@/lib/base-path";
 import { uploadImage } from "@/lib/image";
 
 const inputClass =
-  "border-line-input text-primary placeholder:text-muted h-11 w-full rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary placeholder:text-muted w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
 
 export function CoverField({
   initialUrl,
@@ -51,7 +51,7 @@ export function CoverField({
             type="button"
             onClick={() => setUrl("")}
             aria-label="Remove cover image"
-            className="bg-card border-line text-secondary hover:text-error-text absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-lg border transition-colors"
+            className="bg-card border-line text-secondary hover:text-error-text absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-md border transition-colors"
           >
             <RiDeleteBin6Line size={16} aria-hidden />
           </button>

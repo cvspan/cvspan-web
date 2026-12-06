@@ -124,8 +124,8 @@ export default async function RolesPage() {
 
       <section className="grid gap-4 sm:grid-cols-3">
         {types.map((type) => (
-          <Card key={type.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">{type.label}</p>
+          <Card key={type.label} className="p-4">
+            <p className="text-muted text-caption font-medium">{type.label}</p>
             <p className="text-primary mt-1 text-h5 font-semibold">{type.count}</p>
             <p className="text-muted mt-1 text-caption">
               {type.names.length > 0 ? `${type.names.slice(0, 2).join(", ")}${type.names.length > 2 ? ` +${type.names.length - 2}` : ""} · ` : ""}
@@ -141,13 +141,13 @@ export default async function RolesPage() {
           action={canManageAdmins ? <AddAdminButton candidates={candidates} /> : <Badge>{admins.length}</Badge>}
         />
         {admins.length === 0 ? (
-          <p className="text-muted px-5 py-8 text-center text-body">
+          <p className="text-muted px-4 py-8 text-center text-body">
             No admins yet.{canManageAdmins ? " Add someone and they can run the website, Site settings and give out HR." : ""}
           </p>
         ) : (
           <ul>
             {admins.map((person) => (
-              <li key={person.id} className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0">
+              <li key={person.id} className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0">
                 <Avatar name={person.name} src={person.avatarUrl} size="lg" />
                 <span className="min-w-0 flex-1">
                   <span className="text-primary block truncate text-body font-semibold">{person.name}</span>
@@ -159,7 +159,7 @@ export default async function RolesPage() {
           </ul>
         )}
         {canManageAdmins ? null : (
-          <p className="text-muted border-line border-t px-5 py-3 text-caption">Only a super admin can add or remove Admins.</p>
+          <p className="text-muted border-line border-t px-4 py-3 text-caption">Only a super admin can add or remove Admins.</p>
         )}
       </Card>
 
@@ -170,7 +170,7 @@ export default async function RolesPage() {
           <tbody>
             {capabilities.map((group) => [
               <Tr key={group.group}>
-                <td colSpan={ROLES.length + 1} className="bg-raised text-muted px-4 py-2 text-tiny font-semibold tracking-wide uppercase">
+                <td colSpan={ROLES.length + 1} className="bg-raised text-muted px-4 py-2 text-caption font-medium">
                   {group.group}
                 </td>
               </Tr>,

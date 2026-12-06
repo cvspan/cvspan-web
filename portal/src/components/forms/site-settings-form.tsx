@@ -68,7 +68,7 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
       <div className="flex flex-col gap-4">
         <Card>
           <CardHeader title="Site identity" />
-          <div className="grid gap-4 p-5 sm:grid-cols-2">
+          <div className="grid gap-4 p-4 sm:grid-cols-2">
             <Field label="Site name">{input("siteName", { maxLength: 60, placeholder: "CVSpan" })}</Field>
             <Field label="Tagline" hint="Follows the name in the home page title.">{input("tagline", { maxLength: 100, placeholder: "Digital Product Design & Development Agency" })}</Field>
             <Field label="Page title pattern" hint="%s is each page's own title. Every page ends the same way.">{input("titleTemplate", { maxLength: 80, placeholder: "%s | CVSpan" })}</Field>
@@ -105,7 +105,7 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
 
         <Card>
           <CardHeader title="Social profiles" />
-          <div className="grid gap-4 p-5 sm:grid-cols-2">
+          <div className="grid gap-4 p-4 sm:grid-cols-2">
             <Field label="Facebook">{input("facebookUrl", { type: "url", placeholder: "https://www.facebook.com/…" })}</Field>
             <Field label="X (Twitter)">{input("twitterUrl", { type: "url", placeholder: "https://x.com/…" })}</Field>
             <Field label="Instagram">{input("instagramUrl", { type: "url", placeholder: "https://www.instagram.com/…" })}</Field>
@@ -113,12 +113,12 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
             <Field label="TikTok">{input("tiktokUrl", { type: "url", placeholder: "https://www.tiktok.com/@…" })}</Field>
             <Field label="YouTube">{input("youtubeUrl", { type: "url", placeholder: "https://www.youtube.com/@…" })}</Field>
           </div>
-          <p className="text-muted border-line border-t px-5 py-3 text-caption">These are shared with search engines as the brand&apos;s official profiles.</p>
+          <p className="text-muted border-line border-t px-4 py-3 text-caption">These are shared with search engines as the brand&apos;s official profiles.</p>
         </Card>
 
         <Card>
           <CardHeader title="Search engines" />
-          <div className="flex flex-col gap-4 p-5">
+          <div className="flex flex-col gap-4 p-4">
             <label className={cn("flex items-start gap-3 rounded-lg border p-3", draft.allowIndexing ? "border-line" : "border-warning-border bg-warning-surface")}>
               <input type="hidden" name="allowIndexing" value="0" />
               <input type="checkbox" name="allowIndexing" value="1" checked={draft.allowIndexing} onChange={(event) => setDraft((current) => ({ ...current, allowIndexing: event.target.checked }))} className="mt-0.5 size-4 accent-[var(--color-accent)]" />
@@ -145,18 +145,18 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
 
         <Card>
           <CardHeader title="Analytics and tracking" />
-          <div className="grid gap-4 p-5 sm:grid-cols-2">
+          <div className="grid gap-4 p-4 sm:grid-cols-2">
             <Field label="Google Analytics 4 measurement ID" hint="One property for the website and the portal.">{input("gaMeasurementId", { placeholder: "G-ABC123XYZ9" })}</Field>
             <Field label="Google Tag Manager container ID">{input("gtmContainerId", { placeholder: "GTM-ABC1234" })}</Field>
             <Field label="Meta (Facebook) Pixel ID" hint="Loads only after a visitor accepts cookies.">{input("metaPixelId", { inputMode: "numeric", placeholder: "1234567890123456" })}</Field>
             <Field label="LinkedIn Insight partner ID" hint="Loads only after a visitor accepts cookies.">{input("linkedinPartnerId", { inputMode: "numeric", placeholder: "1234567" })}</Field>
           </div>
-          <p className="text-muted border-line border-t px-5 py-3 text-caption">Nothing is stored until a visitor accepts the cookie notice. Page views, job applications, shares, outbound links, downloads, form submissions and scroll depth are recorded as events.</p>
+          <p className="text-muted border-line border-t px-4 py-3 text-caption">Nothing is stored until a visitor accepts the cookie notice. Page views, job applications, shares, outbound links, downloads, form submissions and scroll depth are recorded as events.</p>
         </Card>
 
         <Card>
           <CardHeader title="Custom tags" />
-          <div className="flex flex-col gap-4 p-5">
+          <div className="flex flex-col gap-4 p-4">
             <p className="bg-warning-surface text-warning-text border-warning-border rounded-lg border px-3.5 py-2.5 text-caption">
               These run on every page of the public website. Paste code only from tools you trust. Only script, meta, link, style and noscript tags are accepted, and a problem is shown here before anything is saved.
             </p>
@@ -188,7 +188,7 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
       <aside className="flex flex-col gap-4 xl:sticky xl:top-20 xl:self-start">
         <Card>
           <CardHeader title="In search results" />
-          <div className="p-5">
+          <div className="p-4">
             <p className="text-muted truncate text-tiny">{websiteUrl.replace(/^https?:\/\//, "")}</p>
             <p className="mt-0.5 text-para font-semibold text-[#1a0dab] dark:text-[#8ab4f8]">{(pageTitle.length > 60 ? `${pageTitle.slice(0, 57)}…` : pageTitle) || siteName}</p>
             <p className="text-secondary mt-0.5 line-clamp-3 text-caption">{description || "Add a site description and it appears here."}</p>
@@ -197,7 +197,7 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
         </Card>
         <Card>
           <CardHeader title="When shared" />
-          <div className="p-5">
+          <div className="p-4">
             <div className="border-line overflow-hidden rounded-lg border">
               <div className="bg-raised text-muted flex aspect-[1200/630] items-center justify-center">
                 {shareImage ? (
@@ -219,7 +219,7 @@ export function SiteSettingsForm({ initial, websiteUrl, saved }: { initial: Site
           <CardHeader title="Health" />
           <ul>
             {checks.map((check) => (
-              <li key={check.key} className="border-line flex gap-2.5 border-b px-5 py-3 last:border-b-0">
+              <li key={check.key} className="border-line flex gap-2.5 border-b px-4 py-3 last:border-b-0">
                 <span className={cn("mt-0.5 shrink-0", check.level === "ok" ? "text-success-text" : check.level === "warn" ? "text-warning-text" : "text-muted")}>
                   {check.level === "ok" ? <RiCheckboxCircleFill size={18} aria-label="Done" /> : <RiErrorWarningFill size={18} aria-label={check.level === "warn" ? "Needs attention" : "To do"} />}
                 </span>

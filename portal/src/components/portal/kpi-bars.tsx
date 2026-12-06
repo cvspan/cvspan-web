@@ -8,7 +8,7 @@ export function KpiBars({
   const max = Math.max(...data.map((d) => d.score), 100);
 
   return (
-    <div className="px-5 pt-5 pb-4">
+    <div className="px-4 pt-5 pb-4">
       <div
         className="flex h-40 items-end gap-3 sm:gap-5"
         role="img"

@@ -34,8 +34,8 @@ export default async function DepartmentsPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {counts.map((item) => (
-          <Card key={item.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {item.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{item.value}</p>
@@ -46,7 +46,7 @@ export default async function DepartmentsPage() {
       <Card>
         <CardHeader title="All departments" action={<Badge>{departments.length} total</Badge>} />
         {departments.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No departments yet. Create the first one.
           </p>
         ) : (
@@ -100,10 +100,10 @@ export default async function DepartmentsPage() {
             title="Not in a department"
             action={<Badge tone="warning">{unassigned.length} people</Badge>}
           />
-          <p className="text-secondary px-5 pt-4 text-body">
+          <p className="text-secondary px-4 pt-4 text-body">
             Open a department and choose <strong className="text-primary">Add people</strong> to place them.
           </p>
-          <ul className="flex flex-wrap gap-2 p-5">
+          <ul className="flex flex-wrap gap-2 p-4">
             {unassigned.map((person) => (
               <li key={person.id}>
                 <Link

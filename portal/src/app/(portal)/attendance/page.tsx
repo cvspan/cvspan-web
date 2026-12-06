@@ -64,7 +64,7 @@ export default async function AttendancePage() {
         <Card className="bg-accent-soft border-transparent xl:col-span-2">
           <div className="flex h-full flex-col justify-between gap-6 p-6">
             <div>
-              <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+              <p className="text-muted text-caption font-medium">
                 {openNow ? "Clocked in today" : today ? "Clocked out today" : "Last clock-in"}
               </p>
               <p className="text-primary mt-1 text-h4 font-semibold">
@@ -90,8 +90,8 @@ export default async function AttendancePage() {
         </Card>
 
         <Card>
-          <div className="flex h-full flex-col gap-3 p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <div className="flex h-full flex-col gap-3 p-4">
+            <p className="text-muted text-caption font-medium">
               Attendance rate
             </p>
             <p className="text-primary text-h4 font-semibold">{rate}%</p>
@@ -103,8 +103,8 @@ export default async function AttendancePage() {
         </Card>
 
         <Card>
-          <div className="flex h-full flex-col gap-3 p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <div className="flex h-full flex-col gap-3 p-4">
+            <p className="text-muted text-caption font-medium">
               Leave balance
             </p>
             {balance.allowance === null ? (
@@ -152,14 +152,14 @@ export default async function AttendancePage() {
               ["Not in today", String(team.filter((person) => person.status === "none").length)],
               ["Average this week", workedLabel(teamAverage)],
             ].map(([label, value]) => (
-              <div key={label} className="px-5 py-4">
-                <p className="text-muted text-tiny font-semibold tracking-wide uppercase">{label}</p>
+              <div key={label} className="px-4 py-4">
+                <p className="text-muted text-caption font-medium">{label}</p>
                 <p className="text-primary mt-0.5 text-title font-semibold">{value}</p>
               </div>
             ))}
           </div>
           {team.length === 0 ? (
-            <p className="text-muted px-5 py-8 text-center text-body">No one to show yet.</p>
+            <p className="text-muted px-4 py-8 text-center text-body">No one to show yet.</p>
           ) : (
             <Table>
               <Thead columns={["Person", "Status", "Clocked in", "Clocked out", "Last active", "This week"]} />
@@ -237,13 +237,13 @@ export default async function AttendancePage() {
         <Card>
           <CardHeader title="My leave requests" />
           {leave.length === 0 ? (
-            <p className="text-muted px-5 py-6 text-body">No requests yet.</p>
+            <p className="text-muted px-4 py-6 text-body">No requests yet.</p>
           ) : (
             <ul>
               {leave.map((request) => (
                 <li
                   key={request.id}
-                  className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                  className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="text-primary block truncate text-body font-semibold">

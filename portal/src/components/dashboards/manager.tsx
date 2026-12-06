@@ -85,8 +85,8 @@ export async function ManagerDashboard({
             caption: "approvals queued",
           },
         ].map((tile) => (
-          <Card key={tile.label} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={tile.label} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {tile.label}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{tile.value}</p>
@@ -161,12 +161,12 @@ export async function ManagerDashboard({
           />
           <ul>
             {approvals.length === 0 ? (
-              <li className="text-muted px-5 py-4 text-body">Nothing to approve.</li>
+              <li className="text-muted px-4 py-4 text-body">Nothing to approve.</li>
             ) : (
               approvals.map((item) => (
                 <li
                   key={item.id}
-                  className="border-line flex items-start gap-3 border-b px-5 py-3 last:border-b-0"
+                  className="border-line flex items-start gap-3 border-b px-4 py-3 last:border-b-0"
                 >
                   <span className="bg-accent-soft text-accent flex size-8 shrink-0 items-center justify-center rounded-full text-tiny font-semibold">
                     {initials(item.requestedBy ?? "??")}
@@ -196,12 +196,12 @@ export async function ManagerDashboard({
           <CardHeader title="Team tasks at risk" action={<Badge tone="error">{overdue.length}</Badge>} />
           <ul>
             {overdue.length === 0 ? (
-              <li className="text-muted px-5 py-4 text-body">Nothing overdue.</li>
+              <li className="text-muted px-4 py-4 text-body">Nothing overdue.</li>
             ) : (
               overdue.map((task) => (
                 <li
                   key={task.id}
-                  className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                  className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="text-primary block truncate text-body font-semibold">
@@ -228,10 +228,10 @@ export async function ManagerDashboard({
               }))}
             />
           ) : (
-            <p className="text-muted px-5 py-6 text-body">No scores recorded yet.</p>
+            <p className="text-muted px-4 py-6 text-body">No scores recorded yet.</p>
           )}
           {ungraded.length > 0 ? (
-            <p className="text-muted border-line border-t px-5 py-3 text-caption">
+            <p className="text-muted border-line border-t px-4 py-3 text-caption">
               {ungraded.length} team member{ungraded.length === 1 ? "" : "s"} still need grading
               this cycle.
             </p>

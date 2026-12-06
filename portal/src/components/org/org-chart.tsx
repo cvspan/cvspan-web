@@ -166,7 +166,7 @@ function ToolbarButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="text-secondary hover:bg-raised hover:text-primary flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 text-caption font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+      className="text-secondary hover:bg-raised hover:text-primary flex h-8 cursor-pointer items-center gap-1 rounded-md px-2 text-caption font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>
@@ -238,7 +238,7 @@ function Card({ node, open, onToggle }: { node: Node; open: boolean; onToggle?: 
         <p className="text-muted truncate text-caption" title={subtitle}>
           {subtitle}
         </p>
-        <p className={cn("truncate text-tiny font-semibold tracking-wide uppercase", levelText[node.level])}>
+        <p className={cn("truncate text-caption font-medium", levelText[node.level])}>
           {node.label}
           {person.status === "invited" ? " · Invited" : ""}
         </p>

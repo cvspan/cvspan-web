@@ -70,7 +70,7 @@ export default async function KpisPage() {
       <section className="grid gap-4 xl:grid-cols-3">
         <Card>
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6">
-            <p className="text-muted self-start text-tiny font-semibold tracking-wide uppercase">
+            <p className="text-muted self-start text-caption font-medium">
               Current score
             </p>
             {latest ? (
@@ -96,7 +96,7 @@ export default async function KpisPage() {
               }))}
             />
           ) : (
-            <p className="text-muted px-5 py-10 text-body">Nothing to chart yet.</p>
+            <p className="text-muted px-4 py-10 text-body">Nothing to chart yet.</p>
           )}
         </Card>
       </section>
@@ -106,7 +106,7 @@ export default async function KpisPage() {
           title="My self-assessment"
           action={<Badge tone={mine ? "success" : "neutral"}>{mine ? `${mine.score}%` : "Not done yet"}</Badge>}
         />
-        <p className="text-secondary px-5 py-4 text-body">
+        <p className="text-secondary px-4 py-4 text-body">
           {mine
             ? mine.comment || "No notes added."
             : `You haven't assessed ${formatMonth(thisMonth)} yet. Use “Start self-assessment” above to tell your manager how it went.`}
@@ -116,7 +116,7 @@ export default async function KpisPage() {
       <section className="grid gap-4 xl:grid-cols-2">
         <Card>
           <CardHeader title="What you are measured on" action={<Badge>{measures.length} measures</Badge>} />
-          <ul className="p-5 pt-4">
+          <ul className="p-4 pt-4">
             {measures.map((measure) => (
               <li key={measure.name} className="py-2.5">
                 <p className="mb-1.5 flex items-center justify-between gap-3">
@@ -134,7 +134,7 @@ export default async function KpisPage() {
         <Card>
           <CardHeader title="Grading history" />
           {history.length === 0 ? (
-            <p className="text-muted px-5 py-6 text-body">No grades yet.</p>
+            <p className="text-muted px-4 py-6 text-body">No grades yet.</p>
           ) : (
             <Table>
               <Thead columns={["Period", "Score", "Graded by", "Comment"]} />

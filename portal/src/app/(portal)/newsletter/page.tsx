@@ -107,7 +107,7 @@ export default async function NewsletterPage({
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} className="p-5">
+          <Card key={stat.label} className="p-4">
             <p className="text-muted text-caption font-semibold">{stat.label}</p>
             <p className="text-primary mt-1 text-h4 font-semibold">{stat.value.toLocaleString("en-GB")}</p>
             <p className="text-muted mt-1 text-caption">{stat.hint}</p>
@@ -118,7 +118,7 @@ export default async function NewsletterPage({
       <Card>
         <CardHeader title="Issues" action={<Badge>{issues.length}</Badge>} />
         {issues.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No issues yet. Write the first one and send yourself a test before it goes out.
           </p>
         ) : (
@@ -186,7 +186,7 @@ export default async function NewsletterPage({
         />
 
         {rows.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             {query || status ? "No one matches that." : "No one has signed up yet. The box on the website's blog page feeds this list."}
           </p>
         ) : (
@@ -214,7 +214,7 @@ export default async function NewsletterPage({
         )}
 
         {pages > 1 ? (
-          <footer className="border-line flex items-center justify-between border-t px-5 py-3 text-caption">
+          <footer className="border-line flex items-center justify-between border-t px-4 py-3 text-caption">
             <span className="text-muted">
               Page {page} of {pages} · {total.toLocaleString("en-GB")} people
             </span>

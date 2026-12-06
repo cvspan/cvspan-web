@@ -58,7 +58,7 @@ export default async function TeamPage() {
 
       {rows.length === 0 ? (
         <Card>
-          <p className="text-muted px-5 py-8 text-center text-body">
+          <p className="text-muted px-4 py-8 text-center text-body">
             No one reports to you yet. HR or an admin can set reporting lines on the People page.
           </p>
         </Card>

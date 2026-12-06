@@ -119,7 +119,7 @@ export default async function MessagesPage({
                 <Link
                   href="/messages"
                   aria-label="Back to conversations"
-                  className="text-muted hover:bg-raised hover:text-primary -ml-1 flex size-8 items-center justify-center rounded-lg lg:hidden"
+                  className="text-muted hover:bg-raised hover:text-primary -ml-1 flex size-8 items-center justify-center rounded-md lg:hidden"
                 >
                   <RiArrowLeftLine size={20} aria-hidden />
                 </Link>

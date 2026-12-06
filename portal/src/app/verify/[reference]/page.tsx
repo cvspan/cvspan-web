@@ -73,14 +73,14 @@ export default async function VerifyPage({ params }: Params) {
               <Certificate data={data} />
             </div>
 
-            <dl className="border-line bg-card mt-4 grid gap-4 rounded-lg border p-5 sm:grid-cols-3">
+            <dl className="border-line bg-card mt-4 grid gap-4 rounded-lg border p-4 sm:grid-cols-3">
               {[
                 ["Issued to", certificate.person ?? "—"],
                 [certificate.programme ? "Programme" : "Awarded for", certificate.programme ?? "Completing an internship at CVSpan"],
                 ["Reference", certificate.reference],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">{label}</dt>
+                  <dt className="text-muted text-caption font-medium">{label}</dt>
                   <dd className="text-primary mt-0.5 text-para">{value}</dd>
                 </div>
               ))}

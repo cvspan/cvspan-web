@@ -71,7 +71,7 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
       <section className="grid gap-4 sm:grid-cols-3 xl:grid-cols-6">
         {applicationStages.map((stage) => (
           <Card key={stage} className="p-4">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+            <p className="text-muted text-caption font-medium">
               {applicationStageLabels[stage]}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">
@@ -84,7 +84,7 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
       <Card>
         <CardHeader title="Candidates" action={<Badge>{people.length} total</Badge>} />
         {people.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No applications yet. They appear here as soon as someone applies from the careers page
             on the website.
           </p>

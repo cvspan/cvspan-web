@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <p className="text-secondary -mt-1 max-w-200 text-body">{project.description}</p>
       ) : null}
 
-      <Card className="p-5">
+      <Card className="p-4">
         <StageTracker status={project.status} />
         {project.links.length > 0 ? (
           <ul className="border-line mt-4 flex flex-wrap gap-2 border-t pt-4" aria-label="Project links">
@@ -168,8 +168,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </Card>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Progress</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Progress</p>
           <p className="text-primary mt-1 text-h5 font-semibold">{described.progress}%</p>
           <div className="mt-3">
             <Progress value={described.progress} tone={progressTone} label="Project progress" />
@@ -179,8 +179,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </p>
         </Card>
 
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">
             Schedule elapsed
           </p>
           <p className="text-primary mt-1 text-h5 font-semibold">
@@ -196,8 +196,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </p>
         </Card>
 
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Time left</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Time left</p>
           <p className="text-primary mt-1 text-h5 font-semibold">{timeLeft}</p>
           <p className="text-muted mt-5 flex items-center gap-1.5 text-tiny">
             <RiCalendarLine size={14} aria-hidden />
@@ -205,8 +205,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </p>
         </Card>
 
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Health</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Health</p>
           <p className="mt-2">
             <HealthBadge health={described.health} />
           </p>
@@ -229,7 +229,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 today={today}
               />
             ) : (
-              <p className="text-muted px-5 py-8 text-body">
+              <p className="text-muted px-4 py-8 text-body">
                 Set a start and target date, or add milestones, to see the timeline.
               </p>
             )}
@@ -241,7 +241,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               action={canManage ? <MilestoneButton projectId={id} /> : <Badge>{milestones.length}</Badge>}
             />
             {milestones.length === 0 ? (
-              <p className="text-muted px-5 py-8 text-body">
+              <p className="text-muted px-4 py-8 text-body">
                 No milestones yet.{canManage ? " Add the phases that make up this project." : ""}
               </p>
             ) : (
@@ -350,7 +350,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               }
             />
             {tasks.length === 0 ? (
-              <p className="text-muted px-5 py-8 text-body">
+              <p className="text-muted px-4 py-8 text-body">
                 No tasks yet. Finished tasks drive the project&apos;s progress.
               </p>
             ) : (
@@ -429,13 +429,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               }
             />
             {members.length === 0 ? (
-              <p className="text-muted px-5 py-6 text-body">No one is on this project yet.</p>
+              <p className="text-muted px-4 py-6 text-body">No one is on this project yet.</p>
             ) : (
               <ul>
                 {members.map((member) => (
                   <li
                     key={member.id}
-                    className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                    className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
                   >
                     <Avatar name={member.name} />
                     <span className="min-w-0 flex-1">
@@ -476,11 +476,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             <CardHeader title="Status updates" />
             {canManage ? <PostUpdateForm projectId={id} /> : null}
             {updates.length === 0 ? (
-              <p className="text-muted px-5 py-6 text-body">No updates posted yet.</p>
+              <p className="text-muted px-4 py-6 text-body">No updates posted yet.</p>
             ) : (
               <ul>
                 {updates.map((update) => (
-                  <li key={update.id} className="border-line border-b px-5 py-4 last:border-b-0">
+                  <li key={update.id} className="border-line border-b px-4 py-4 last:border-b-0">
                     <span className="flex items-center justify-between gap-2">
                       <Badge tone={reportedHealthTone[update.health]}>
                         {reportedHealthLabels[update.health]}

@@ -16,14 +16,14 @@ export function Topbar({
   notifications?: NotificationItem[];
 }) {
   return (
-    <header className="border-line bg-card sticky top-0 z-10 flex h-16 items-center gap-3 border-b px-4 lg:px-6">
+    <header className="border-line bg-card/85 supports-[backdrop-filter]:bg-card/75 sticky top-0 z-10 flex h-14 items-center gap-1.5 border-b px-4 backdrop-blur-md sm:gap-2 lg:px-6">
       <button
         type="button"
         onClick={onOpenNav}
         aria-label="Open navigation"
-        className="text-secondary hover:bg-raised hover:text-primary flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors lg:hidden"
+        className="text-secondary hover:bg-raised hover:text-primary flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors lg:hidden"
       >
-        <RiMenuLine size={20} aria-hidden />
+        <RiMenuLine size={18} aria-hidden />
       </button>
 
       <GlobalSearch />
@@ -37,14 +37,15 @@ export function Topbar({
         rel="noopener noreferrer"
         aria-label="Open the CVSpan website in a new tab"
         title="Visit the CVSpan website"
-        className="text-secondary hover:bg-raised hover:text-primary flex size-9 cursor-pointer items-center justify-center rounded-lg transition-colors"
+        className="text-secondary hover:bg-raised hover:text-primary flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
       >
-        <RiGlobalLine size={20} aria-hidden />
+        <RiGlobalLine size={18} aria-hidden />
       </a>
       <ThemeToggle />
 
       <NotificationBell items={notifications} />
 
+      <span className="bg-line mx-1 h-5 w-px" aria-hidden />
       <UserMenu />
     </header>
   );

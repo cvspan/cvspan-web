@@ -91,9 +91,9 @@ export function TaskDialog({
           }}
           className="flex max-h-[inherit] flex-col"
         >
-          <header className="border-line flex items-start gap-4 border-b px-5 py-4">
+          <header className="border-line flex items-start gap-4 border-b px-4 py-4">
             <div className="min-w-0 flex-1">
-              <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+              <p className="text-muted text-caption font-medium">
                 {task.projectCode ? `${task.projectCode} · ` : ""}
                 {taskStatusLabels[task.status]}
               </p>
@@ -114,13 +114,13 @@ export function TaskDialog({
               type="button"
               onClick={close}
               aria-label="Close"
-              className="text-muted hover:bg-raised hover:text-primary flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors"
+              className="text-muted hover:bg-raised hover:text-primary flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors"
             >
               <RiCloseLine size={18} aria-hidden />
             </button>
           </header>
 
-          <div className="flex flex-col gap-4 overflow-y-auto p-5">
+          <div className="flex flex-col gap-4 overflow-y-auto p-4">
             <Field label="Status">
               {canEdit ? (
                 <select name="status" defaultValue={task.status} className={fieldClass}>
@@ -203,13 +203,13 @@ export function TaskDialog({
             ) : (
               <dl className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Description</dt>
+                  <dt className="text-muted text-caption font-medium">Description</dt>
                   <dd className="text-secondary mt-1 text-body whitespace-pre-line">
                     {task.description || "No description."}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Assignee</dt>
+                  <dt className="text-muted text-caption font-medium">Assignee</dt>
                   <dd className="mt-1 flex items-center gap-2 text-body">
                     {task.assigneeName ? (
                       <>
@@ -222,15 +222,15 @@ export function TaskDialog({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Project</dt>
+                  <dt className="text-muted text-caption font-medium">Project</dt>
                   <dd className="mt-1 text-body">{task.projectName ?? "No project"}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Due</dt>
+                  <dt className="text-muted text-caption font-medium">Due</dt>
                   <dd className="mt-1 text-body">{task.dueAt ? new Date(task.dueAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "No due date"}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Priority</dt>
+                  <dt className="text-muted text-caption font-medium">Priority</dt>
                   <dd className="mt-1 text-body">{priorityLabels[task.priority]}</dd>
                 </div>
               </dl>
@@ -243,7 +243,7 @@ export function TaskDialog({
             ) : null}
           </div>
 
-          <footer className="border-line flex items-center justify-between gap-2 border-t px-5 py-4">
+          <footer className="border-line flex items-center justify-between gap-2 border-t px-4 py-4">
             {canEdit ? (
               <Button
                 type="button"

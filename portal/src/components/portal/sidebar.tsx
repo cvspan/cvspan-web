@@ -20,13 +20,13 @@ function NavItem({ href, label, icon: Icon }: NavLink) {
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "mx-2 flex items-center gap-3 rounded-lg px-3 py-2.5 text-body transition-colors",
+        "mx-2 flex h-8 items-center gap-2.5 rounded-md px-2.5 text-body font-medium transition-colors",
         active
-          ? "bg-sidebar-active text-sidebar-text font-semibold"
+          ? "bg-sidebar-active text-sidebar-text"
           : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text",
       )}
     >
-      <Icon size={20} aria-hidden />
+      <Icon size={17} aria-hidden className="shrink-0" />
       {label}
     </Link>
   );
@@ -49,7 +49,7 @@ export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: (
 
       <aside
         className={cn(
-          "bg-sidebar border-sidebar-line z-30 h-dvh w-65 shrink-0 flex-col border-r",
+          "bg-sidebar border-sidebar-line z-30 h-dvh w-60 shrink-0 flex-col border-r",
           "fixed inset-y-0 left-0 transition-transform lg:sticky lg:top-0 lg:flex lg:translate-x-0",
           open ? "flex translate-x-0" : "hidden -translate-x-full",
         )}
@@ -62,16 +62,16 @@ export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: (
         <Link
           href="/"
           aria-label="CVSpan Portal home"
-          className="mx-2 mt-4 flex shrink-0 items-center rounded-lg px-3 py-2"
+          className="mx-2 flex h-14 shrink-0 items-center rounded-md px-2.5"
         >
-          <Logo tone="white" height={26} />
+          <Logo tone="white" height={22} />
         </Link>
 
         {/* Only the menu scrolls, and its scrollbar stays hidden until you hover it. */}
-        <nav aria-label="Main" className="sidebar-scroll mt-2 flex min-h-0 flex-1 flex-col gap-0.5">
+        <nav aria-label="Main" className="sidebar-scroll flex min-h-0 flex-1 flex-col pt-1">
           {sections.map((section) => (
-            <div key={section.title} className="pb-2">
-              <p className="text-sidebar-muted px-5 pt-3 pb-1.5 text-tiny font-semibold tracking-widest uppercase">
+            <div key={section.title} className="flex flex-col gap-px pb-3">
+              <p className="text-sidebar-muted px-4.5 pt-1 pb-1.5 text-tiny font-medium tracking-wider uppercase">
                 {section.title}
               </p>
               {section.links.map((link) => (
@@ -82,14 +82,14 @@ export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: (
         </nav>
 
         {/* Fixed: settings and the signed-in user stay in view however long the menu is. */}
-        <div className="border-sidebar-line shrink-0 border-t pt-2 pb-4">
+        <div className="border-sidebar-line shrink-0 border-t pt-2 pb-3">
           <NavItem {...settingsLink} />
 
-          <div className="mx-2 mt-2 flex items-center gap-2.5 px-3 pt-2">
+          <div className="mx-2 mt-2 flex items-center gap-2.5 px-2.5 pt-1">
             <Avatar
               name={user.name}
               src={user.avatarUrl}
-              size="lg"
+              size="md"
               className="bg-sidebar-active text-sidebar-text"
             />
             <span className="min-w-0 flex-1">
@@ -104,9 +104,9 @@ export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: (
               <button
                 type="submit"
                 aria-label="Sign out"
-                className="text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors"
+                className="text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors"
               >
-                <RiLogoutBoxRLine size={18} aria-hidden />
+                <RiLogoutBoxRLine size={17} aria-hidden />
               </button>
             </form>
           </div>

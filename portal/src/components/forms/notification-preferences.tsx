@@ -22,7 +22,7 @@ export function NotificationPreferences({ initial }: { initial: Record<string, b
       }}
       onChange={() => setSaved(false)}
     >
-      <ul className="px-5 pt-2">
+      <ul className="px-4 pt-2">
         {notificationCategories.map((category) => (
           <li key={category.key} className="border-line border-b last:border-b-0">
             <label className="flex cursor-pointer items-center justify-between gap-4 py-3">
@@ -38,7 +38,7 @@ export function NotificationPreferences({ initial }: { initial: Record<string, b
           </li>
         ))}
       </ul>
-      <footer className="border-line flex items-center justify-end gap-3 border-t px-5 py-4">
+      <footer className="border-line flex items-center justify-end gap-3 border-t px-4 py-4">
         {saved ? (
           <span role="status" className="text-success-text text-body">
             Saved

@@ -150,7 +150,7 @@ export default async function ReviewsPage({
             >
               <RiArrowLeftSLine size={18} aria-hidden />
             </Link>
-            <span className="border-line text-primary flex h-10 items-center rounded-lg border px-4 text-body font-semibold whitespace-nowrap">
+            <span className="border-line text-primary flex h-9 items-center rounded-md border px-3.5 text-body font-semibold whitespace-nowrap">
               {weekLabel(weekStart)}
               {weekStart === thisWeek ? <Badge className="ml-2">This week</Badge> : null}
             </span>
@@ -185,9 +185,9 @@ export default async function ReviewsPage({
             />
 
             {myWeek ? (
-              <div className="grid gap-5 p-5 md:grid-cols-[11rem_1fr]">
+              <div className="grid gap-5 p-4 md:grid-cols-[11rem_1fr]">
                 <div className="flex flex-col gap-2">
-                  <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Overall</p>
+                  <p className="text-muted text-caption font-medium">Overall</p>
                   <p className="text-primary text-h3 font-semibold">
                     {myWeek.average?.toFixed(1)}
                     <span className="text-muted text-para font-normal"> / 5</span>
@@ -227,7 +227,7 @@ export default async function ReviewsPage({
                 </div>
               </div>
             ) : (
-              <p className="text-muted px-5 py-10 text-center text-body">
+              <p className="text-muted px-4 py-10 text-center text-body">
                 {isReviewableWeek(weekStart, today, me.startDate)
                   ? weekStart === thisWeek && weekStart !== defaultReviewWeek(today)
                     ? "This week isn't over yet. Your reviewer grades at the end of the week."
@@ -339,7 +339,7 @@ export default async function ReviewsPage({
         <Card>
           <CardHeader title="My history" action={<Badge>{pluralise(myReviews.length, "week")} graded</Badge>} />
           {myReviews.length === 0 ? (
-            <p className="text-muted px-5 py-8 text-body">Nothing graded yet.</p>
+            <p className="text-muted px-4 py-8 text-body">Nothing graded yet.</p>
           ) : (
             <Table>
               <Thead
@@ -373,7 +373,7 @@ export default async function ReviewsPage({
 
       {!me && subjects.length === 0 ? (
         <Card>
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             Nothing to review. Reviews go to the people who report to you, or to the managers in a
             department you head.
           </p>

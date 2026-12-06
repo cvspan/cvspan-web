@@ -62,8 +62,8 @@ export default async function BlogPage() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {counts.map((item) => (
-          <Card key={item.status} className="p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">
+          <Card key={item.status} className="p-4">
+            <p className="text-muted text-caption font-medium">
               {postStatusLabels[item.status]}
             </p>
             <p className="text-primary mt-1 text-h5 font-semibold">{item.count}</p>
@@ -75,7 +75,7 @@ export default async function BlogPage() {
         <CardHeader title="All posts" action={<Badge>{posts.length} posts</Badge>} />
 
         {posts.length === 0 ? (
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             No posts yet. Start the first one.
           </p>
         ) : (
@@ -158,7 +158,7 @@ export default async function BlogPage() {
                           rel="noopener noreferrer"
                           aria-label={`View ${post.title} on the website`}
                           title="View on the website"
-                          className="text-muted hover:bg-raised hover:text-primary flex size-8 items-center justify-center rounded-lg transition-colors"
+                          className="text-muted hover:bg-raised hover:text-primary flex size-8 items-center justify-center rounded-md transition-colors"
                         >
                           <RiExternalLinkLine size={18} aria-hidden />
                         </a>

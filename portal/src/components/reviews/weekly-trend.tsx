@@ -11,7 +11,7 @@ const fills = {
 /** Overall rating per week, oldest to newest. A week with no review is left empty. */
 export function WeeklyTrend({ points }: { points: { label: string; value: number | null }[] }) {
   return (
-    <div className="flex h-40 items-end gap-3 px-5 pt-4 pb-4">
+    <div className="flex h-40 items-end gap-3 px-4 pt-4 pb-4">
       {points.map((point) => (
         <div key={point.label} className="flex h-full min-w-0 flex-1 flex-col items-center gap-1.5">
           <span className="text-secondary text-tiny font-semibold">

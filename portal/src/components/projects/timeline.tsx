@@ -39,7 +39,7 @@ export function Timeline({
 
   return (
     <div className="overflow-x-auto" aria-hidden>
-      <div className="min-w-120 px-5 pt-3 pb-5">
+      <div className="min-w-120 px-4 pt-3 pb-5">
         {/* Month axis */}
         <div className="grid grid-cols-[11rem_1fr] gap-4">
           <span />

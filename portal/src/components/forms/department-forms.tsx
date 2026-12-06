@@ -181,7 +181,7 @@ export function RemoveFromDepartmentButton({
           router.refresh();
         });
       }}
-      className="text-muted hover:text-error-text hover:bg-error-surface flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:opacity-50"
+      className="text-muted hover:text-error-text hover:bg-error-surface flex size-8 cursor-pointer items-center justify-center rounded-md transition-colors disabled:opacity-50"
     >
       <RiUserUnfollowLine size={18} aria-hidden />
     </button>

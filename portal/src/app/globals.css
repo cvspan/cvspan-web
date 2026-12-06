@@ -63,21 +63,43 @@
      ------------------------------------------------------------------ */
   color-scheme: light dark;
 
-  --surface-app: light-dark(var(--cv-n1), var(--cv-ink));
-  --surface-card: light-dark(var(--cv-white), var(--cv-black));
-  --surface-raised: light-dark(var(--cv-n1), var(--cv-hairline));
-  --surface-accent-soft: light-dark(var(--cv-p1), var(--cv-p10));
-  --surface-overlay: light-dark(var(--cv-white), var(--cv-black));
-  --text-primary: light-dark(var(--cv-black), var(--cv-white));
-  --text-secondary: light-dark(var(--cv-n5), var(--cv-n2));
-  --text-muted: light-dark(var(--cv-n4), var(--cv-n3));
-  --text-accent: light-dark(var(--cv-primary), var(--cv-p4));
+  /*
+   * Interface neutrals. The Figma neutrals above are brand colours; these finer steps exist for
+   * the interface chrome (hairlines, quiet surfaces) so contrast can be tuned without changing
+   * the brand palette. Text pairs meet WCAG AA (4.5:1) on every surface they sit on; input
+   * borders and focus rings meet the 3:1 rule for interface parts.
+   */
+  --ui-50: #fafafa;
+  --ui-100: #f5f5f5;
+  --ui-150: #ededed;
+  --ui-200: #e5e5e5;
+  --ui-300: #d4d4d4;
+  --ui-500: #8f8f8f;
+  --ui-600: #666666;
+  --ui-700: #3f3f3f;
+  --ui-900: #171717;
+  --ui-d-app: #0a0a0a;
+  --ui-d-card: #121212;
+  --ui-d-raised: #1c1c1c;
+  --ui-d-line: #2a2a2a;
+  --ui-d-strong: #3d3d3d;
+  --ui-d-input: #6b6b6b;
+
+  --surface-app: light-dark(var(--ui-50), var(--ui-d-app));
+  --surface-card: light-dark(var(--cv-white), var(--ui-d-card));
+  --surface-raised: light-dark(var(--ui-100), var(--ui-d-raised));
+  --surface-accent-soft: light-dark(var(--cv-p1), #10103a);
+  --surface-overlay: light-dark(var(--cv-white), var(--ui-d-card));
+  --text-primary: light-dark(var(--ui-900), #ededed);
+  --text-secondary: light-dark(var(--ui-700), #c7c7c7);
+  --text-muted: light-dark(var(--ui-600), #a1a1a1);
+  --text-accent: light-dark(var(--cv-p6), var(--cv-p4));
   --text-on-accent: var(--cv-white);
-  --border-default: light-dark(var(--cv-n2), var(--cv-hairline));
-  --border-strong: light-dark(var(--cv-n3), var(--cv-n5));
-  --border-input: var(--cv-n4);
+  --border-default: light-dark(var(--ui-200), var(--ui-d-line));
+  --border-strong: light-dark(var(--ui-300), var(--ui-d-strong));
+  --border-input: light-dark(var(--ui-500), var(--ui-d-input));
   --border-accent: light-dark(var(--cv-primary), var(--cv-p5));
-  --border-focus-ring: light-dark(var(--cv-p3), var(--cv-p5));
+  --border-focus-ring: light-dark(var(--cv-p5), var(--cv-p4));
   --accent-primary: var(--cv-primary);
   --accent-primary-hover: light-dark(var(--cv-p6), var(--cv-p5));
   --status-success-surface: light-dark(var(--cv-success-1), #0d2812);
@@ -85,16 +107,17 @@
   --status-success-text: light-dark(var(--cv-success-5), var(--cv-success-2));
   --status-warning-surface: light-dark(var(--cv-warning-1), #302411);
   --status-warning-border: light-dark(var(--cv-warning-2), var(--cv-warning-5));
-  --status-warning-text: light-dark(var(--cv-warning-5), var(--cv-warning-2));
+  --status-warning-text: light-dark(#7a5115, var(--cv-warning-2));
   --status-error-surface: light-dark(var(--cv-error-1), #300a0a);
   --status-error-border: light-dark(var(--cv-error-2), var(--cv-error-4));
   --status-error-text: light-dark(var(--cv-error-5), var(--cv-error-2));
-  --sidebar-bg: light-dark(var(--cv-primary), var(--cv-black));
+  --sidebar-bg: light-dark(var(--cv-primary), var(--ui-d-card));
   --sidebar-text: var(--cv-white);
-  --sidebar-muted: light-dark(color-mix(in srgb, var(--cv-white) 65%, transparent), var(--cv-n3));
+  /* 80% white on the brand blue is 5.4:1; the old 65% was 3.9:1 and failed AA. */
+  --sidebar-muted: light-dark(color-mix(in srgb, var(--cv-white) 80%, transparent), #a1a1a1);
   --sidebar-active-bg: light-dark(color-mix(in srgb, var(--cv-white) 16%, transparent), color-mix(in srgb, var(--cv-primary) 30%, transparent));
-  --sidebar-hover-bg: light-dark(color-mix(in srgb, var(--cv-white) 10%, transparent), color-mix(in srgb, var(--cv-white) 8%, transparent));
-  --sidebar-border: light-dark(color-mix(in srgb, var(--cv-white) 14%, transparent), var(--cv-hairline));
+  --sidebar-hover-bg: light-dark(color-mix(in srgb, var(--cv-white) 10%, transparent), color-mix(in srgb, var(--cv-white) 6%, transparent));
+  --sidebar-border: light-dark(color-mix(in srgb, var(--cv-white) 14%, transparent), var(--ui-d-line));
 
   --radius-control: 8px;
 }
@@ -153,62 +176,52 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale from the CVSpan text styles */
-  --text-h4: 34px;
-  --text-h4--line-height: 42px;
+  /* Type scale from the CVSpan text styles, with tighter line heights for a dense interface.
+     The smallest size is 11px: 10px is below what reads comfortably on most screens. */
+  --text-h4: 30px;
+  --text-h4--line-height: 38px;
+  --text-h4--letter-spacing: -0.02em;
   --text-h5: 24px;
   --text-h5--line-height: 32px;
+  --text-h5--letter-spacing: -0.015em;
   --text-title: 18px;
   --text-title--line-height: 26px;
+  --text-title--letter-spacing: -0.01em;
   --text-para: 16px;
   --text-para--line-height: 24px;
   --text-body: 14px;
-  --text-body--line-height: 22px;
+  --text-body--line-height: 20px;
   --text-caption: 12px;
-  --text-caption--line-height: 20px;
-  --text-tiny: 10px;
-  --text-tiny--line-height: 18px;
-}
+  --text-caption--line-height: 18px;
+  --text-tiny: 11px;
+  --text-tiny--line-height: 16px;
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
+  /* Quiet elevation: a hairline does the work, the shadow only lifts it off the page. */
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-pop: 0 8px 24px -6px rgb(0 0 0 / 0.16), 0 2px 6px -2px rgb(0 0 0 / 0.08);
 }
 
 body {
   background: var(--surface-app);
   color: var(--text-primary);
   font-size: 14px;
-  line-height: 22px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
+/* Figures line up in tables and stat cards. */
+table,
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.dark {
-  color-scheme: dark;
-}
-
-/* Consistent focus treatment, matching the Figma components */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 3px solid var(--border-focus-ring);
-  outline-offset: 1px;
-  border-radius: 8px;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
+/* One focus treatment everywhere: a 2px ring with a gap, at 3:1 or better against the page. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--border-focus-ring);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ------------------------------------------------------------------
@@ -222,26 +235,8 @@ body {
   line-height: 30px;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan > * + * {
   margin-top: 1em;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan h2 {
@@ -251,29 +246,11 @@ body {
   margin-top: 1.6em;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan h3 {
   font-size: 18px;
   line-height: 26px;
   font-weight: 600;
   margin-top: 1.4em;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan a {
@@ -282,66 +259,21 @@ body {
   text-underline-offset: 2px;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan ul,
 .prose-cvspan ol {
   padding-left: 1.4em;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan ul {
   list-style: disc;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan ol {
   list-style: decimal;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan li + li {
   margin-top: 0.3em;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan blockquote {
@@ -349,15 +281,6 @@ body {
   padding-left: 1em;
   color: var(--text-secondary);
   font-style: italic;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan pre {
@@ -369,27 +292,9 @@ body {
   line-height: 22px;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 .prose-cvspan img {
@@ -397,28 +302,10 @@ body {
   max-width: 100%;
 }
 
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
 .prose-cvspan hr {
   border: 0;
   border-top: 1px solid var(--border-default);
   margin: 2em 0;
-}
-
-/* An explicit choice wins over the OS setting. */
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 /* Tiptap's empty-document placeholder */

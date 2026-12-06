@@ -33,7 +33,7 @@ export function DirectorySearch({ initial, label }: { initial: string; label: st
   }, [value, pathname, router]);
 
   return (
-    <label className="border-line flex h-9 items-center gap-2 rounded-lg border px-2.5">
+    <label className="border-line flex h-9 items-center gap-2 rounded-md border px-2.5">
       <RiSearchLine size={16} className="text-muted" aria-hidden />
       <input
         type="search"

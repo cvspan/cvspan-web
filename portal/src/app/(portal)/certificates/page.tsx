@@ -70,7 +70,7 @@ function CertificateCard({ certificate, signer }: { certificate: CertificateRow;
 
   return (
     <Card className="flex flex-col">
-      <div className="flex items-start gap-3 p-5">
+      <div className="flex items-start gap-3 p-4">
         <span className="bg-accent-soft text-accent flex size-11 shrink-0 items-center justify-center rounded-lg">
           <RiMedalLine size={24} aria-hidden />
         </span>
@@ -85,7 +85,7 @@ function CertificateCard({ certificate, signer }: { certificate: CertificateRow;
         <Badge tone={certificateStateTones[state]}>{certificateStateLabels[state]}</Badge>
       </div>
 
-      <div className="border-line flex-1 border-t px-5 py-4">
+      <div className="border-line flex-1 border-t px-4 py-4">
         {state === "pending" ? (
           <p className="text-secondary text-body">
             An admin is reviewing your work. If it was satisfactory, your certificate is issued here
@@ -105,11 +105,11 @@ function CertificateCard({ certificate, signer }: { certificate: CertificateRow;
         {state === "valid" || state === "revoked" ? (
           <dl className="grid grid-cols-2 gap-4">
             <div>
-              <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Issued to</dt>
+              <dt className="text-muted text-caption font-medium">Issued to</dt>
               <dd className="text-primary mt-0.5 text-body">{certificate.person}</dd>
             </div>
             <div>
-              <dt className="text-muted text-tiny font-semibold tracking-wide uppercase">Reference</dt>
+              <dt className="text-muted text-caption font-medium">Reference</dt>
               <dd className="text-primary mt-0.5 text-body">{certificate.reference}</dd>
             </div>
           </dl>
@@ -122,7 +122,7 @@ function CertificateCard({ certificate, signer }: { certificate: CertificateRow;
       </div>
 
       {state === "valid" ? (
-        <div className="border-line flex flex-wrap items-center gap-2 border-t px-5 py-3">
+        <div className="border-line flex flex-wrap items-center gap-2 border-t px-4 py-3">
           <ViewCertificate certificate={certificate} signer={signer} isOwner />
           <VerifyActions reference={certificate.reference} />
         </div>
@@ -203,8 +203,8 @@ export default async function CertificatesPage() {
 
       {intern && !hasInternshipCertificate ? (
         <Card className="bg-accent-soft border-transparent">
-          <div className="flex flex-col gap-1 p-5">
-            <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Your internship</p>
+          <div className="flex flex-col gap-1 p-4">
+            <p className="text-muted text-caption font-medium">Your internship</p>
             <p className="text-primary text-para font-semibold">
               {intern.status === "completed"
                 ? "Your internship has finished. Your certificate is waiting to be put forward."
@@ -226,7 +226,7 @@ export default async function CertificatesPage() {
         </h2>
         {mine.length === 0 ? (
           <Card>
-            <div className="flex flex-col items-center gap-2 px-5 py-10 text-center">
+            <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
               <span className="bg-accent-soft text-accent flex size-11 items-center justify-center rounded-full">
                 <RiMedalLine size={22} aria-hidden />
               </span>
@@ -252,11 +252,11 @@ export default async function CertificatesPage() {
             action={<Badge tone={pending.length > 0 ? "warning" : "success"}>{pending.length}</Badge>}
           />
           {pending.length === 0 ? (
-            <p className="text-muted px-5 py-8 text-center text-body">Nothing to approve.</p>
+            <p className="text-muted px-4 py-8 text-center text-body">Nothing to approve.</p>
           ) : (
             <ul>
               {pending.map((row) => (
-                <li key={row.id} className="border-line flex flex-wrap items-start gap-4 border-b px-5 py-4 last:border-b-0">
+                <li key={row.id} className="border-line flex flex-wrap items-start gap-4 border-b px-4 py-4 last:border-b-0">
                   <Avatar name={row.person ?? "?"} size="lg" />
                   <span className="min-w-60 flex-1">
                     <span className="text-primary block text-body font-semibold">
@@ -281,7 +281,7 @@ export default async function CertificatesPage() {
             </ul>
           )}
           {approvalIds.size > 0 ? (
-            <p className="text-muted border-line border-t px-5 py-3 text-caption">
+            <p className="text-muted border-line border-t px-4 py-3 text-caption">
               These also appear in your Approvals queue, where you can approve them without a reason.
             </p>
           ) : null}
@@ -295,7 +295,7 @@ export default async function CertificatesPage() {
             action={<Badge>{others.filter((row) => !isAdmin || row.status !== "pending").length}</Badge>}
           />
           {others.length === 0 ? (
-            <p className="text-muted px-5 py-8 text-center text-body">
+            <p className="text-muted px-4 py-8 text-center text-body">
               {isAdmin ? "No certificates have been requested yet." : "No one on your team has a certificate yet. Put someone forward when their programme ends."}
             </p>
           ) : (

@@ -87,9 +87,9 @@ export function GlobalSearch() {
   let index = -1;
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-90">
-      <label className="border-line focus-within:border-line-input flex h-10 w-full items-center gap-2 rounded-lg border px-3">
-        <RiSearchLine size={18} className="text-muted shrink-0" aria-hidden />
+    <div ref={boxRef} className="relative w-full max-w-80">
+      <label className="border-line bg-app hover:border-line-strong focus-within:border-brand focus-within:bg-card focus-within:ring-brand/20 flex h-8 w-full items-center gap-2 rounded-md border px-2.5 transition-[border-color,background-color,box-shadow] focus-within:ring-3">
+        <RiSearchLine size={16} className="text-muted shrink-0" aria-hidden />
         <input
           ref={inputRef}
           type="search"
@@ -121,16 +121,16 @@ export function GlobalSearch() {
           }}
           placeholder="Search people, tasks, projects…"
           aria-label="Search"
-          className="text-primary placeholder:text-muted w-full bg-transparent text-body outline-none"
+          className="text-primary placeholder:text-muted w-full bg-transparent text-body outline-none focus-visible:outline-none"
         />
-        <kbd className="border-line text-muted hidden rounded-md border px-1.5 py-0.5 text-tiny sm:block">⌘K</kbd>
+        <kbd className="border-line bg-card text-muted hidden rounded border px-1.5 font-sans text-tiny sm:block">⌘K</kbd>
       </label>
 
       {showPanel ? (
         <div
           id={listId}
           role="listbox"
-          className="bg-card border-line absolute top-12 left-0 z-40 max-h-96 w-full min-w-72 overflow-y-auto rounded-lg border py-1 shadow-lg"
+          className="bg-card border-line shadow-pop absolute top-10 left-0 z-40 max-h-96 w-full min-w-72 overflow-y-auto rounded-lg border p-1"
         >
           {!current ? (
             <p className="text-muted px-4 py-3 text-body">Searching…</p>
@@ -139,7 +139,7 @@ export function GlobalSearch() {
           ) : (
             groups.map((group) => (
               <div key={group.label}>
-                <p className="text-muted px-4 pt-2 pb-1 text-tiny font-semibold tracking-wide uppercase">{group.label}</p>
+                <p className="text-muted px-2.5 pt-2 pb-1 text-caption font-medium">{group.label}</p>
                 {group.items.map((item) => {
                   index += 1;
                   const mine = index;
@@ -153,12 +153,12 @@ export function GlobalSearch() {
                       onMouseEnter={() => setActive(mine)}
                       onClick={() => go(item)}
                       className={cn(
-                        "flex w-full cursor-pointer flex-col px-4 py-2 text-left transition-colors",
+                        "flex w-full cursor-pointer flex-col rounded-md px-2.5 py-1.5 text-left transition-colors",
                         mine === active ? "bg-raised" : "",
                       )}
                     >
-                      <span className="text-primary truncate text-body font-semibold">{item.title}</span>
-                      {item.detail ? <span className="text-muted truncate text-tiny">{item.detail}</span> : null}
+                      <span className="text-primary truncate text-body font-medium">{item.title}</span>
+                      {item.detail ? <span className="text-muted truncate text-caption">{item.detail}</span> : null}
                     </button>
                   );
                 })}

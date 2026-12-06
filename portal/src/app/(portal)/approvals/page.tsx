@@ -117,7 +117,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
           action={<Badge tone={shown.length > 0 ? "warning" : "success"}>{shown.length}</Badge>}
         />
         {shown.length === 0 ? (
-          <p className="text-muted px-5 py-8 text-center text-body">Nothing to approve.</p>
+          <p className="text-muted px-4 py-8 text-center text-body">Nothing to approve.</p>
         ) : (
           <ul>
             {shown.map((item) => {
@@ -127,7 +127,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
                 const record = evidence.get(certificate.id);
                 const name = certificate.person ?? "this person";
                 return (
-                  <li key={item.id} className="border-line flex flex-wrap items-start gap-4 border-b px-5 py-4 last:border-b-0">
+                  <li key={item.id} className="border-line flex flex-wrap items-start gap-4 border-b px-4 py-4 last:border-b-0">
                     <Avatar name={name} size="lg" />
                     <span className="min-w-60 flex-1">
                       <span className="text-primary flex flex-wrap items-center gap-2 text-body font-semibold">
@@ -154,7 +154,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
               if (item.kind === "blog_post" && item.subjectId) {
                 const title = (item.detail ?? "").replace(/^“|”$/g, "");
                 return (
-                  <li key={item.id} className="border-line flex flex-wrap items-center gap-4 border-b px-5 py-4 last:border-b-0">
+                  <li key={item.id} className="border-line flex flex-wrap items-center gap-4 border-b px-4 py-4 last:border-b-0">
                     <Avatar name={item.requestedBy ?? "?"} size="lg" />
                     <span className="min-w-60 flex-1">
                       <span className="text-primary flex flex-wrap items-center gap-2 text-body font-semibold">
@@ -176,7 +176,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
               return (
                 <li
                   key={item.id}
-                  className="border-line hover:bg-raised flex items-center gap-3 border-b px-5 py-4 transition-colors last:border-b-0"
+                  className="border-line hover:bg-raised flex items-center gap-3 border-b px-4 py-4 transition-colors last:border-b-0"
                 >
                   <span className="bg-accent-soft text-accent flex size-9 shrink-0 items-center justify-center rounded-full text-caption font-semibold">
                     {initials(item.requestedBy ?? "??")}
@@ -207,7 +207,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
             {leave.map((request) => (
               <li
                 key={request.id}
-                className="border-line flex items-center gap-3 border-b px-5 py-3 last:border-b-0"
+                className="border-line flex items-center gap-3 border-b px-4 py-3 last:border-b-0"
               >
                 <span className="bg-accent-soft text-accent flex size-8 shrink-0 items-center justify-center rounded-full text-tiny font-semibold">
                   {initials(request.person ?? "??")}

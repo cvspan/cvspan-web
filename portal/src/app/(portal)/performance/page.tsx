@@ -61,7 +61,7 @@ function ObjectiveCard({
           </span>
         }
       />
-      <div className="px-5 py-4">
+      <div className="px-4 py-4">
         {objective.description ? <p className="text-secondary mb-4 text-body">{objective.description}</p> : null}
 
         {approved ? (
@@ -98,7 +98,7 @@ function ObjectiveCard({
       </div>
 
       {isEditable(status) ? (
-        <div className="border-line flex items-center justify-end gap-2 border-t px-5 py-3">
+        <div className="border-line flex items-center justify-end gap-2 border-t px-4 py-3">
           <DeleteObjectiveButton objectiveId={objective.id} title={objective.title} />
           <ObjectiveButton
             cycleId={cycleId}
@@ -133,7 +133,7 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
         <PageHeader pretitle="Performance" title="Performance" actions={isAdmin ? <NewCycleButton /> : null} />
         <PerformanceTabs active="objectives" canReview={canReview} />
         <Card>
-          <p className="text-muted px-5 py-10 text-center text-body">
+          <p className="text-muted px-4 py-10 text-center text-body">
             {isAdmin
               ? "No performance cycle yet. Create one, such as a quarter, so people can set their objectives."
               : "There is no performance cycle yet. Objectives open once an admin creates one."}
@@ -196,30 +196,30 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
       ) : null}
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Cycle</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Cycle</p>
           <p className="text-primary mt-1 text-h5 font-semibold">{cycle.name}</p>
           <p className="text-muted mt-1 text-caption">
             {formatDay(cycle.startDate)} to {formatDay(cycle.endDate)}
             {ended ? " · ended" : ""}
           </p>
         </Card>
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Overall progress</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Overall progress</p>
           <p className="text-primary mt-1 text-h5 font-semibold">{status === "approved" ? `${progress}%` : "—"}</p>
           <p className="text-muted mt-1 text-caption">
             {status === "approved" ? "Weighted across your objectives" : "Starts once your objectives are approved"}
           </p>
         </Card>
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Weights used</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Weights used</p>
           <p className="text-primary mt-1 text-h5 font-semibold">
             {used}% <span className="text-muted text-body font-normal">of {TOTAL_WEIGHT}%</span>
           </p>
           <p className="text-muted mt-1 text-caption">{used === TOTAL_WEIGHT ? "Ready to submit" : `${TOTAL_WEIGHT - used}% still to allocate`}</p>
         </Card>
-        <Card className="p-5">
-          <p className="text-muted text-tiny font-semibold tracking-wide uppercase">Status</p>
+        <Card className="p-4">
+          <p className="text-muted text-caption font-medium">Status</p>
           <p className="mt-2">{status ? <Badge tone={objectiveStatusTones[status]}>{objectiveStatusLabels[status]}</Badge> : <Badge>Not started</Badge>}</p>
           <p className="text-muted mt-1 text-caption">Reviewed by {reviewer}</p>
         </Card>
@@ -227,7 +227,7 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
 
       {sentBack ? (
         <Card className="border-warning-border bg-warning-surface">
-          <div className="p-5">
+          <div className="p-4">
             <p className="text-warning-text text-body font-semibold">Changes requested</p>
             <p className="text-warning-text mt-1 text-body">{sentBack.reviewNote ?? "Your supervisor asked for changes."}</p>
             <p className="text-warning-text mt-1 text-caption">Update your objectives, then submit them again.</p>
@@ -237,7 +237,7 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
 
       {awaiting ? (
         <Card>
-          <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
             <p className="text-secondary text-body">Your objectives are with {reviewer}. You can withdraw them to make changes before they are reviewed.</p>
             <WithdrawButton cycleId={cycle.id} />
           </div>
@@ -248,7 +248,7 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
 
       {items.length === 0 ? (
         <Card>
-          <div className="flex flex-col items-center gap-2 px-5 py-12 text-center">
+          <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
             <p className="text-primary text-body font-semibold">No objectives for {cycle.name} yet</p>
             <p className="text-muted max-w-120 text-body">
               Set the outcomes you will work towards, each with key results you can measure. {reviewer} reviews them before you start tracking progress.

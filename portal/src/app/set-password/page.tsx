@@ -42,7 +42,7 @@ export default async function SetPasswordPage({ searchParams }: { searchParams: 
               </p>
               <Link
                 href="/forgot-password"
-                className="bg-brand text-on-accent hover:bg-brand-hover mt-5 inline-flex h-11 items-center rounded-lg px-5 text-body font-semibold"
+                className="bg-brand text-on-accent hover:bg-brand-hover mt-5 inline-flex h-10 items-center rounded-md px-4 text-body font-medium"
               >
                 Get a new link
               </Link>

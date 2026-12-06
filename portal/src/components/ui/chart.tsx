@@ -113,7 +113,7 @@ export function Gauge({
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-muted text-tiny font-semibold tracking-wide uppercase">
+        <span className="text-muted text-caption font-medium">
           {caption}
         </span>
         <span className="text-primary text-h5 font-semibold">{value}%</span>

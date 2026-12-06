@@ -9,7 +9,7 @@ import { changePassword, setTemporaryPassword } from "@/app/actions/passwords";
 import { MIN_PASSWORD_LENGTH } from "@/lib/passwords";
 
 const input =
-  "border-line-input text-primary h-11 w-full rounded-lg border bg-transparent px-3.5 text-para outline-none";
+  "border-line-input text-primary w-full h-9 rounded-md border bg-card px-3 text-para outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-3 focus:ring-brand/20 focus-visible:outline-none sm:text-body";
 
 /**
  * Three boxes: the password they have now, the new one twice. Used on the Settings page and on the page
@@ -54,7 +54,7 @@ export function ChangePasswordForm({ forced = false }: { forced?: boolean }) {
       ) : null}
 
       <div className="flex flex-col items-start gap-2">
-        <Button type="submit" disabled={pending} className="h-11 px-5">
+        <Button type="submit" disabled={pending} className="h-10 px-4">
           {pending ? "Saving…" : "Change password"}
         </Button>
         <p className="text-muted text-tiny">You will be signed out and asked to sign in again with the new password.</p>
@@ -128,7 +128,7 @@ export function SetPasswordButton({ userId, name, hasPassword }: { userId: strin
         aria-labelledby={`pw-${userId}`}
         className="bg-card text-primary border-line m-auto w-[min(28rem,calc(100vw-2rem))] rounded-lg border p-0 backdrop:bg-black/50"
       >
-        <div className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-4 p-4">
           <h2 id={`pw-${userId}`} className="text-primary text-para font-semibold">
             Temporary password for {name}
           </h2>
