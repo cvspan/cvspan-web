@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { RiCloseLine, RiMailSendLine, RiSendPlaneFill } from "@remixicon/react";
 import { Button } from "@/components/ui/button";
 import { RichTextEditor } from "./rich-text";
 import { saveIssue } from "@/app/actions/newsletter";
+import { confirmAction } from "@/components/ui/feedback";
 
 export type IssueDraft = {
   id?: string;
@@ -28,6 +29,7 @@ export function IssueEditor({
   banner?: { tone: "success" | "error"; text: string } | null;
 }) {
   const [stats, setStats] = useState({ words: 0, minutes: 1 });
+  const sendConfirmed = useRef(false);
 
   return (
     <form
@@ -35,8 +37,23 @@ export function IssueEditor({
       onSubmit={(event) => {
         const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
         if (submitter?.value !== "send") return;
+        // Second time round, after they said yes: let it send.
+        if (sendConfirmed.current) {
+          sendConfirmed.current = false;
+          return;
+        }
+        event.preventDefault();
+        const form = event.currentTarget;
         const people = subscribed === 1 ? "1 subscriber" : `${subscribed} subscribers`;
-        if (!window.confirm(`Send this issue to ${people} now? It cannot be unsent.`)) event.preventDefault();
+        void confirmAction({
+          title: `Send this issue to ${people} now?`,
+          body: "It cannot be unsent.",
+          confirmLabel: "Send now",
+        }).then((ok) => {
+          if (!ok) return;
+          sendConfirmed.current = true;
+          form.requestSubmit(submitter);
+        });
       }}
       className="bg-app fixed inset-0 z-50 flex flex-col overflow-y-auto"
     >

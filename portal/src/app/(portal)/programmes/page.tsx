@@ -14,6 +14,8 @@ import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
 
+export const metadata = { title: "Programmes" };
+
 const submissionLabels = {
   not_started: "Not started",
   submitted: "Submitted",

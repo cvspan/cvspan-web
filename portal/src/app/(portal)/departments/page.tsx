@@ -10,7 +10,7 @@ import { getPeople } from "@/db/queries";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
-export const metadata = { title: "Departments · CVSpan Portal" };
+export const metadata = { title: "Departments" };
 
 export default async function DepartmentsPage() {
   const user = await requireUser();

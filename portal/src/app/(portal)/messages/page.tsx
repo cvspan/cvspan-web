@@ -11,7 +11,7 @@ import { groupMessages, listTime, threadTitle } from "@/lib/chat";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Messages · CVSpan Portal" };
+export const metadata = { title: "Messages" };
 
 function ThreadAvatar({ name, src, onTint = false }: { name: string; src?: string | null; onTint?: boolean }) {
   return <Avatar name={name} src={src} size="lg" className={onTint ? "bg-card" : undefined} />;

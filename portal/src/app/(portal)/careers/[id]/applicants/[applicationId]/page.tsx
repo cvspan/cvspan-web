@@ -6,6 +6,7 @@ import { ApplicationPanel } from "@/components/careers/application-panel";
 import { getApplicationDetail, getJobById, getOtherApplicationsByEmail } from "@/db/queries";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
+import { isUuid } from "@/lib/ids";
 
 export const metadata = { title: "Application" };
 
@@ -16,6 +17,7 @@ export default async function ApplicationPage({
   params: Promise<{ id: string; applicationId: string }>;
 }) {
   const { id, applicationId } = await params;
+  if (!isUuid(id) || !isUuid(applicationId)) notFound();
   const user = await requireUser();
   if (!atLeast(user.viewRole, "hr")) notFound();
 

@@ -1,11 +1,20 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import { notFound } from "next/navigation";
 import { JobEditor } from "@/components/editor/job-editor";
 import { getDepartments, getJobById, getPeople, getSkills } from "@/db/queries";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
+import { isUuid } from "@/lib/ids";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("job", (await params).id);
+  return { title: title ? `${title} · Careers` : "Not found" };
+}
 
 export default async function EditJobPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const user = await requireUser();
   if (!atLeast(user.role, "hr")) notFound();
 

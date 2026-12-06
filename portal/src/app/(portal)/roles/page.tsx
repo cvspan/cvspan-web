@@ -13,6 +13,8 @@ import { ENGAGEMENTS, ROLES, atLeast, roleLabels, type Role } from "@/lib/roles"
 import { requireUser } from "@/lib/session";
 import { notFound } from "next/navigation";
 
+export const metadata = { title: "Roles & access" };
+
 /**
  * What each tier can do, as the lowest tier that can. The ladder is cumulative (Super admin >
  * Admin > HR > Management > Staff), so the matrix is read straight off it: "Admin can do everything

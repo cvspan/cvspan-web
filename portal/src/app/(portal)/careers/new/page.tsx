@@ -4,7 +4,7 @@ import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { notFound } from "next/navigation";
 
-export const metadata = { title: "New listing · CVSpan Portal" };
+export const metadata = { title: "New listing" };
 
 export default async function NewJobPage() {
   const user = await requireUser();

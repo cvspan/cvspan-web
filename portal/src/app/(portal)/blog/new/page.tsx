@@ -3,7 +3,7 @@ import { getCategories, getTags } from "@/db/queries";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
-export const metadata = { title: "New post · CVSpan Portal" };
+export const metadata = { title: "New post" };
 
 export default async function NewPostPage() {
   const user = await requireUser();

@@ -11,6 +11,7 @@ import { htmlForEditor } from "@/lib/base-path";
 import { atLeast } from "@/lib/roles";
 import { sanitizeRichText } from "@/lib/sanitize";
 import { requireUser } from "@/lib/session";
+import { isUuid } from "@/lib/ids";
 
 export const metadata = { title: "Newsletter issue" };
 
@@ -37,6 +38,7 @@ export default async function IssuePage({
   if (!atLeast(user.viewRole, "admin")) notFound();
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const search = await searchParams;
   const [issue, counts] = await Promise.all([getIssue(id), getNewsletterCounts()]);
   if (!issue) notFound();

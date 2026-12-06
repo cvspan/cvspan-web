@@ -16,6 +16,8 @@ import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { taskTone, type Tone } from "@/lib/tone";
 
+export const metadata = { title: "Tasks" };
+
 const priorityTone: Record<string, Tone> = { high: "error", normal: "neutral", low: "neutral" };
 
 export default async function TasksPage({

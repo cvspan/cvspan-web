@@ -8,6 +8,8 @@ import { AvatarField } from "@/components/forms/avatar-field";
 import { NotificationPreferences } from "@/components/forms/notification-preferences";
 import { accessSummary } from "@/lib/roles";
 
+export const metadata = { title: "Settings" };
+
 export default async function SettingsPage() {
   const session = await requireUser();
   const [account, preferences] = await Promise.all([

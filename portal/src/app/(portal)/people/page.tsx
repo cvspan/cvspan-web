@@ -24,6 +24,8 @@ import { statusTone } from "@/lib/tone";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
+export const metadata = { title: "People" };
+
 export default async function PeoplePage({
   searchParams,
 }: {

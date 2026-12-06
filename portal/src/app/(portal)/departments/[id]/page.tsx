@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RiArrowLeftLine } from "@remixicon/react";
@@ -27,9 +29,16 @@ import { canBeProjectManager, describeProject, projectStatusLabels, todayString 
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
+import { isUuid } from "@/lib/ids";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("department", (await params).id);
+  return { title: title ? title : "Not found" };
+}
 
 export default async function DepartmentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const user = await requireUser();
   if (!atLeast(user.viewRole, "hr")) notFound();
 

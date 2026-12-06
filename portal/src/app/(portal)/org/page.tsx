@@ -21,7 +21,7 @@ import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Org chart · CVSpan Portal" };
+export const metadata = { title: "Org chart" };
 
 const levelsInOrder: Level[] = ["ceo", "head", "manager", "member"];
 

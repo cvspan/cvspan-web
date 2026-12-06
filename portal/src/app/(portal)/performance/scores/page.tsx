@@ -15,6 +15,8 @@ import { PerformanceTabs } from "@/components/portal/performance-tabs";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
+export const metadata = { title: "Scores · Performance" };
+
 /** Weightings are defined per team; shown here so people know what is measured. */
 const measures = [
   { name: "Delivery — work shipped on time", weight: 30 },

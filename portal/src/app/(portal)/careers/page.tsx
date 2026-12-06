@@ -22,6 +22,8 @@ import { requireUser } from "@/lib/session";
 import { websiteJobUrl, websiteUrl } from "@/lib/website";
 import { statusTone } from "@/lib/tone";
 
+export const metadata = { title: "Careers" };
+
 export default async function CareersPage() {
   const user = await requireUser();
   const [jobs, pipeline, departments] = await Promise.all([

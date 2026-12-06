@@ -41,6 +41,7 @@ import {
   type ProjectStatus,
 } from "@/lib/project";
 import { Select } from "@/components/ui/select";
+import { confirmAction, showError } from "@/components/ui/feedback";
 
 const iconButton =
   "text-muted hover:bg-raised hover:text-primary flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors disabled:opacity-50";
@@ -346,7 +347,7 @@ export function ProjectStatusSelect({
       onChange={(event) =>
         startTransition(async () => {
           const result = await setProjectStatus(projectId, event.target.value as ProjectStatus);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         })
       }
@@ -425,7 +426,7 @@ export function MemberRoleSelect({
       onChange={(event) =>
         startTransition(async () => {
           const result = await setProjectMemberRole(projectId, userId, event.target.value as ProjectRole);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         })
       }
@@ -459,11 +460,17 @@ export function RemoveMemberButton({
       disabled={pending}
       aria-label={`Remove ${name} from the project`}
       title="Remove from project"
-      onClick={() => {
-        if (!confirm(`Remove ${name} from this project? Their tasks stay assigned to them.`)) return;
+      onClick={async () => {
+        const ok = await confirmAction({
+          title: `Remove ${name} from this project?`,
+          body: "Their tasks stay assigned to them.",
+          confirmLabel: "Remove",
+          destructive: true,
+        });
+        if (!ok) return;
         startTransition(async () => {
           const result = await removeProjectMember(projectId, userId);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         });
       }}
@@ -575,7 +582,7 @@ export function MilestoneDoneToggle({
       onChange={(event) =>
         startTransition(async () => {
           const result = await setMilestoneStatus(milestoneId, event.target.checked ? "done" : "in_progress");
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         })
       }
@@ -594,11 +601,17 @@ export function DeleteMilestoneButton({ milestoneId, title }: { milestoneId: str
       disabled={pending}
       aria-label={`Delete “${title}”`}
       title="Delete milestone"
-      onClick={() => {
-        if (!confirm(`Delete the milestone “${title}”? Its tasks stay on the project.`)) return;
+      onClick={async () => {
+        const ok = await confirmAction({
+          title: `Delete the milestone “${title}”?`,
+          body: "Its tasks stay on the project.",
+          confirmLabel: "Delete milestone",
+          destructive: true,
+        });
+        if (!ok) return;
         startTransition(async () => {
           const result = await deleteMilestone(milestoneId);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         });
       }}

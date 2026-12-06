@@ -1,9 +1,11 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { media } from "@/db/schema";
+import { isUuid } from "@/lib/ids";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) return new Response("Not found", { status: 404 });
 
   const [row] = await db.select().from(media).where(eq(media.id, id)).limit(1);
   if (!row) return new Response("Not found", { status: 404 });

@@ -4,6 +4,8 @@ import { MemberDashboard } from "@/components/dashboards/member";
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
+export const metadata = { title: "Dashboard" };
+
 export default async function DashboardPage() {
   const user = await requireUser();
 

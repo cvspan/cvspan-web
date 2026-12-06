@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RiArrowLeftLine, RiChat3Line, RiExternalLinkLine, RiFileTextLine, RiInboxLine } from "@remixicon/react";
@@ -26,8 +28,12 @@ import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
 import { websiteJobUrl } from "@/lib/website";
+import { isUuid } from "@/lib/ids";
 
-export const metadata = { title: "Applicants" };
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("job", (await params).id);
+  return { title: title ? `Applicants · ${title}` : "Not found" };
+}
 
 /**
  * A role's applicants, LinkedIn style: the list on the left, the chosen application on the right with
@@ -42,6 +48,7 @@ export default async function ApplicantsPage({
   searchParams: Promise<{ a?: string; show?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
+  if (!isUuid(id)) notFound();
   const user = await requireUser();
   if (!atLeast(user.viewRole, "hr")) notFound();
 
@@ -139,7 +146,7 @@ export default async function ApplicantsPage({
         ))}
       </Card>
 
-      <nav aria-label="Filter applicants" className="-mb-1 flex gap-1 overflow-x-auto">
+      <nav aria-label="Filter applicants" className="relative -mb-1 flex gap-1 overflow-x-auto">
         {tabs.map((tab) => {
           const active = tab.key === filter;
           return (

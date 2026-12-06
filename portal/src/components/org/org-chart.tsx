@@ -133,7 +133,7 @@ export function OrgChart({
           role="region"
           aria-label="Organisation chart"
           tabIndex={0}
-          className="border-line bg-raised/40 overflow-x-auto rounded-lg border p-6 focus-visible:outline-2"
+          className="border-line bg-raised/40 relative overflow-x-auto rounded-lg border p-6 focus-visible:outline-2"
         >
           <div ref={inner} className="org-chart" style={{ zoom }}>
             <ul className="flex items-start justify-center gap-8 p-0">

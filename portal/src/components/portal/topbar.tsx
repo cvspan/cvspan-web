@@ -10,9 +10,11 @@ import { NotificationBell, type NotificationItem } from "./notifications";
 
 export function Topbar({
   onOpenNav,
+  navOpen = false,
   notifications = [],
 }: {
   onOpenNav?: () => void;
+  navOpen?: boolean;
   notifications?: NotificationItem[];
 }) {
   return (
@@ -21,6 +23,8 @@ export function Topbar({
         type="button"
         onClick={onOpenNav}
         aria-label="Open navigation"
+        aria-expanded={navOpen}
+        aria-controls="portal-nav"
         className="text-secondary hover:bg-raised hover:text-primary flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors lg:hidden"
       >
         <RiMenuLine size={18} aria-hidden />

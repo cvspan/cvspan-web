@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, Field, fieldClass } from "@/components/ui/dialog";
 import { createTask, deleteTask, setTaskDone } from "@/app/actions/tasks";
 import { Select } from "@/components/ui/select";
+import { confirmAction } from "@/components/ui/feedback";
 
 export type Assignable = { id: string; name: string };
 
@@ -109,8 +110,14 @@ export function DeleteTaskButton({ taskId, label }: { taskId: string; label: str
       type="button"
       disabled={pending}
       aria-label={`Delete “${label}”`}
-      onClick={() => {
-        if (!confirm(`Delete “${label}”? This cannot be undone.`)) return;
+      onClick={async () => {
+        const ok = await confirmAction({
+          title: `Delete “${label}”?`,
+          body: "This cannot be undone.",
+          confirmLabel: "Delete task",
+          destructive: true,
+        });
+        if (!ok) return;
         startTransition(async () => {
           await deleteTask(taskId);
           router.refresh();

@@ -22,6 +22,7 @@ import {
   submitCertificate,
 } from "@/app/actions/certificates";
 import { Select } from "@/components/ui/select";
+import { confirmAction } from "@/components/ui/feedback";
 
 export function SubmitCertificateButton({
   people,
@@ -149,8 +150,16 @@ export function RevokeCertificateButton({
       variant="ghost"
       disabled={pending}
       aria-label={`${revoked ? "Reinstate" : "Revoke"} certificate for ${name}`}
-      onClick={() => {
-        if (!revoked && !window.confirm(`Revoke ${name}'s certificate? Its public page will say it is no longer valid.`)) return;
+      onClick={async () => {
+        if (!revoked) {
+          const ok = await confirmAction({
+            title: `Revoke ${name}'s certificate?`,
+            body: "Its public page will say it is no longer valid. You can reinstate it later.",
+            confirmLabel: "Revoke",
+            destructive: true,
+          });
+          if (!ok) return;
+        }
         startTransition(async () => {
           await setCertificateRevoked(certificateId, !revoked);
           router.refresh();

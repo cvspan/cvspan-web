@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import { Avatar } from "@/components/ui/avatar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,9 +47,16 @@ import { companyDay } from "@/lib/dates";
 import { CRITERIA, internshipWindow, ratingTone } from "@/lib/grading";
 import { projectRoleLabels, projectStatusLabels } from "@/lib/project";
 import { attendanceTone, statusTone, taskTone } from "@/lib/tone";
+import { isUuid } from "@/lib/ids";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("person", (await params).id);
+  return { title: title ? title : "Not found" };
+}
 
 export default async function PersonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const viewer = await requireUser();
   const person = await getUserById(id);
 

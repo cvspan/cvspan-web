@@ -23,6 +23,8 @@ import {
 import { requireUser } from "@/lib/session";
 import { attendanceTone, statusTone } from "@/lib/tone";
 
+export const metadata = { title: "Attendance" };
+
 export default async function AttendancePage() {
   const user = await requireUser();
   const [days, rate, leave, team, account] = await Promise.all([

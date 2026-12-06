@@ -2,6 +2,7 @@
 
 import { Avatar } from "@/components/ui/avatar";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { RiLogoutBoxRLine } from "@remixicon/react";
 import { Logo } from "@/components/brand/logo";
@@ -35,6 +36,27 @@ function NavItem({ href, label, icon: Icon }: NavLink) {
 export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: () => void }) {
   const { user, role } = useRole();
   const sections = navFor(role);
+  const asideRef = useRef<HTMLElement>(null);
+
+  // As a drawer on small screens: Escape closes it, the page behind stops scrolling, and focus moves
+  // into it, then back to the menu button when it closes.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose?.();
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    const aside = asideRef.current;
+    (aside?.querySelector<HTMLElement>("a[aria-current=page]") ?? aside?.querySelector<HTMLElement>("a"))?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
+  }, [open, onClose]);
 
   return (
     <>
@@ -48,6 +70,9 @@ export function Sidebar({ open = false, onClose }: { open?: boolean; onClose?: (
       ) : null}
 
       <aside
+        ref={asideRef}
+        id="portal-nav"
+        aria-label="Portal"
         className={cn(
           "bg-sidebar border-sidebar-line z-30 h-dvh w-60 shrink-0 flex-col border-r",
           "fixed inset-y-0 left-0 transition-transform lg:sticky lg:top-0 lg:flex lg:translate-x-0",

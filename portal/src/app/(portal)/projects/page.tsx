@@ -25,7 +25,7 @@ import { requireUser } from "@/lib/session";
 import { statusTone, type Tone } from "@/lib/tone";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Projects · CVSpan Portal" };
+export const metadata = { title: "Projects" };
 
 const projectStatusTone: Record<ProjectStatus, Tone> = {
   not_started: "neutral",

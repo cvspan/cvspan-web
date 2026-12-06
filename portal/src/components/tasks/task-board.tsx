@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   DndContext,
@@ -119,6 +119,7 @@ export function TaskBoard({
   const router = useRouter();
 
   /** The board updates on drop and the server catches up; if it refuses, the move is undone. */
+  const dndId = useId();
   const [tasks, setTasks] = useState(serverTasks);
   const [seen, setSeen] = useState(serverTasks);
   if (serverTasks !== seen) {
@@ -274,6 +275,8 @@ export function TaskBoard({
       ) : null}
 
       <DndContext
+        // A stable id, so the server and browser render the same accessibility ids.
+        id={dndId}
         sensors={sensors}
         collisionDetection={closestCorners}
         onDragStart={onDragStart}
@@ -295,7 +298,7 @@ export function TaskBoard({
         <div
           role="group"
           aria-label="Task board"
-          className="grid snap-x snap-mandatory auto-cols-[minmax(17rem,85vw)] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-[minmax(17rem,1fr)]"
+          className="relative grid snap-x snap-mandatory auto-cols-[minmax(17rem,85vw)] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-[minmax(17rem,1fr)]"
         >
           {BOARD_STATUSES.map((status) => (
             <Column

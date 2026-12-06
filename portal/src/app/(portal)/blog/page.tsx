@@ -15,6 +15,8 @@ import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
 import { websitePostUrl, websiteUrl } from "@/lib/website";
 
+export const metadata = { title: "Blog" };
+
 /** Published, or scheduled for a time that has passed: what the public site is showing. */
 const isLive = (post: { status: string; publishAt: Date | null }) =>
   post.status === "published" || (post.status === "scheduled" && post.publishAt !== null && post.publishAt <= new Date());

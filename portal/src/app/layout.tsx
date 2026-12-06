@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Inter } from "next/font/google";
 import { Analytics } from "@/components/analytics";
+import { FeedbackHost } from "@/components/ui/feedback";
 import { getSiteSettings } from "@/db/queries-site";
 import { websiteUrl } from "@/lib/website";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default async function RootLayout({
     <html lang="en" className={themeClass}>
       <body className={`${inter.variable} font-sans antialiased`}>
         {children}
+        <FeedbackHost />
         <Analytics measurementId={measurementId} />
       </body>
     </html>

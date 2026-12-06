@@ -14,6 +14,7 @@ import {
   updateDepartment,
 } from "@/app/actions/departments";
 import { Select } from "@/components/ui/select";
+import { confirmAction, showError } from "@/components/ui/feedback";
 
 export function NewDepartmentButton() {
   return (
@@ -174,11 +175,16 @@ export function RemoveFromDepartmentButton({
       disabled={pending}
       aria-label={`Remove ${name} from this department`}
       title="Remove from department"
-      onClick={() => {
-        if (!confirm(`Remove ${name} from this department?`)) return;
+      onClick={async () => {
+        const ok = await confirmAction({
+          title: `Remove ${name} from this department?`,
+          confirmLabel: "Remove",
+          destructive: true,
+        });
+        if (!ok) return;
         startTransition(async () => {
           const result = await removeFromDepartment(departmentId, userId);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         });
       }}

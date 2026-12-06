@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export function Table({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full border-collapse text-body">{children}</table>
     </div>
   );

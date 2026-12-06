@@ -10,6 +10,7 @@ import { deleteTask, updateTask } from "@/app/actions/tasks";
 import { BOARD_STATUSES, positionBetween, type BoardStatus, type BoardTask } from "@/lib/board";
 import { taskStatusLabels } from "@/lib/format";
 import { Select } from "@/components/ui/select";
+import { confirmAction } from "@/components/ui/feedback";
 
 export type BoardPerson = { id: string; name: string };
 export type BoardProject = { id: string; name: string; code: string };
@@ -250,8 +251,14 @@ export function TaskDialog({
                 type="button"
                 variant="secondary"
                 disabled={pending}
-                onClick={() => {
-                  if (!confirm(`Delete “${task.title}”? This cannot be undone.`)) return;
+                onClick={async () => {
+                  const ok = await confirmAction({
+                    title: `Delete “${task.title}”?`,
+                    body: "This cannot be undone.",
+                    confirmLabel: "Delete task",
+                    destructive: true,
+                  });
+                  if (!ok) return;
                   startTransition(async () => {
                     await deleteTask(task.id);
                     router.refresh();

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RiArrowLeftLine } from "@remixicon/react";
@@ -11,9 +13,16 @@ import { atLeast } from "@/lib/roles";
 import { sanitizeRichText } from "@/lib/sanitize";
 import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
+import { isUuid } from "@/lib/ids";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("post", (await params).id);
+  return { title: title ? `${title} · Blog` : "Not found" };
+}
 
 export default async function EditPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const user = await requireUser();
   const post = await getPostById(id);
   /** What this person can do as the role they are viewing as (a super admin may be previewing Staff). */

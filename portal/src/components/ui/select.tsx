@@ -315,6 +315,9 @@ export function Select({
         tabIndex={-1}
         // Keep focus on the trigger while choosing, so the keyboard keeps working.
         onMouseDown={(event) => event.preventDefault()}
+        // The menu sits inside the field's <label>. Without this, a click in it bubbles to the label,
+        // which clicks the trigger again and reopens the menu straight after choosing.
+        onClick={(event) => event.preventDefault()}
         className="bg-card text-primary border-line shadow-pop fixed inset-auto m-0 max-h-72 overflow-y-auto rounded-lg border p-1 text-body"
       >
         {options.map((option, index) => {

@@ -15,6 +15,7 @@ import {
   updateKeyResultProgress,
   withdrawObjectives,
 } from "@/app/actions/objectives";
+import { confirmAction, showError } from "@/components/ui/feedback";
 
 type KeyResultInput = { title: string; target: number; unit: string | null };
 
@@ -114,7 +115,7 @@ function useRun() {
   const run = (action: () => Promise<{ ok: boolean; error?: string }>) =>
     startTransition(async () => {
       const result = await action();
-      if (!result.ok) alert(result.error);
+      if (!result.ok) showError(result.error ?? "That did not work. Please try again.");
       router.refresh();
     });
   return { pending, run };
@@ -147,8 +148,14 @@ export function DeleteObjectiveButton({ objectiveId, title }: { objectiveId: str
       size="sm"
       disabled={pending}
       aria-label={`Delete ${title}`}
-      onClick={() => {
-        if (window.confirm(`Delete “${title}” and its key results?`)) run(() => deleteObjective(objectiveId));
+      onClick={async () => {
+        const ok = await confirmAction({
+          title: `Delete “${title}” and its key results?`,
+          body: "This cannot be undone.",
+          confirmLabel: "Delete",
+          destructive: true,
+        });
+        if (ok) run(() => deleteObjective(objectiveId));
       }}
     >
       <RiDeleteBin6Line size={14} aria-hidden />

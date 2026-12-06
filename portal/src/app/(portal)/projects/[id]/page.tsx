@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { recordTitle } from "@/db/queries-titles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RiArrowLeftLine, RiCalendarLine, RiExternalLinkLine } from "@remixicon/react";
@@ -51,6 +53,12 @@ import {
 import { atLeast } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 import { taskTone, type Tone } from "@/lib/tone";
+import { isUuid } from "@/lib/ids";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const title = await recordTitle("project", (await params).id);
+  return { title: title ? `${title} · Projects` : "Not found" };
+}
 
 const milestoneTone: Record<string, Tone> = {
   not_started: "neutral",
@@ -60,6 +68,7 @@ const milestoneTone: Record<string, Tone> = {
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const user = await requireUser();
 
   const project = await getProject(id);

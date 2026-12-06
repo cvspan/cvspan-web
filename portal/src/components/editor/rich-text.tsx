@@ -30,6 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import { htmlForEditor, htmlForStorage, mediaSrc } from "@/lib/base-path";
 import { uploadImage } from "@/lib/image";
+import { askText } from "@/components/ui/feedback";
 
 function ToolbarButton({
   icon: Icon,
@@ -69,9 +70,15 @@ function Divider() {
 }
 
 function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () => void }) {
-  const addLink = () => {
+  const addLink = async () => {
     const previous = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("Link URL", previous ?? "https://");
+    const url = await askText({
+      title: previous ? "Edit link" : "Add a link",
+      label: "Link address",
+      defaultValue: previous ?? "https://",
+      hint: "Leave it empty to remove the link.",
+      confirmLabel: previous ? "Save link" : "Add link",
+    });
     if (url === null) return;
     if (url === "") {
       editor.chain().focus().unsetLink().run();

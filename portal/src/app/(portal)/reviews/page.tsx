@@ -37,7 +37,7 @@ import {
 import { atLeast, roleLabels } from "@/lib/roles";
 import { requireUser } from "@/lib/session";
 
-export const metadata = { title: "Weekly reviews · CVSpan Portal" };
+export const metadata = { title: "Weekly reviews" };
 
 const weekLabel = (weekStart: string) => `${formatDay(weekStart)} – ${formatDay(addDays(weekStart, 6))}`;
 

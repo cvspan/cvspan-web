@@ -14,6 +14,8 @@ import { employmentLabels, initials } from "@/lib/format";
 import { requireUser } from "@/lib/session";
 import { statusTone } from "@/lib/tone";
 
+export const metadata = { title: "My team" };
+
 export default async function TeamPage() {
   const user = await requireUser();
   const [reports, teamTasks] = await Promise.all([

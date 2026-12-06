@@ -6,6 +6,7 @@ import { setApplicationStage } from "@/app/actions/applications";
 import { applicationStageLabels } from "@/lib/format";
 import { applicationStages } from "@/lib/applications";
 import { Select } from "@/components/ui/select";
+import { showError } from "@/components/ui/feedback";
 
 /** Moves a candidate between pipeline stages straight from the table. */
 export function ApplicationStageSelect({ applicationId, stage, name }: { applicationId: string; stage: string; name: string }) {
@@ -20,7 +21,7 @@ export function ApplicationStageSelect({ applicationId, stage, name }: { applica
       onChange={(event) =>
         startTransition(async () => {
           const result = await setApplicationStage(applicationId, event.target.value);
-          if (!result.ok) alert(result.error);
+          if (!result.ok) showError(result.error);
           router.refresh();
         })
       }
