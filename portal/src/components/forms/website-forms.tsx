@@ -140,30 +140,59 @@ export function JobStageSelect({ jobId, stage, title }: { jobId: string; stage: 
   );
 }
 
-/** Only listings that were never live, or are already closed, can be removed. */
-export function JobDeleteButton({ jobId, stage }: { jobId: string; stage: string }) {
-  const [pending, startTransition] = useTransition();
-  const router = useRouter();
-
-  if (stage !== "draft" && stage !== "closed") return null;
-
+/**
+ * Deletes a listing at any stage. It asks first, and says what goes with it: the applications, and
+ * the page on the website if the role is open.
+ */
+export function JobDeleteButton({
+  jobId,
+  title,
+  stage,
+  applicants,
+  goToList = false,
+  withLabel = false,
+}: {
+  jobId: string;
+  title: string;
+  stage: string;
+  applicants: number;
+  goToList?: boolean;
+  withLabel?: boolean;
+}) {
   return (
-    <Button
-      size="sm"
-      variant="destructive"
-      disabled={pending}
-      aria-label="Delete listing"
-      title="Delete listing"
-      onClick={() => {
-        /** Deleting a listing also drops its applications, so confirm first. */
-        if (!window.confirm("Delete this listing and its applications? This cannot be undone.")) return;
-        startTransition(async () => {
-          await deleteJob(jobId);
-          router.refresh();
-        });
-      }}
+    <Dialog
+      destructive
+      trigger={
+        withLabel ? (
+          <Button variant="destructive" type="button">
+            <RiDeleteBin6Line size={18} aria-hidden />
+            Delete listing
+          </Button>
+        ) : (
+          <button
+            type="button"
+            aria-label={`Delete ${title}`}
+            title="Delete the listing"
+            className="text-muted hover:bg-error-surface hover:text-error-text flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors"
+          >
+            <RiDeleteBin6Line size={18} aria-hidden />
+          </button>
+        )
+      }
+      title={`Delete “${title}”?`}
+      description="This cannot be undone."
+      submitLabel="Delete listing"
+      action={() => deleteJob(jobId, goToList)}
     >
-      <RiDeleteBin6Line size={16} aria-hidden />
-    </Button>
+      <ul className="text-secondary list-disc space-y-1.5 pl-5 text-body">
+        <li>
+          {applicants === 0
+            ? "It has no applications."
+            : `${applicants} ${applicants === 1 ? "application" : "applications"}, with their résumés, will be deleted too.`}
+        </li>
+        {stage === "open" ? <li>It is open now, so it will come off the website careers page.</li> : null}
+        <li>To keep the applications, change the status to Closed instead.</li>
+      </ul>
+    </Dialog>
   );
 }

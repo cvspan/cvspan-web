@@ -250,7 +250,14 @@ export default async function CareersPage() {
                             <RiEditLine size={18} aria-hidden />
                           </Link>
                         ) : null}
-                        {canManage ? <JobDeleteButton jobId={job.id} stage={job.stage} /> : null}
+                        {canManage ? (
+                          <JobDeleteButton
+                            jobId={job.id}
+                            title={job.title}
+                            stage={job.stage}
+                            applicants={job.applicants}
+                          />
+                        ) : null}
                       </span>
                     </Td>
                   </Tr>

@@ -428,11 +428,15 @@ export async function setJobStage(
   after(async () => pingWebsite(await websitePaths("job", await slugOf("job", jobId))));
 }
 
-export async function deleteJob(jobId: string) {
+/** Deletes a listing at any stage, together with its applications. Open roles also leave the website. */
+export async function deleteJob(jobId: string, goToList = false): Promise<ActionResult> {
   const user = await requireRole("hr");
   const slug = await slugOf("job", jobId);
   await db.delete(jobListings).where(eq(jobListings.id, jobId));
   await logActivity(user.id, "deleted a job listing");
   revalidatePath("/careers");
   after(async () => pingWebsite(await websitePaths("job", slug)));
+  /** From a listing's own page there is nothing left to show, so go back to the list. */
+  if (goToList) redirect("/careers");
+  return ok;
 }

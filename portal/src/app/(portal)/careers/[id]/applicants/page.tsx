@@ -7,7 +7,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Table, Td, Thead, Tr } from "@/components/ui/table";
 import { ApplicationStageSelect } from "@/components/forms/application-forms";
-import { JobStageSelect } from "@/components/forms/website-forms";
+import { JobDeleteButton, JobStageSelect } from "@/components/forms/website-forms";
 import { getApplicationsFor, getJobById } from "@/db/queries";
 import { applicationStages } from "@/lib/applications";
 import { applicationStageLabels, formatDay, relativeDays } from "@/lib/format";
@@ -54,6 +54,16 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
                 Edit listing
               </Button>
             </Link>
+            {atLeast(user.role, "hr") ? (
+              <JobDeleteButton
+                jobId={job.id}
+                title={job.title}
+                stage={job.stage}
+                applicants={people.length}
+                goToList
+                withLabel
+              />
+            ) : null}
           </>
         }
       />
