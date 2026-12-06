@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RiArrowLeftLine, RiDownload2Line, RiExternalLinkLine, RiFileTextLine, RiMailLine } from "@remixicon/react";
+import { RiArrowLeftLine, RiDownload2Line, RiEyeLine, RiExternalLinkLine, RiFileTextLine, RiMailLine } from "@remixicon/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -89,12 +89,25 @@ export default async function ApplicationPage({
                       {application.resumeSize ? fileSize(application.resumeSize) : ""}
                     </span>
                   </span>
-                  <a href={withBasePath(`/api/applications/${application.id}/resume`)} download>
-                    <Button type="button">
-                      <RiDownload2Line size={18} aria-hidden />
-                      Download
-                    </Button>
-                  </a>
+                  <span className="flex gap-2">
+                    {/* Opens in a new tab: a PDF in the browser's viewer, a Word file as a page of its text. */}
+                    <a
+                      href={withBasePath(`/api/applications/${application.id}/resume?view=1`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button type="button" variant="secondary">
+                        <RiEyeLine size={18} aria-hidden />
+                        View
+                      </Button>
+                    </a>
+                    <a href={withBasePath(`/api/applications/${application.id}/resume`)} download>
+                      <Button type="button">
+                        <RiDownload2Line size={18} aria-hidden />
+                        Download
+                      </Button>
+                    </a>
+                  </span>
                 </>
               ) : (
                 <p className="text-muted text-body">No resume was attached.</p>

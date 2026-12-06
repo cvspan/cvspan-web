@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RiArrowLeftLine, RiDownload2Line, RiExternalLinkLine, RiMailLine } from "@remixicon/react";
+import { RiArrowLeftLine, RiDownload2Line, RiEyeLine, RiExternalLinkLine, RiMailLine } from "@remixicon/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -115,14 +115,25 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ id:
                   </Td>
                   <Td className="whitespace-nowrap">
                     {person.resumeName ? (
-                      <a
-                        href={withBasePath(`/api/applications/${person.id}/resume`)}
-                        download
-                        className="text-accent flex items-center gap-1 text-caption font-semibold"
-                      >
-                        <RiDownload2Line size={14} aria-hidden />
-                        Download
-                      </a>
+                      <span className="flex items-center gap-3 text-caption font-semibold">
+                        <a
+                          href={withBasePath(`/api/applications/${person.id}/resume?view=1`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent flex items-center gap-1"
+                        >
+                          <RiEyeLine size={14} aria-hidden />
+                          View
+                        </a>
+                        <a
+                          href={withBasePath(`/api/applications/${person.id}/resume`)}
+                          download
+                          className="text-accent flex items-center gap-1"
+                        >
+                          <RiDownload2Line size={14} aria-hidden />
+                          Download
+                        </a>
+                      </span>
                     ) : (
                       <span className="text-muted">—</span>
                     )}
